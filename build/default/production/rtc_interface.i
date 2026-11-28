@@ -1922,96 +1922,79 @@ static uint8_t parseTime(const char *time, uint8_t *hours, uint8_t *minutes, uin
 static uint8_t bcdToDecimal(uint8_t value);
 static uint8_t decimalToBcd(uint8_t value);
 
-uint8_t rtc_init(uint32_t Fosc, const char *time)
-{
+uint8_t rtc_init(uint32_t Fosc, const char *time) {
     uint8_t marker;
     uint8_t seconds;
 
-    if(time == 0 || Fosc == 0UL)
-    {
+    if(time == 0 || Fosc == 0UL) {
         return 1U;
     }
 
     i2c_init(Fosc, 100000UL);
 
-    if(getRegisterValue(0x08U, &marker) != 0U)
-    {
+    if(getRegisterValue(0x08U, &marker) != 0U) {
         return 1U;
     }
 
-    if(getRegisterValue(0x00U, &seconds) != 0U)
-    {
+    if(getRegisterValue(0x00U, &seconds) != 0U) {
         return 1U;
     }
 
-    if(marker != 0xA5U || (seconds & 0x80U) != 0U)
-    {
-        if(setTimeRegisters(time) != 0U)
-        {
+    if(marker != 0xA5U || (seconds & 0x80U) != 0U) {
+        if(setTimeRegisters(time) != 0U) {
             return 1U;
         }
 
-        if(setRegisterValue(0x08U, 0xA5U) != 0U)
-        {
+        if(setRegisterValue(0x08U, 0xA5U) != 0U) {
             return 1U;
         }
     }
 
-    if(setRegisterValue(0x07U, 0x00U) != 0U)
-    {
+    if(setRegisterValue(0x07U, 0x00U) != 0U) {
         return 1U;
     }
 
     return 0U;
 }
 
-rtc_time_t rtc_gettime(void)
-{
+rtc_time_t rtc_gettime(void) {
     rtc_time_t currentTime = {0};
     uint8_t buffer[7];
     uint8_t hour;
     uint8_t isPM;
 
-    if(i2c_start() != 0U)
-    {
+    if(i2c_start() != 0U) {
         return currentTime;
     }
 
-    if(i2c_write(0x68U << 1U) != 0U)
-    {
+    if(i2c_write(0x68U << 1U) != 0U) {
         i2c_stop();
         return currentTime;
     }
 
-    if(i2c_write(0x00U) != 0U)
-    {
+    if(i2c_write(0x00U) != 0U) {
         i2c_stop();
         return currentTime;
     }
 
-    if(i2c_restart() != 0U)
-    {
+    if(i2c_restart() != 0U) {
         i2c_stop();
         return currentTime;
     }
 
-    if(i2c_write((0x68U << 1U) | 0x01U) != 0U)
-    {
+    if(i2c_write((0x68U << 1U) | 0x01U) != 0U) {
         i2c_stop();
         return currentTime;
     }
 
-    for(uint8_t iter = 0U; iter < 7U; iter++)
-    {
-        if(i2c_read(&buffer[iter], (iter == 6U) ? 1U : 0U) != 0U)
-        {
+    for(uint8_t iter = 0U; iter < 7U; iter++) {
+        if(i2c_read(&buffer[iter], (iter == 6U) ? 1U : 0U) != 0U) {
             i2c_stop();
             return currentTime;
         }
     }
 
-    if(i2c_stop() != 0U)
-    {
+    if(i2c_stop() != 0U) {
         return currentTime;
     }
 
@@ -2020,22 +2003,18 @@ rtc_time_t rtc_gettime(void)
 
     hour = buffer[2];
 
-    if((hour & 0x40U) != 0U)
-    {
+    if((hour & 0x40U) != 0U) {
         isPM = (hour & 0x20U) ? 1U : 0U;
         hour = bcdToDecimal(hour & 0x1FU);
 
-        if(hour == 12U)
-        {
+        if(hour == 12U) {
             currentTime.hours = isPM ? 12U : 0U;
         }
-        else
-        {
+        else {
             currentTime.hours = isPM ? hour + 12U : hour;
         }
     }
-    else
-    {
+    else {
         currentTime.hours = bcdToDecimal(hour & 0x3FU);
     }
 
@@ -2053,65 +2032,53 @@ static uint8_t setTimeRegisters(const char *time) {
     uint8_t minutes;
     uint8_t seconds;
 
-    if(parseTime(time, &hours, &minutes, &seconds) != 0U)
-    {
+    if(parseTime(time, &hours, &minutes, &seconds) != 0U) {
         return 1U;
     }
 
-    if(i2c_start() != 0U)
-    {
+    if(i2c_start() != 0U) {
         return 1U;
     }
 
-    if(i2c_write(0x68U << 1U) != 0U)
-    {
+    if(i2c_write(0x68U << 1U) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(0x00U) != 0U)
-    {
+    if(i2c_write(0x00U) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(decimalToBcd(seconds)) != 0U)
-    {
+    if(i2c_write(decimalToBcd(seconds)) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(decimalToBcd(minutes)) != 0U)
-    {
+    if(i2c_write(decimalToBcd(minutes)) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(decimalToBcd(hours)) != 0U)
-    {
+    if(i2c_write(decimalToBcd(hours)) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_stop() != 0U)
-    {
+    if(i2c_stop() != 0U) {
         return 1U;
     }
 
     return 0U;
 }
 
-static uint8_t parseTime(const char *time, uint8_t *hours, uint8_t *minutes, uint8_t *seconds)
-{
-    if(time[2] != ':' || time[5] != ':')
-    {
+static uint8_t parseTime(const char *time, uint8_t *hours, uint8_t *minutes, uint8_t *seconds) {
+    if(time[2] != ':' || time[5] != ':') {
         return 1U;
     }
 
-    for(uint8_t iter = 0U; iter < 8U; iter++)
-    {
-        if(iter != 2U && iter != 5U && (time[iter] < '0' || time[iter] > '9'))
-        {
+    for(uint8_t iter = 0U; iter < 8U; iter++) {
+        if(iter != 2U && iter != 5U && (time[iter] < '0' || time[iter] > '9')) {
             return 1U;
         }
     }
@@ -2120,103 +2087,85 @@ static uint8_t parseTime(const char *time, uint8_t *hours, uint8_t *minutes, uin
     *minutes = ((time[3] - '0') * 10U) + (time[4] - '0');
     *seconds = ((time[6] - '0') * 10U) + (time[7] - '0');
 
-    if(*hours > 23U || *minutes > 59U || *seconds > 59U)
-    {
+    if(*hours > 23U || *minutes > 59U || *seconds > 59U) {
         return 1U;
     }
 
     return 0U;
 }
 
-static uint8_t getRegisterValue(uint8_t addr, uint8_t *value)
-{
-    if(value == 0)
-    {
+static uint8_t getRegisterValue(uint8_t addr, uint8_t *value) {
+    if(value == 0) {
         return 1U;
     }
 
-    if(i2c_start() != 0U)
-    {
+    if(i2c_start() != 0U) {
         return 1U;
     }
 
-    if(i2c_write(0x68U << 1U) != 0U)
-    {
+    if(i2c_write(0x68U << 1U) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(addr) != 0U)
-    {
+    if(i2c_write(addr) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_restart() != 0U)
-    {
+    if(i2c_restart() != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write((0x68U << 1U) | 0x01U) != 0U)
-    {
+    if(i2c_write((0x68U << 1U) | 0x01U) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_read(value, 1U) != 0U)
-    {
+    if(i2c_read(value, 1U) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_stop() != 0U)
-    {
+    if(i2c_stop() != 0U) {
         return 1U;
     }
 
     return 0U;
 }
 
-static uint8_t setRegisterValue(uint8_t addr, uint8_t value)
-{
-    if(i2c_start() != 0U)
-    {
+static uint8_t setRegisterValue(uint8_t addr, uint8_t value) {
+    if(i2c_start() != 0U) {
         return 1U;
     }
 
-    if(i2c_write(0x68U << 1U) != 0U)
-    {
+    if(i2c_write(0x68U << 1U) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(addr) != 0U)
-    {
+    if(i2c_write(addr) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_write(value) != 0U)
-    {
+    if(i2c_write(value) != 0U) {
         i2c_stop();
         return 1U;
     }
 
-    if(i2c_stop() != 0U)
-    {
+    if(i2c_stop() != 0U) {
         return 1U;
     }
 
     return 0U;
 }
 
-static uint8_t bcdToDecimal(uint8_t value)
-{
+static uint8_t bcdToDecimal(uint8_t value) {
     return ((value >> 4U) * 10U) + (value & 0x0FU);
 }
 
-static uint8_t decimalToBcd(uint8_t value)
-{
+static uint8_t decimalToBcd(uint8_t value) {
     return (uint8_t)((value / 10U) << 4U) | (value % 10U);
 }

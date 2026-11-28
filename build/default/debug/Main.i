@@ -1985,41 +1985,173 @@ typedef struct _rtc_time {
     rtc_time_t rtc_gettime(void);
     void rtc_deinit(void);
 # 20 "Main.c" 2
-
-
+# 38 "Main.c"
+typedef enum _sm_blackbox {
+    BB_NC = 0,
+    DEFAULT_SCREEN,
+    LOGIN_SCREEN,
+    LOG_SCREEN,
+    CLEAN_LOG
+} sm_blackbox_e;
 
 static void timeToString(rtc_time_t *time, char *str_begloc);
+static __attribute__((inline)) void displayTimestampCLCD(void);
+static __attribute__((inline)) void displayEventCLCD(void);
+static void displaySpeedCLCD(void);
+static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt);
+
+static char line1[16U + 1U] = "TIME - EV - SP\0\0";
+static char line2[16U + 1U] = {0};
+
+static int8_t bb_gear = -1;
+static uint8_t bb_speed = 0U;
+
+void __attribute__((picinterrupt(("")))) globalISR(void) {
+
+}
 
 void main(void) {
-    CLCD_init(0, 1, 1, 0, 0);
-    while(rtc_init(20000000U, "14:26:42") != 0U);
+    sm_blackbox_e state = DEFAULT_SCREEN;
 
-    rtc_time_t curr;
-    char line1[16U] = "TIME - EV - SP\0\0";
-    char line2[16U] = {0};
+    while(rtc_init(20000000U, "23:35:02") != 0U);
+    CLCD_init(0, 1, 1, 0, 0);
+    keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3));
 
     writeStringCLCD((const unsigned char*)line1, (((0) == 0U) ? (0x80 + ((0)%16U)) : (((0) == 1U) ? (0xC0 + ((0)%16U)) : (((0) == 2U) ? (0x94 + ((0)%16U)) : (((0) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+
     while(1) {
-        curr = rtc_gettime();
-        timeToString(&curr, line2);
-        writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
-        _delay((unsigned long)((100)*(20000000U/4000.0)));
+        switch(state) {
+            case DEFAULT_SCREEN: {
+                displayTimestampCLCD();
+                sm_blackbox_e ret = updateBB(scanKeys_keypad_block(0, 10U));
+                if(ret != BB_NC) {
+                    state = ret;
+                }
+                displayEventCLCD();
+                writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+                break;
+            }
+            case LOGIN_SCREEN: {
+                break;
+            }
+            case LOG_SCREEN: {
+                break;
+            }
+            case CLEAN_LOG: {
+                break;
+            }
+            case BB_NC: {
+                break;
+            }
+        }
+        _delay((unsigned long)((10)*(20000000U/4000.0)));
     }
 
     return;
 }
 
+static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt) {
+    sm_blackbox_e val = BB_NC;
+    if((opt & (1 << 0)) != 0U) {
+        bb_gear++;
+        if(bb_gear > 8) {
+            bb_gear = 0;
+        }
+    }
+    if((opt & (1 << 1)) != 0U) {
+        if(bb_gear != -2) {
+            bb_gear--;
+            if(bb_gear < 0) {
+                bb_gear = 8;
+            }
+        }
+        else {
+            bb_gear = -1;
+        }
+    }
+    if((opt & (1 << 2)) != 0U) {
+        bb_gear = -2;
+    }
+    if((opt & (1 << 3)) != 0U) {
+        val = LOGIN_SCREEN;
+    }
+
+    return val;
+}
+
+static __attribute__((inline)) void displayEventCLCD(void) {
+    int iter2 = 9;
+    switch(bb_gear) {
+        case -2: {
+            line2[iter2++] = 'C';
+            break;
+        }
+        case 0: {
+            line2[iter2++] = 'N';
+            break;
+        }
+        case 1: {
+            line2[iter2++] = '1';
+            break;
+        }
+        case 2: {
+            line2[iter2++] = '2';
+            break;
+        }
+        case 3: {
+            line2[iter2++] = '3';
+            break;
+        }
+        case 4: {
+            line2[iter2++] = '4';
+            break;
+        }
+        case 5: {
+            line2[iter2++] = '5';
+            break;
+        }
+        case 6: {
+            line2[iter2++] = '6';
+            break;
+        }
+        case 7: {
+            line2[iter2++] = 'R';
+            break;
+        }
+        case 8: {
+            line2[iter2++] = 'P';
+            break;
+        }
+        default: {
+            const char *tmp = "ON";
+            line2[iter2++] = tmp[0];
+            line2[iter2++] = tmp[1];
+        }
+    }
+    line2[iter2] = ' ';
+
+    return;
+}
+
+static __attribute__((inline)) void displayTimestampCLCD(void) {
+    rtc_time_t curr;
+    curr = rtc_gettime();
+    timeToString(&curr, line2);
+
+    return;
+}
 
 static void timeToString(rtc_time_t *time, char *str_begloc) {
-    str_begloc[0] = (time->hours / 10U) + '0';
-    str_begloc[1] = (time->hours % 10U) + '0';
-    str_begloc[2] = ':';
-    str_begloc[3] = (time->minutes / 10U) + '0';
-    str_begloc[4] = (time->minutes % 10U) + '0';
-    str_begloc[5] = ':';
-    str_begloc[6] = (time->seconds / 10U) + '0';
-    str_begloc[7] = (time->seconds % 10U) + '0';
-    str_begloc[8] = '\0';
+    int iter2 = 0;
+    str_begloc[iter2++] = (time->hours / 10U) + '0';
+    str_begloc[iter2++] = (time->hours % 10U) + '0';
+    str_begloc[iter2++] = ':';
+    str_begloc[iter2++] = (time->minutes / 10U) + '0';
+    str_begloc[iter2++] = (time->minutes % 10U) + '0';
+    str_begloc[iter2++] = ':';
+    str_begloc[iter2++] = (time->seconds / 10U) + '0';
+    str_begloc[iter2++] = (time->seconds % 10U) + '0';
+    str_begloc[iter2++] = ' ';
 
     return;
 }

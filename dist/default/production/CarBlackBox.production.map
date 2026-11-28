@@ -6,10 +6,10 @@ Linker command line:
   --edf=D:/MPLABX/packs/Microchip/PIC16Fxxx_DFP/1.8.167/xc8\pic\dat\20260422061002_en.msgs \
   -cn -h+dist/default/production\CarBlackBox.production.sym \
   --cmf=dist/default/production\CarBlackBox.production.cmf -z -Q16F877A \
-  -oC:\Users\jayan\AppData\Local\Temp\xcAshe0.0\driver_tmp_3.o \
+  -oC:\Users\jayan\AppData\Local\Temp\xcAs5xs.0\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/production/CarBlackBox.production.map \
-  --md=C:\Users\jayan\AppData\Local\Temp\xcAshe0.0\driver_tmp_0.dat -E1 \
+  --md=C:\Users\jayan\AppData\Local\Temp\xcAs5xs.0\driver_tmp_0.dat -E1 \
   -ver=XC8 Compiler -ACODE=00h-07FFhx4 -ASTRCODE=00h-01FFFh \
   -ASTRING=00h-0FFhx32 -ACONST=00h-0FFhx32 -AENTRY=00h-0FFhx32 \
   -ACOMMON=070h-07Fh -ABANK0=020h-06Fh -ABANK1=0A0h-0EFh \
@@ -20,9 +20,9 @@ Linker command line:
   -ACONFIG=02007h-02007h -DCONFIG=2 -AIDLOC=02000h-02003h -DIDLOC=2 \
   -AEEDATA=00h-0FFh/02100h -peeprom_data=EEDATA -DEEDATA=2 -DCODE=2 \
   -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 \
-  -preset_vec=00h,intentry,sivt,init,end_init -ppowerup=CODE -pcinit=CODE \
-  -pfunctab=ENTRY -k \
-  C:\Users\jayan\AppData\Local\Temp\xcAshe0.0\driver_tmp_12.o \
+  -preset_vec=00h,intentry=04h,sivt,init,end_init -ppowerup=CODE \
+  -pcinit=CODE -pfunctab=ENTRY -k \
+  C:\Users\jayan\AppData\Local\Temp\xcAs5xs.0\driver_tmp_12.o \
   dist/default/production\CarBlackBox.production.o 
 
 Object code version is 3.11
@@ -32,99 +32,131 @@ Machine type is 16F877A
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\jayan\AppData\Local\Temp\xcAshe0.0\driver_tmp_12.o
-                end_init                              0        0        3        0       0
+C:\Users\jayan\AppData\Local\Temp\xcAs5xs.0\driver_tmp_12.o
+                end_init                              C        C        3        8       0
+                reset_vec                             0        0        3        0       0
                 config                             2007     2007        1        0       4
 dist/default/production\CarBlackBox.production.o
-                cinit                               7DE      7DE       22      FBC       0
+                cinit                                 F        F       2A        8       0
+                intentry                              4        4        8        8       0
                 config                             2007     2007        1        0       4
-                text24                              F1B      F1B       17     1E36       0
-                text23                              EEF      EEF       16     1DDE       0
-                text22                              1DF      1DF       73      3BE       0
-                text21                              EC9      EC9       13     1D92       0
-                text20                              F05      F05       16     1E0A       0
-                text19                               4B       4B       3C       96       0
-                text18                              452      452       88      8A4       0
-                text17                              F32      F32       18     1E64       0
-                text16                              F4A      F4A       18     1E94       0
-                text15                              F62      F62       18     1EC4       0
-                text14                              FA2      FA2       29     1F44       0
-                text13                              5A4      5A4       ED      B48       0
-                text12                              176      176       69      2EC       0
-                text11                              112      112       64      224       0
-                text10                              252      252       7E      4A4       0
-                text9                                C9       C9       49      192       0
-                text8                                87       87       42      10E       0
-                text7                                13       13       38       26       0
-                text6                               FCB      FCB       35     1F96       0
-                text5                               4DA      4DA       CA      9B4       0
-                text4                               3CE      3CE       84      79C       0
-                text3                               34E      34E       80      69C       0
-                text2                               691      691      14D      D22       0
-                text1                               F7A      F7A       28     1EF4       0
-                maintext                            2D0      2D0       7E      5A0       0
-                cstackBANK0                          20       20       41       20       1
-                cstackCOMMON                         70       70        E       70       1
-                clrtext                             EC1      EC1        8     1D82       0
-                inittext                            EDC      EDC       13     1DB8       0
-                dataBANK1                            D1       D1       10       A0       1
-                bssBANK1                             A0       A0       31       A0       1
-                bssBANK0                             61       61        F       20       1
-                strings                             800      800        F     1000       0
-                idataBANK1                            3        3       10        0       0
+                text34                              7F9      7F9        7        8       0
+                text33                              BAB      BAB       17     1756       0
+                text32                              B7F      B7F       16     16FE       0
+                text31                              6EF      6EF       82        8       0
+                text30                              5E3      5E3       88        8       0
+                text29                              B59      B59       13     16B2       0
+                text28                              B95      B95       16     172A       0
+                text27                              D09      D09       3C     1A12       0
+                text26                              559      559       8A        8       0
+                text25                              BC2      BC2       18     1784       0
+                text24                              BDA      BDA       18     17B4       0
+                text23                              BF2      BF2       18     17E4       0
+                text22                              C71      C71       29     18E2       0
+                text21                              26E      26E       ED        8       0
+                text20                              D45      D45       42     1A8A       0
+                text19                              CD1      CD1       38     19A2       0
+                text18                               39       39      139        8       0
+                text17                              C0A      C0A       19     1814       0
+                text16                              B48      B48       11     1690       0
+                text15                              F19      F19       69     1E32       0
+                text14                              EB3      EB3       66     1D66       0
+                text13                              F82      F82       7E     1F04       0
+                text12                              D87      D87       49     1B0E       0
+                text11                              C9A      C9A       37     1934       0
+                text10                              35B      35B       D4        8       0
+                text9                               66B      66B       84        8       0
+                text8                               771      771       80        8       0
+                text7                               4C9      4C9       90        8       0
+                text6                               172      172       FC        8       0
+                text5                               DD0      DD0       4A     1BA0       0
+                text4                               C23      C23       26     1846       0
+                text3                               E65      E65       4E     1CCA       0
+                text2                               E1A      E1A       4B     1C34       0
+                text1                               C49      C49       28     1892       0
+                maintext                            42F      42F       9A        8       0
+                cstackBANK0                          20       20       31       20       1
+                cstackCOMMON                         70       70        A       70       1
+                cstackBANK1                          D1       D1        2       A0       1
+                clrtext                             7F1      7F1        8        8       0
+                inittext                            B6C      B6C       13     16D8       0
+                dataBANK1                            C1       C1       10       A0       1
+                bssBANK1                             A0       A0       21       A0       1
+                dataBANK0                            6F       6F        1       20       1
+                bssBANK0                             51       51       1E       20       1
+                bssCOMMON                            7A       7A        2       70       1
+                strings                             800      800       12     1000       0
+                idataBANK1                          B38      B38       10     1670       0
+                idataBANK0                            3        3        1        0       0
 
 TOTAL           Name                               Link     Load   Length     Space
         CLASS   CODE           
-                end_init                              0        0        3         0
-                cinit                               7DE      7DE       22         0
-                text24                              F1B      F1B       17         0
-                text23                              EEF      EEF       16         0
-                text22                              1DF      1DF       73         0
-                text21                              EC9      EC9       13         0
-                text20                              F05      F05       16         0
-                text19                               4B       4B       3C         0
-                text18                              452      452       88         0
-                text17                              F32      F32       18         0
-                text16                              F4A      F4A       18         0
-                text15                              F62      F62       18         0
-                text14                              FA2      FA2       29         0
-                text13                              5A4      5A4       ED         0
-                text12                              176      176       69         0
-                text11                              112      112       64         0
-                text10                              252      252       7E         0
-                text9                                C9       C9       49         0
-                text8                                87       87       42         0
-                text7                                13       13       38         0
-                text6                               FCB      FCB       35         0
-                text5                               4DA      4DA       CA         0
-                text4                               3CE      3CE       84         0
-                text3                               34E      34E       80         0
-                text2                               691      691      14D         0
-                text1                               F7A      F7A       28         0
-                maintext                            2D0      2D0       7E         0
-                clrtext                             EC1      EC1        8         0
-                inittext                            EDC      EDC       13         0
-                idataBANK1                            3        3       10         0
+                end_init                              C        C        3         0
+                cinit                                 F        F       2A         0
+                intentry                              4        4        8         0
+                reset_vec                             0        0        3         0
+                text34                              7F9      7F9        7         0
+                text33                              BAB      BAB       17         0
+                text32                              B7F      B7F       16         0
+                text31                              6EF      6EF       82         0
+                text30                              5E3      5E3       88         0
+                text29                              B59      B59       13         0
+                text28                              B95      B95       16         0
+                text27                              D09      D09       3C         0
+                text26                              559      559       8A         0
+                text25                              BC2      BC2       18         0
+                text24                              BDA      BDA       18         0
+                text23                              BF2      BF2       18         0
+                text22                              C71      C71       29         0
+                text21                              26E      26E       ED         0
+                text20                              D45      D45       42         0
+                text19                              CD1      CD1       38         0
+                text18                               39       39      139         0
+                text17                              C0A      C0A       19         0
+                text16                              B48      B48       11         0
+                text15                              F19      F19       69         0
+                text14                              EB3      EB3       66         0
+                text13                              F82      F82       7E         0
+                text12                              D87      D87       49         0
+                text11                              C9A      C9A       37         0
+                text10                              35B      35B       D4         0
+                text9                               66B      66B       84         0
+                text8                               771      771       80         0
+                text7                               4C9      4C9       90         0
+                text6                               172      172       FC         0
+                text5                               DD0      DD0       4A         0
+                text4                               C23      C23       26         0
+                text3                               E65      E65       4E         0
+                text2                               E1A      E1A       4B         0
+                text1                               C49      C49       28         0
+                maintext                            42F      42F       9A         0
+                clrtext                             7F1      7F1        8         0
+                inittext                            B6C      B6C       13         0
+                idataBANK1                          B38      B38       10         0
+                idataBANK0                            3        3        1         0
 
         CLASS   STRCODE        
 
         CLASS   STRING         
-                strings                             800      800        F         0
+                strings                             800      800       12         0
 
         CLASS   CONST          
 
         CLASS   ENTRY          
 
         CLASS   COMMON         
-                cstackCOMMON                         70       70        E         1
+                cstackCOMMON                         70       70        A         1
+                bssCOMMON                            7A       7A        2         1
 
         CLASS   BANK0          
-                cstackBANK0                          20       20       41         1
-                bssBANK0                             61       61        F         1
+                cstackBANK0                          20       20       31         1
+                dataBANK0                            6F       6F        1         1
+                bssBANK0                             51       51       1E         1
 
         CLASS   BANK1          
-                dataBANK1                            D1       D1       10         1
-                bssBANK1                             A0       A0       31         1
+                cstackBANK1                          D1       D1        2         1
+                dataBANK1                            C1       C1       10         1
+                bssBANK1                             A0       A0       21         1
 
         CLASS   BANK2          
 
@@ -158,461 +190,551 @@ TOTAL           Name                               Link     Load   Length     Sp
 
 SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
 
-                reset_vec                      000000  000013  000013         0       0  CODE        2
+                reset_vec                      000000  000004  000004         0       0  CODE        2
+                intentry                       000004  0007FC  000800         8       0  CODE        2
                 cstackBANK0                    000020  000050  000070        20       1  BANK0       1
-                text7                          000013  000038  00004B        26       0  CODE        2
-                cstackCOMMON                   000070  00000E  00007E        70       1  COMMON      1
-                text19                         00004B  00003C  000087        96       0  CODE        2
-                bssBANK1                       0000A0  000041  0000E1        A0       1  BANK1       1
-                text8                          000087  000042  0000C9       10E       0  CODE        2
-                text9                          0000C9  000049  000112       192       0  CODE        2
-                text11                         000112  000064  000176       224       0  CODE        2
-                text12                         000176  000069  0001DF       2EC       0  CODE        2
-                text22                         0001DF  000073  000252       3BE       0  CODE        2
-                text10                         000252  00007E  0002D0       4A4       0  CODE        2
-                maintext                       0002D0  00007E  00034E       5A0       0  CODE        2
-                text3                          00034E  000080  0003CE       69C       0  CODE        2
-                text4                          0003CE  000084  000452       79C       0  CODE        2
-                text18                         000452  000088  0004DA       8A4       0  CODE        2
-                text5                          0004DA  0000CA  0005A4       9B4       0  CODE        2
-                text13                         0005A4  0000ED  000691       B48       0  CODE        2
-                text2                          000691  00014D  0007DE       D22       0  CODE        2
-                cinit                          0007DE  000022  000800       FBC       0  CODE        2
-                strings                        000800  00000F  00080F      1000       0  STRING      2
-                clrtext                        000EC1  000008  000EC9      1D82       0  CODE        2
-                text21                         000EC9  000013  000EDC      1D92       0  CODE        2
-                inittext                       000EDC  000013  000EEF      1DB8       0  CODE        2
-                text23                         000EEF  000016  000F05      1DDE       0  CODE        2
-                text20                         000F05  000016  000F1B      1E0A       0  CODE        2
-                text24                         000F1B  000017  000F32      1E36       0  CODE        2
-                text17                         000F32  000018  000F4A      1E64       0  CODE        2
-                text16                         000F4A  000018  000F62      1E94       0  CODE        2
-                text15                         000F62  000018  000F7A      1EC4       0  CODE        2
-                text1                          000F7A  000028  000FA2      1EF4       0  CODE        2
-                text14                         000FA2  000029  000FCB      1F44       0  CODE        2
-                text6                          000FCB  000035  001000      1F96       0  CODE        2
+                cstackCOMMON                   000070  00000C  00007C        70       1  COMMON      1
+                bssBANK1                       0000A0  000033  0000D3        A0       1  BANK1       1
+                strings                        000800  000012  000812      1000       0  STRING      2
+                idataBANK1                     000B38  000010  000B48      1670       0  CODE        2
+                text16                         000B48  000011  000B59      1690       0  CODE        2
+                text29                         000B59  000013  000B6C      16B2       0  CODE        2
+                inittext                       000B6C  000013  000B7F      16D8       0  CODE        2
+                text32                         000B7F  000016  000B95      16FE       0  CODE        2
+                text28                         000B95  000016  000BAB      172A       0  CODE        2
+                text33                         000BAB  000017  000BC2      1756       0  CODE        2
+                text25                         000BC2  000018  000BDA      1784       0  CODE        2
+                text24                         000BDA  000018  000BF2      17B4       0  CODE        2
+                text23                         000BF2  000018  000C0A      17E4       0  CODE        2
+                text17                         000C0A  000019  000C23      1814       0  CODE        2
+                text4                          000C23  000026  000C49      1846       0  CODE        2
+                text1                          000C49  000028  000C71      1892       0  CODE        2
+                text22                         000C71  000029  000C9A      18E2       0  CODE        2
+                text11                         000C9A  000037  000CD1      1934       0  CODE        2
+                text19                         000CD1  000038  000D09      19A2       0  CODE        2
+                text27                         000D09  00003C  000D45      1A12       0  CODE        2
+                text20                         000D45  000042  000D87      1A8A       0  CODE        2
+                text12                         000D87  000049  000DD0      1B0E       0  CODE        2
+                text5                          000DD0  00004A  000E1A      1BA0       0  CODE        2
+                text2                          000E1A  00004B  000E65      1C34       0  CODE        2
+                text3                          000E65  00004E  000EB3      1CCA       0  CODE        2
+                text14                         000EB3  000066  000F19      1D66       0  CODE        2
+                text15                         000F19  000069  000F82      1E32       0  CODE        2
+                text13                         000F82  00007E  001000      1F04       0  CODE        2
 
 
 UNUSED ADDRESS RANGES
 
         Name                Unused          Largest block    Delta
-        BANK1            00E1-00EF              F           1
+        BANK1            00D3-00EF             1D           1
         BANK2            0110-016F             60           1
         BANK3            0190-01EF             60           1
-        CODE             080F-0EC0            6B2           2
+        CODE             0812-0B37            326           2
                          1000-1FFF            800
-        CONST            080F-0EC0            100           2
+        COMMON           007C-007D              2           1
+        CONST            0812-0B37            100           2
                          1000-1FFF            100
         EEDATA           2100-21FF            100           2
-        ENTRY            080F-0EC0            100           2
+        ENTRY            0812-0B37            100           2
                          1000-1FFF            100
         IDLOC            2000-2003              4           2
-        RAM              00E1-00EF              F           1
+        RAM              00D3-00EF             1D           1
                          0110-016F             60
                          0190-01EF             60
         SFR0             0000-001F             20           1
         SFR1             0080-009F             20           1
         SFR2             0100-010F             10           1
         SFR3             0180-018F             10           1
-        STRCODE          080F-0EC0            6B2           2
+        STRCODE          0812-0B37            326           2
                          1000-1FFF           1000
-        STRING           080F-0EC0            100           2
+        STRING           0812-0B37            100           2
                          1000-1FFF            100
 
                                   Symbol Table
 
-?___lldiv                    cstackCOMMON 0070
-?___lwdiv                    cstackCOMMON 0070
-?___lwmod                    cstackCOMMON 0070
-?_rtc_gettime                cstackBANK0  0024
-CLCD_init@blink              cstackCOMMON 007B
-CLCD_init@cursor             cstackCOMMON 007A
-CLCD_init@cursorID           cstackCOMMON 0078
-CLCD_init@disp               cstackCOMMON 0079
-_ADCON0                      (abs)        001F
-_ADCON0bits                  (abs)        001F
-_ADCON1                      (abs)        009F
-_ADCON1bits                  (abs)        009F
-_ADRESH                      (abs)        001E
-_ADRESL                      (abs)        009E
-_CLCD_init                   text22       01DF
-_INTCONbits                  (abs)        000B
-_OPTION_REGbits              (abs)        0081
-_PIE1bits                    (abs)        008C
-_PIR1bits                    (abs)        000C
-_PORTB                       (abs)        0006
-_PORTD                       (abs)        0008
-_PORTEbits                   (abs)        0009
-_PR2                         (abs)        0092
-_SSPADD                      (abs)        0093
-_SSPBUF                      (abs)        0013
-_SSPCON                      (abs)        0014
-_SSPCON2                     (abs)        0091
-_SSPCON2bits                 (abs)        0091
-_SSPCONbits                  (abs)        0014
-_SSPSTAT                     (abs)        0094
-_SSPSTATbits                 (abs)        0094
-_T2CONbits                   (abs)        0012
-_TMR0                        (abs)        0001
-_TMR0IF                      (abs)        005A
-_TMR2                        (abs)        0011
-_TRISB                       (abs)        0086
-_TRISCbits                   (abs)        0087
-_TRISD                       (abs)        0088
-_TRISE1                      (abs)        0449
-_TRISE2                      (abs)        044A
-__H__absolute__              __absolute__ 0000
-__Habs1                      abs1         0000
-__Hbank0                     bank0        0000
-__Hbank1                     bank1        0000
-__Hbank2                     bank2        0000
-__Hbank3                     bank3        0000
-__HbssBANK0                  bssBANK0     0000
-__HbssBANK1                  bssBANK1     0000
-__Hcinit                     cinit        0800
-__Hclrtext                   clrtext      0000
-__Hcode                      code         0000
-__Hcommon                    common       0000
-__Hconfig                    config       2008
-__HcstackBANK0               cstackBANK0  0000
-__HcstackCOMMON              cstackCOMMON 0000
-__HdataBANK1                 dataBANK1    0000
-__Heeprom_data               eeprom_data  0000
-__Hend_init                  end_init     0003
-__Hfunctab                   functab      0000
-__Hheap                      heap         0000
-__HidataBANK1                idataBANK1   0000
-__Hinit                      init         0000
-__Hinittext                  inittext     0000
-__Hintentry                  intentry     0000
-__Hmaintext                  maintext     0000
-__Hpowerup                   powerup      0000
-__Hram                       ram          0000
-__Hreset_vec                 reset_vec    0000
-__Hsfr0                      sfr0         0000
-__Hsfr1                      sfr1         0000
-__Hsfr2                      sfr2         0000
-__Hsfr3                      sfr3         0000
-__Hsivt                      sivt         0000
-__Hspace_0                   (abs)        1000
-__Hspace_1                   (abs)        00E1
-__Hspace_2                   (abs)        0000
-__Hspace_3                   (abs)        0000
-__Hspace_4                   (abs)        400F
-__Hstack                     stack        0000
-__Hstrings                   strings      0000
-__Htext                      text         0000
-__L__absolute__              __absolute__ 0000
-__Labs1                      abs1         0000
-__Lbank0                     bank0        0000
-__Lbank1                     bank1        0000
-__Lbank2                     bank2        0000
-__Lbank3                     bank3        0000
-__LbssBANK0                  bssBANK0     0000
-__LbssBANK1                  bssBANK1     0000
-__Lcinit                     cinit        07DE
-__Lclrtext                   clrtext      0000
-__Lcode                      code         0000
-__Lcommon                    common       0000
-__Lconfig                    config       0000
-__LcstackBANK0               cstackBANK0  0000
-__LcstackCOMMON              cstackCOMMON 0000
-__LdataBANK1                 dataBANK1    0000
-__Leeprom_data               eeprom_data  0000
-__Lend_init                  end_init     0000
-__Lfunctab                   functab      0000
-__Lheap                      heap         0000
-__LidataBANK1                idataBANK1   0000
-__Linit                      init         0000
-__Linittext                  inittext     0000
-__Lintentry                  intentry     0000
-__Lmaintext                  maintext     0000
-__Lpowerup                   powerup      0000
-__Lram                       ram          0000
-__Lreset_vec                 reset_vec    0000
-__Lsfr0                      sfr0         0000
-__Lsfr1                      sfr1         0000
-__Lsfr2                      sfr2         0000
-__Lsfr3                      sfr3         0000
-__Lsivt                      sivt         0000
-__Lspace_0                   (abs)        0000
-__Lspace_1                   (abs)        0000
-__Lspace_2                   (abs)        0000
-__Lspace_3                   (abs)        0000
-__Lspace_4                   (abs)        0000
-__Lstack                     stack        0000
-__Lstrings                   strings      0000
-__Ltext                      text         0000
-__S0                         (abs)        1000
-__S1                         (abs)        00E1
-__S3                         (abs)        0000
-___bmul                      text21       0EC9
-___bmul@multiplicand         cstackCOMMON 0070
-___bmul@multiplier           cstackCOMMON 0072
-___bmul@product              cstackCOMMON 0071
-___heap_hi                   (abs)        0000
-___heap_lo                   (abs)        0000
-___int_sp                    stack        0000
-___int_stack_hi              stack        0000
-___int_stack_lo              stack        0000
-___latbits                   (abs)        0002
-___lldiv                     text11       0112
-___lldiv@counter             cstackCOMMON 007D
-___lldiv@dividend            cstackCOMMON 0074
-___lldiv@divisor             cstackCOMMON 0070
-___lldiv@quotient            cstackCOMMON 0079
-___lwdiv                     text8        0087
-___lwdiv@counter             cstackCOMMON 0076
-___lwdiv@dividend            cstackCOMMON 0072
-___lwdiv@divisor             cstackCOMMON 0070
-___lwdiv@quotient            cstackCOMMON 0074
-___lwmod                     text7        0013
-___lwmod@counter             cstackCOMMON 0074
-___lwmod@dividend            cstackCOMMON 0072
-___lwmod@divisor             cstackCOMMON 0070
-___sp                        stack        0000
-___stack_hi                  stack        0000
-___stack_lo                  stack        0000
-___stackhi                   (abs)        0000
-___stacklo                   (abs)        0000
-__end_of_CLCD_init           text22       0252
-__end_of___bmul              text21       0EDC
-__end_of___lldiv             text11       0176
-__end_of___lwdiv             text8        00C9
-__end_of___lwmod             text7        004B
-__end_of__initialization     cinit        07FC
-__end_of__stringtab          strings      0806
-__end_of_bcdToDecimal        text20       0F1B
-__end_of_decimalToBcd        text6        1000
-__end_of_displayOptionsCLCD  text23       0F05
-__end_of_getRegisterValue    text12       01DF
-__end_of_i2c_init            text10       02D0
-__end_of_i2c_read            text18       04DA
-__end_of_i2c_restart         text17       0F4A
-__end_of_i2c_start           text16       0F62
-__end_of_i2c_stop            text15       0F7A
-__end_of_i2c_wait_idle       text19       0087
-__end_of_i2c_write           text14       0FCB
-__end_of_main                maintext     034E
-__end_of_parseTime           text5        05A4
-__end_of_rtc_gettime         text13       0691
-__end_of_rtc_init            text3        03CE
-__end_of_setRegisterValue    text9        0112
-__end_of_setTimeRegisters    text4        0452
-__end_of_timeToString        text2        07DE
-__end_of_writeCLCD           text24       0F32
-__end_of_writeStringCLCD     text1        0FA2
-__initialization             cinit        07DE
-__pbssBANK0                  bssBANK0     0061
-__pbssBANK1                  bssBANK1     00A0
-__pcstackBANK0               cstackBANK0  0020
-__pcstackCOMMON              cstackCOMMON 0070
-__pdataBANK1                 dataBANK1    00D1
-__pidataBANK1                idataBANK1   0003
-__pmaintext                  maintext     02D0
-__pstrings                   strings      0800
-__ptext1                     text1        0F7A
-__ptext10                    text10       0252
-__ptext11                    text11       0112
-__ptext12                    text12       0176
-__ptext13                    text13       05A4
-__ptext14                    text14       0FA2
-__ptext15                    text15       0F62
-__ptext16                    text16       0F4A
-__ptext17                    text17       0F32
-__ptext18                    text18       0452
-__ptext19                    text19       004B
-__ptext2                     text2        0691
-__ptext20                    text20       0F05
-__ptext21                    text21       0EC9
-__ptext22                    text22       01DF
-__ptext23                    text23       0EEF
-__ptext24                    text24       0F1B
-__ptext3                     text3        034E
-__ptext4                     text4        03CE
-__ptext5                     text5        04DA
-__ptext6                     text6        0FCB
-__ptext7                     text7        0013
-__ptext8                     text8        0087
-__ptext9                     text9        00C9
-__stringbase                 strings      0805
-__stringtab                  strings      0800
-_bcdToDecimal                text20       0F05
-_candidate_keys              bssBANK1     00C7
-_decimalToBcd                text6        0FCB
-_delay_begin_flag_rapid      bssBANK0     006C
-_delay_begin_flag_rapid$F782 bssBANK0     006B
-_delay_ms                    bssBANK0     006F
-_displayOptionsCLCD          text23       0EEF
-_durationTick_rapid          bssBANK1     00BC
-_durationTick_rapid$F780     bssBANK1     00B4
-_enabled_keys                bssBANK1     00CB
-_getRegisterValue            text12       0176
-_i2c_init                    text10       0252
-_i2c_read                    text18       0452
-_i2c_restart                 text17       0F32
-_i2c_start                   text16       0F4A
-_i2c_stop                    text15       0F62
-_i2c_wait_idle               text19       004B
-_i2c_write                   text14       0FA2
-_keys_pressed                bssBANK1     00C9
-_main                        maintext     02D0
-_parseTime                   text5        04DA
-_postscaler_val              bssBANK1     00CD
-_pr2_val                     bssBANK1     00CF
-_prescaler_val               bssBANK1     00D0
-_prescaler_val$F777          bssBANK1     00CE
-_rtc_gettime                 text13       05A4
-_rtc_gettime$911             cstackBANK0  0030
-_rtc_gettime$912             cstackBANK0  0032
-_rtc_init                    text3        034E
-_setRegisterValue            text9        00C9
-_setTimeRegisters            text4        03CE
-_stable_keys                 bssBANK0     0069
-_startTick_rapid             bssBANK1     00B8
-_startTick_rapid$F781        bssBANK1     00B0
-_systick_TMR0                bssBANK0     0065
-_systick_TMR2                bssBANK0     0061
-_timeToString                text2        0691
-_tmr0_val                    bssBANK0     006D
-_writeCLCD                   text24       0F1B
-_writeStringCLCD             text1        0F7A
-bcdToDecimal@value           cstackCOMMON 0075
-btemp                        (abs)        007E
-btemp0                       (abs)        007E
-btemp1                       (abs)        007F
-clear_ram0                   clrtext      0EC1
-debounceKeys@debounce_active bssBANK0     006E
-debounceKeys@startTick       bssBANK1     00C0
-decimalToBcd@value           cstackBANK0  0020
-displayOptionsCLCD@blink     cstackCOMMON 0074
-displayOptionsCLCD@cursor    cstackCOMMON 0073
-displayOptionsCLCD@disp      cstackCOMMON 0077
-end_of_initialization        cinit        07FC
-getRegisterValue@addr        cstackBANK0  0025
-getRegisterValue@value       cstackBANK0  0024
-i2c_init@Fosc                cstackBANK0  0020
-i2c_init@SCL_Freq            cstackBANK0  0024
-i2c_init@divider             cstackBANK0  002C
-i2c_read@ack                 cstackCOMMON 0079
-i2c_read@data                cstackCOMMON 0078
-i2c_read@timeout             cstackBANK0  0020
-i2c_wait_idle@timeout        cstackCOMMON 0074
-i2c_write@data               cstackBANK0  0021
-init_fetch0                  inittext     0EDC
-init_ram0                    inittext     0EE0
-intlevel0                    functab      0000
-intlevel1                    functab      0000
-intlevel2                    functab      0000
-intlevel3                    functab      0000
-intlevel4                    functab      0000
-intlevel5                    functab      0000
-ltemp0a                      (abs)        0080
-main@F1134                   dataBANK1    00D1
-main@curr                    cstackBANK0  005E
-main@line1                   cstackBANK0  003E
-main@line2                   cstackBANK0  004E
-parseTime@hours              cstackCOMMON 0074
-parseTime@iter               cstackCOMMON 0079
-parseTime@minutes            cstackCOMMON 0075
-parseTime@seconds            cstackCOMMON 0076
-parseTime@time               cstackCOMMON 0073
-reset_vec                    reset_vec    0000
-rtc_gettime@F1059            bssBANK1     00C4
-rtc_gettime@buffer           cstackBANK0  0029
-rtc_gettime@currentTime      cstackBANK0  0037
-rtc_gettime@hour             cstackBANK0  0036
-rtc_gettime@isPM             cstackBANK0  0034
-rtc_gettime@iter             cstackBANK0  0035
-rtc_init@Fosc                cstackBANK0  0030
-rtc_init@marker              cstackBANK0  0035
-rtc_init@seconds             cstackBANK0  0036
-rtc_init@time                cstackBANK0  0034
-setRegisterValue@addr        cstackBANK0  0023
-setRegisterValue@value       cstackBANK0  0022
-setTimeRegisters@hours       cstackBANK0  0023
-setTimeRegisters@minutes     cstackBANK0  0024
-setTimeRegisters@seconds     cstackBANK0  0025
-setTimeRegisters@time        cstackBANK0  0022
-start                        init         0000
-start_initialization         cinit        07DE
-timeToString@iter            cstackCOMMON 007A
-timeToString@str_begloc      cstackCOMMON 0079
-timeToString@time            cstackCOMMON 0077
-ttemp0a                      (abs)        007F
-writeCLCD@info               cstackCOMMON 0072
-writeCLCD@mode               cstackCOMMON 0070
-writeStringCLCD@iter         cstackCOMMON 0075
-writeStringCLCD@sel          cstackCOMMON 0076
-writeStringCLCD@start_Addr   cstackCOMMON 0074
-writeStringCLCD@string       cstackCOMMON 0073
-wtemp0                       (abs)        007E
-wtemp0a                      (abs)        007F
+?___lldiv                            cstackCOMMON 0072
+?___lwdiv                            cstackCOMMON 0072
+?___lwmod                            cstackCOMMON 0072
+?_debounceKeys                       cstackBANK0  0028
+?_rtc_gettime                        cstackBANK0  002A
+?_scanKeys_edge                      cstackBANK0  0037
+?_scanKeys_keypad_block              cstackBANK0  0045
+?_scanKeys_level                     cstackBANK0  0037
+?_scanKeys_raw                       cstackCOMMON 0075
+CLCD_init@blink                      cstackBANK0  0023
+CLCD_init@cursor                     cstackBANK0  0022
+CLCD_init@cursorID                   cstackBANK0  0020
+CLCD_init@disp                       cstackBANK0  0021
+_ADCON0                              (abs)        001F
+_ADCON0bits                          (abs)        001F
+_ADCON1                              (abs)        009F
+_ADCON1bits                          (abs)        009F
+_ADRESH                              (abs)        001E
+_ADRESL                              (abs)        009E
+_CLCD_init                           text31       06EF
+_INTCONbits                          (abs)        000B
+_OPTION_REGbits                      (abs)        0081
+_PIE1bits                            (abs)        008C
+_PIR1bits                            (abs)        000C
+_PORTB                               (abs)        0006
+_PORTD                               (abs)        0008
+_PORTEbits                           (abs)        0009
+_PR2                                 (abs)        0092
+_SSPADD                              (abs)        0093
+_SSPBUF                              (abs)        0013
+_SSPCON                              (abs)        0014
+_SSPCON2                             (abs)        0091
+_SSPCON2bits                         (abs)        0091
+_SSPCONbits                          (abs)        0014
+_SSPSTAT                             (abs)        0094
+_SSPSTATbits                         (abs)        0094
+_T2CONbits                           (abs)        0012
+_TMR0                                (abs)        0001
+_TMR0IF                              (abs)        005A
+_TMR2                                (abs)        0011
+_TRISB                               (abs)        0086
+_TRISCbits                           (abs)        0087
+_TRISD                               (abs)        0088
+_TRISE1                              (abs)        0449
+_TRISE2                              (abs)        044A
+__H__absolute__                      __absolute__ 0000
+__Habs1                              abs1         0000
+__Hbank0                             bank0        0000
+__Hbank1                             bank1        0000
+__Hbank2                             bank2        0000
+__Hbank3                             bank3        0000
+__HbssBANK0                          bssBANK0     0000
+__HbssBANK1                          bssBANK1     0000
+__HbssCOMMON                         bssCOMMON    0000
+__Hcinit                             cinit        0039
+__Hclrtext                           clrtext      0000
+__Hcode                              code         0000
+__Hcommon                            common       0000
+__Hconfig                            config       2008
+__HcstackBANK0                       cstackBANK0  0000
+__HcstackBANK1                       cstackBANK1  0000
+__HcstackCOMMON                      cstackCOMMON 0000
+__HdataBANK0                         dataBANK0    0000
+__HdataBANK1                         dataBANK1    0000
+__Heeprom_data                       eeprom_data  0000
+__Hend_init                          end_init     000F
+__Hfunctab                           functab      0000
+__Hheap                              heap         0000
+__HidataBANK0                        idataBANK0   0000
+__HidataBANK1                        idataBANK1   0000
+__Hinit                              init         000C
+__Hinittext                          inittext     0000
+__Hintentry                          intentry     000C
+__Hmaintext                          maintext     0000
+__Hpowerup                           powerup      0000
+__Hram                               ram          0000
+__Hreset_vec                         reset_vec    0003
+__Hsfr0                              sfr0         0000
+__Hsfr1                              sfr1         0000
+__Hsfr2                              sfr2         0000
+__Hsfr3                              sfr3         0000
+__Hsivt                              sivt         000C
+__Hspace_0                           (abs)        1000
+__Hspace_1                           (abs)        00D3
+__Hspace_2                           (abs)        0000
+__Hspace_3                           (abs)        0000
+__Hspace_4                           (abs)        400F
+__Hstack                             stack        0000
+__Hstrings                           strings      0000
+__Htext                              text         0000
+__L__absolute__                      __absolute__ 0000
+__Labs1                              abs1         0000
+__Lbank0                             bank0        0000
+__Lbank1                             bank1        0000
+__Lbank2                             bank2        0000
+__Lbank3                             bank3        0000
+__LbssBANK0                          bssBANK0     0000
+__LbssBANK1                          bssBANK1     0000
+__LbssCOMMON                         bssCOMMON    0000
+__Lcinit                             cinit        000F
+__Lclrtext                           clrtext      0000
+__Lcode                              code         0000
+__Lcommon                            common       0000
+__Lconfig                            config       0000
+__LcstackBANK0                       cstackBANK0  0000
+__LcstackBANK1                       cstackBANK1  0000
+__LcstackCOMMON                      cstackCOMMON 0000
+__LdataBANK0                         dataBANK0    0000
+__LdataBANK1                         dataBANK1    0000
+__Leeprom_data                       eeprom_data  0000
+__Lend_init                          end_init     000C
+__Lfunctab                           functab      0000
+__Lheap                              heap         0000
+__LidataBANK0                        idataBANK0   0000
+__LidataBANK1                        idataBANK1   0000
+__Linit                              init         000C
+__Linittext                          inittext     0000
+__Lintentry                          intentry     0004
+__Lmaintext                          maintext     0000
+__Lpowerup                           powerup      0000
+__Lram                               ram          0000
+__Lreset_vec                         reset_vec    0000
+__Lsfr0                              sfr0         0000
+__Lsfr1                              sfr1         0000
+__Lsfr2                              sfr2         0000
+__Lsfr3                              sfr3         0000
+__Lsivt                              sivt         000C
+__Lspace_0                           (abs)        0000
+__Lspace_1                           (abs)        0000
+__Lspace_2                           (abs)        0000
+__Lspace_3                           (abs)        0000
+__Lspace_4                           (abs)        0000
+__Lstack                             stack        0000
+__Lstrings                           strings      0000
+__Ltext                              text         0000
+__S0                                 (abs)        1000
+__S1                                 (abs)        00D3
+__S3                                 (abs)        0000
+___bmul                              text29       0B59
+___bmul@multiplicand                 cstackCOMMON 0072
+___bmul@multiplier                   cstackCOMMON 0074
+___bmul@product                      cstackCOMMON 0073
+___heap_hi                           (abs)        0000
+___heap_lo                           (abs)        0000
+___int_sp                            stack        0000
+___int_stack_hi                      stack        0000
+___int_stack_lo                      stack        0000
+___latbits                           (abs)        0002
+___lldiv                             text14       0EB3
+___lldiv@counter                     cstackBANK0  0025
+___lldiv@dividend                    cstackCOMMON 0076
+___lldiv@divisor                     cstackCOMMON 0072
+___lldiv@quotient                    cstackBANK0  0021
+___lwdiv                             text20       0D45
+___lwdiv@counter                     cstackCOMMON 0076
+___lwdiv@dividend                    cstackCOMMON 0074
+___lwdiv@divisor                     cstackCOMMON 0072
+___lwdiv@quotient                    cstackCOMMON 0077
+___lwmod                             text19       0CD1
+___lwmod@counter                     cstackCOMMON 0076
+___lwmod@dividend                    cstackCOMMON 0074
+___lwmod@divisor                     cstackCOMMON 0072
+___sp                                stack        0000
+___stack_hi                          stack        0000
+___stack_lo                          stack        0000
+___stackhi                           (abs)        0000
+___stacklo                           (abs)        0000
+__end_of_CLCD_init                   text31       0771
+__end_of___bmul                      text29       0B6C
+__end_of___lldiv                     text14       0F19
+__end_of___lwdiv                     text20       0D87
+__end_of___lwmod                     text19       0D09
+__end_of__initialization             cinit        0035
+__end_of__stringtab                  strings      0806
+__end_of_bcdToDecimal                text28       0BAB
+__end_of_debounceKeys                text6        026E
+__end_of_decimalToBcd                text11       0CD1
+__end_of_displayEventCLCD            text30       066B
+__end_of_displayOptionsCLCD          text32       0B95
+__end_of_displayTimestampCLCD        text17       0C23
+__end_of_getRegisterValue            text15       0F82
+__end_of_globalISR                   text34       0800
+__end_of_i2c_init                    text13       1000
+__end_of_i2c_read                    text26       05E3
+__end_of_i2c_restart                 text25       0BDA
+__end_of_i2c_start                   text24       0BF2
+__end_of_i2c_stop                    text23       0C0A
+__end_of_i2c_wait_idle               text27       0D45
+__end_of_i2c_write                   text22       0C9A
+__end_of_keypad_keys_init            text16       0B59
+__end_of_main                        maintext     04C9
+__end_of_parseTime                   text10       042F
+__end_of_rtc_gettime                 text21       035B
+__end_of_rtc_init                    text8        07F1
+__end_of_scanKeys_edge               text5        0E1A
+__end_of_scanKeys_keypad_block       text3        0EB3
+__end_of_scanKeys_level              text4        0C49
+__end_of_scanKeys_raw                text7        0559
+__end_of_setRegisterValue            text12       0DD0
+__end_of_setTimeRegisters            text9        06EF
+__end_of_timeToString                text18       0172
+__end_of_updateBB                    text2        0E65
+__end_of_writeCLCD                   text33       0BC2
+__end_of_writeStringCLCD             text1        0C71
+__initialization                     cinit        000F
+__pbssBANK0                          bssBANK0     0051
+__pbssBANK1                          bssBANK1     00A0
+__pbssCOMMON                         bssCOMMON    007A
+__pcstackBANK0                       cstackBANK0  0020
+__pcstackBANK1                       cstackBANK1  00D1
+__pcstackCOMMON                      cstackCOMMON 0070
+__pdataBANK0                         dataBANK0    006F
+__pdataBANK1                         dataBANK1    00C1
+__pidataBANK0                        idataBANK0   0003
+__pidataBANK1                        idataBANK1   0B38
+__pintentry                          intentry     0004
+__pmaintext                          maintext     042F
+__pstrings                           strings      0800
+__ptext1                             text1        0C49
+__ptext10                            text10       035B
+__ptext11                            text11       0C9A
+__ptext12                            text12       0D87
+__ptext13                            text13       0F82
+__ptext14                            text14       0EB3
+__ptext15                            text15       0F19
+__ptext16                            text16       0B48
+__ptext17                            text17       0C0A
+__ptext18                            text18       0039
+__ptext19                            text19       0CD1
+__ptext2                             text2        0E1A
+__ptext20                            text20       0D45
+__ptext21                            text21       026E
+__ptext22                            text22       0C71
+__ptext23                            text23       0BF2
+__ptext24                            text24       0BDA
+__ptext25                            text25       0BC2
+__ptext26                            text26       0559
+__ptext27                            text27       0D09
+__ptext28                            text28       0B95
+__ptext29                            text29       0B59
+__ptext3                             text3        0E65
+__ptext30                            text30       05E3
+__ptext31                            text31       06EF
+__ptext32                            text32       0B7F
+__ptext33                            text33       0BAB
+__ptext34                            text34       07F9
+__ptext4                             text4        0C23
+__ptext5                             text5        0DD0
+__ptext6                             text6        0172
+__ptext7                             text7        04C9
+__ptext8                             text8        0771
+__ptext9                             text9        066B
+__stringbase                         strings      0805
+__stringtab                          strings      0800
+_bb_gear                             dataBANK0    006F
+_bcdToDecimal                        text28       0B95
+_candidate_keys                      bssBANK1     00AB
+_debounceKeys                        text6        0172
+_decimalToBcd                        text11       0C9A
+_delay_begin_flag_rapid              bssCOMMON    007A
+_delay_begin_flag_rapid$F833         bssBANK0     0067
+_delay_ms                            bssBANK0     006D
+_displayEventCLCD                    text30       05E3
+_displayOptionsCLCD                  text32       0B7F
+_displayTimestampCLCD                text17       0C0A
+_durationTick_rapid                  bssBANK0     005D
+_durationTick_rapid$F831             bssBANK0     0051
+_enabled_keys                        bssBANK1     00AF
+_getRegisterValue                    text15       0F19
+_globalISR                           text34       07F9
+_i2c_init                            text13       0F82
+_i2c_read                            text26       0559
+_i2c_restart                         text25       0BC2
+_i2c_start                           text24       0BDA
+_i2c_stop                            text23       0BF2
+_i2c_wait_idle                       text27       0D09
+_i2c_write                           text22       0C71
+_keypad_keys_init                    text16       0B48
+_keys_pressed                        bssBANK1     00AD
+_line1                               dataBANK1    00C1
+_line2                               bssBANK1     00B1
+_main                                maintext     042F
+_parseTime                           text10       035B
+_postscaler_val                      bssBANK0     0068
+_pr2_val                             bssBANK0     006A
+_prescaler_val                       bssBANK0     006B
+_prescaler_val$F828                  bssBANK0     0069
+_rtc_gettime                         text21       026E
+_rtc_gettime$962                     cstackBANK0  0036
+_rtc_gettime$963                     cstackBANK0  0038
+_rtc_init                            text8        0771
+_scanKeys_edge                       text5        0DD0
+_scanKeys_keypad_block               text3        0E65
+_scanKeys_level                      text4        0C23
+_scanKeys_raw                        text7        04C9
+_setRegisterValue                    text12       0D87
+_setTimeRegisters                    text9        066B
+_stable_keys                         bssBANK0     0065
+_startTick_rapid                     bssBANK0     0059
+_startTick_rapid$F832                bssBANK1     00A0
+_systick_TMR0                        bssBANK0     0061
+_systick_TMR2                        bssBANK0     0055
+_timeToString                        text18       0039
+_tmr0_val                            bssCOMMON    007B
+_updateBB                            text2        0E1A
+_writeCLCD                           text33       0BAB
+_writeStringCLCD                     text1        0C49
+bcdToDecimal@value                   cstackCOMMON 0077
+btemp                                (abs)        007E
+btemp0                               (abs)        007E
+btemp1                               (abs)        007F
+clear_ram0                           clrtext      07F1
+debounceKeys@currTick                cstackBANK0  0028
+debounceKeys@debounce_active         bssBANK0     006C
+debounceKeys@iter                    cstackBANK0  0034
+debounceKeys@raw_keys                cstackBANK0  0035
+debounceKeys@startTick               bssBANK1     00A4
+debounceKeys@totTick                 cstackBANK0  002C
+decimalToBcd@value                   cstackCOMMON 0079
+displayEventCLCD@iter2               cstackCOMMON 0074
+displayEventCLCD@tmp                 cstackCOMMON 0073
+displayOptionsCLCD@blink             cstackCOMMON 0076
+displayOptionsCLCD@cursor            cstackCOMMON 0075
+displayOptionsCLCD@disp              cstackCOMMON 0079
+displayTimestampCLCD@curr            cstackBANK0  0040
+end_of_initialization                cinit        0035
+getRegisterValue@addr                cstackBANK0  002B
+getRegisterValue@value               cstackBANK0  002A
+i2c_init@Fosc                        cstackBANK0  0026
+i2c_init@SCL_Freq                    cstackBANK0  002A
+i2c_init@divider                     cstackBANK0  0032
+i2c_read@ack                         cstackBANK0  0021
+i2c_read@data                        cstackBANK0  0020
+i2c_read@timeout                     cstackBANK0  0026
+i2c_wait_idle@timeout                cstackCOMMON 0076
+i2c_write@data                       cstackBANK0  0027
+init_fetch0                          inittext     0B6C
+init_ram0                            inittext     0B70
+interrupt_function                   intentry     0004
+intlevel0                            functab      0000
+intlevel1                            functab      0000
+intlevel2                            functab      0000
+intlevel3                            functab      0000
+intlevel4                            functab      0000
+intlevel5                            functab      0000
+keypad_keys_init@sel_keys            cstackCOMMON 0072
+ltemp0a                              (abs)        0080
+main@ret                             cstackBANK1  00D2
+main@state                           cstackBANK1  00D1
+parseTime@hours                      cstackCOMMON 0076
+parseTime@iter                       cstackCOMMON 0079
+parseTime@minutes                    cstackCOMMON 0077
+parseTime@seconds                    cstackCOMMON 0078
+parseTime@time                       cstackCOMMON 0075
+reset_vec                            reset_vec    0000
+rtc_gettime@F1059                    bssBANK1     00A8
+rtc_gettime@buffer                   cstackBANK0  002F
+rtc_gettime@currentTime              cstackBANK0  003D
+rtc_gettime@hour                     cstackBANK0  003C
+rtc_gettime@isPM                     cstackBANK0  003A
+rtc_gettime@iter                     cstackBANK0  003B
+rtc_init@Fosc                        cstackBANK0  0036
+rtc_init@marker                      cstackBANK0  003B
+rtc_init@seconds                     cstackBANK0  003C
+rtc_init@time                        cstackBANK0  003A
+saved_w                              (abs)        007E
+scanKeys_edge@curr                   cstackBANK0  0037
+scanKeys_edge@keys                   cstackBANK0  0043
+scanKeys_edge@out_val                cstackBANK0  0041
+scanKeys_edge@tot                    cstackBANK0  003B
+scanKeys_keypad_block@block_delay_ms cstackBANK0  0045
+scanKeys_keypad_block@keypad_keys    cstackBANK0  0047
+scanKeys_keypad_block@scanType       cstackBANK0  0049
+scanKeys_level@curr                  cstackBANK0  0037
+scanKeys_level@tot                   cstackBANK0  003B
+scanKeys_raw@file                    cstackBANK0  0027
+scanKeys_raw@keypad_keys             cstackBANK0  0024
+scanKeys_raw@portb_status            cstackBANK0  0020
+scanKeys_raw@rank                    cstackBANK0  0026
+scanKeys_raw@row_mask                cstackBANK0  0023
+scanKeys_raw@trisb_status            cstackBANK0  0021
+scanKeys_raw@trisd_status            cstackBANK0  0022
+setRegisterValue@addr                cstackBANK0  0029
+setRegisterValue@value               cstackBANK0  0028
+setTimeRegisters@hours               cstackBANK0  0029
+setTimeRegisters@minutes             cstackBANK0  002A
+setTimeRegisters@seconds             cstackBANK0  002B
+setTimeRegisters@time                cstackBANK0  0028
+start                                init         000C
+start_initialization                 cinit        000F
+timeToString@iter2                   cstackBANK0  0029
+timeToString@str_begloc              cstackBANK0  0022
+timeToString@time                    cstackBANK0  0020
+ttemp0a                              (abs)        007F
+updateBB@opt                         cstackBANK0  004A
+updateBB@val                         cstackBANK0  004E
+writeCLCD@info                       cstackCOMMON 0074
+writeCLCD@mode                       cstackCOMMON 0072
+writeStringCLCD@iter                 cstackCOMMON 0077
+writeStringCLCD@sel                  cstackCOMMON 0078
+writeStringCLCD@start_Addr           cstackCOMMON 0076
+writeStringCLCD@string               cstackCOMMON 0075
+wtemp0                               (abs)        007E
+wtemp0a                              (abs)        007F
 
 
 MODULE INFORMATION
 
 Module		Function		Class		Link	Load	Size
 I2c_Interface.c
-		_i2c_start     		CODE           	0F4A	0000	24
-		_i2c_restart   		CODE           	0F32	0000	24
-		_i2c_write     		CODE           	0FA2	0000	41
-		_i2c_stop      		CODE           	0F62	0000	24
-		_i2c_read      		CODE           	0452	0000	136
-		_i2c_init      		CODE           	0252	0000	126
-		_i2c_wait_idle 		CODE           	004B	0000	60
+		_i2c_start     		CODE           	0BDA	0000	24
+		_i2c_restart   		CODE           	0BC2	0000	24
+		_i2c_write     		CODE           	0C71	0000	41
+		_i2c_stop      		CODE           	0BF2	0000	24
+		_i2c_read      		CODE           	0559	0000	138
+		_i2c_init      		CODE           	0F82	0000	126
+		_i2c_wait_idle 		CODE           	0D09	0000	60
 
-I2c_Interface.c estimated size: 435
+I2c_Interface.c estimated size: 437
+
+Keypad_Scanner.c
+		_scanKeys_raw  		CODE           	04C9	0000	144
+		_scanKeys_keypad_block		CODE           	0E65	0000	78
+		_scanKeys_edge 		CODE           	0DD0	0000	74
+		_debounceKeys  		CODE           	0172	0000	252
+		_scanKeys_level		CODE           	0C23	0000	38
+		_keypad_keys_init		CODE           	0B48	0000	17
+
+Keypad_Scanner.c estimated size: 603
 
 CLCD_Interface.c
-		_displayOptionsCLCD		CODE           	0EEF	0000	22
-		_CLCD_init     		CODE           	01DF	0000	115
-		_writeStringCLCD		CODE           	0F7A	0000	40
-		_writeCLCD     		CODE           	0F1B	0000	23
+		_displayOptionsCLCD		CODE           	0B7F	0000	22
+		_CLCD_init     		CODE           	06EF	0000	130
+		_writeStringCLCD		CODE           	0C49	0000	40
+		_writeCLCD     		CODE           	0BAB	0000	23
 
-CLCD_Interface.c estimated size: 200
+CLCD_Interface.c estimated size: 215
 
 rtc_interface.c
-		_decimalToBcd  		CODE           	0FCB	0000	53
-		_rtc_init      		CODE           	034E	0000	128
-		_rtc_gettime   		CODE           	05A4	0000	237
-		_getRegisterValue		CODE           	0176	0000	105
-		_parseTime     		CODE           	04DA	0000	202
-		_setRegisterValue		CODE           	00C9	0000	73
-		_bcdToDecimal  		CODE           	0F05	0000	22
-		_setTimeRegisters		CODE           	03CE	0000	132
+		_decimalToBcd  		CODE           	0C9A	0000	55
+		_rtc_init      		CODE           	0771	0000	128
+		_rtc_gettime   		CODE           	026E	0000	237
+		_getRegisterValue		CODE           	0F19	0000	105
+		_parseTime     		CODE           	035B	0000	212
+		_setRegisterValue		CODE           	0D87	0000	73
+		_bcdToDecimal  		CODE           	0B95	0000	22
+		_setTimeRegisters		CODE           	066B	0000	132
 
-rtc_interface.c estimated size: 952
+rtc_interface.c estimated size: 964
 
 D:\MPLABX\pic\sources\c99\common\lwdiv.c
-		___lwdiv       		CODE           	0087	0000	66
+		___lwdiv       		CODE           	0D45	0000	66
 
 D:\MPLABX\pic\sources\c99\common\lwdiv.c estimated size: 66
 
 D:\MPLABX\pic\sources\c99\common\Umul8.c
-		___bmul        		CODE           	0EC9	0000	19
+		___bmul        		CODE           	0B59	0000	19
 
 D:\MPLABX\pic\sources\c99\common\Umul8.c estimated size: 19
 
 Main.c
-		_main          		CODE           	02D0	0000	126
-		_timeToString  		CODE           	0691	0000	333
+		_main          		CODE           	042F	0000	154
+		_displayTimestampCLCD		CODE           	0C0A	0000	25
+		_updateBB      		CODE           	0E1A	0000	75
+		_timeToString  		CODE           	0039	0000	313
+		_globalISR     		CODE           	07F9	0000	7
+		_displayEventCLCD		CODE           	05E3	0000	136
 
-Main.c estimated size: 459
+Main.c estimated size: 710
 
 D:\MPLABX\pic\sources\c99\common\__lldiv.c
-		___lldiv       		CODE           	0112	0000	100
+		___lldiv       		CODE           	0EB3	0000	102
 
-D:\MPLABX\pic\sources\c99\common\__lldiv.c estimated size: 100
+D:\MPLABX\pic\sources\c99\common\__lldiv.c estimated size: 102
 
 shared
 		__stringtab    		STRING         	0800	0000	6
-		__initialization		CODE           	07DE	0000	30
+		__initialization		CODE           	000F	0000	38
 
-shared estimated size: 36
+shared estimated size: 44
 
 D:\MPLABX\pic\sources\c99\common\lwmod.c
-		___lwmod       		CODE           	0013	0000	56
+		___lwmod       		CODE           	0CD1	0000	56
 
 D:\MPLABX\pic\sources\c99\common\lwmod.c estimated size: 56
 
