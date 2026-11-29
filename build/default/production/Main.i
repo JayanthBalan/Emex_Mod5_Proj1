@@ -7,13 +7,7 @@
 # 1 "D:\\MPLABX\\pic\\include/language_support.h" 1 3
 # 2 "<built-in>" 2
 # 1 "Main.c" 2
-
-
-
-
-
-
-
+# 10 "Main.c"
 # 1 "D:\\MPLABX\\pic\\include/xc.h" 1 3
 # 18 "D:\\MPLABX\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -1884,17 +1878,18 @@ extern __bank0 unsigned char __resetbits;
 extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:\\MPLABX\\pic\\include/xc.h" 2 3
-# 9 "Main.c" 2
+# 11 "Main.c" 2
+
+
 
 #pragma config WDTE=OFF
-
 
 # 1 "./ADC_Interface.h" 1
 # 47 "./ADC_Interface.h"
     void adc_init(void);
     uint16_t adc_read(uint8_t channel);
     void adc_deinit(void);
-# 14 "Main.c" 2
+# 17 "Main.c" 2
 # 1 "./CLCD_Interface.h" 1
 # 40 "./CLCD_Interface.h"
     void CLCD_init(uint8_t cursorS, uint8_t cursorID, uint8_t disp, uint8_t cursor, uint8_t blink);
@@ -1905,7 +1900,7 @@ extern __bank0 __bit __timeout;
     void cursorReturnCLCD(void);
     void clearCLCD(void);
     void CLCD_deinit(void);
-# 15 "Main.c" 2
+# 18 "Main.c" 2
 # 1 "./I2C_Interface.h" 1
 # 28 "./I2C_Interface.h"
     void i2c_init(uint32_t Fosc, uint32_t SCL_Freq);
@@ -1921,54 +1916,13 @@ extern __bank0 __bit __timeout;
     uint8_t i2c_readBytes(uint8_t slave_addr, uint8_t *data, uint8_t size);
 
     void i2c_deinit(void);
-# 16 "Main.c" 2
+# 19 "Main.c" 2
 # 1 "./Keypad_Scanner.h" 1
 # 36 "./Keypad_Scanner.h"
     void keypad_keys_init(uint16_t sel_keys);
     uint16_t scanKeys_keypad_block(uint8_t scanType, uint8_t block_delay_ms);
-    uint16_t scanKeys_keypad_nonblock(uint8_t scanType, uint32_t currTick, uint32_t totTicks);
     void keypad_keys_deinit(void);
-# 17 "Main.c" 2
-# 1 "./non-block-delay-T0.h" 1
-# 21 "./non-block-delay-T0.h"
-    void nonBlockDelayT0_init(uint8_t load_tmr0, uint8_t activate_prescaler, uint8_t prescaler);
-    uint8_t timerT0_expired(uint32_t maxTick, uint32_t startTick);
-    void TMR0_ISR(void);
-    void nonBlockDelayT0_deinit(void);
-
-    void nonBlockDelayT0_init_rapid(uint8_t load_tmr0, uint8_t activate_prescaler, uint8_t prescaler, uint32_t delay_time_us, uint32_t Fosc);
-    uint8_t TMR0_ISR_rapid_1shot(void);
-    uint8_t TMR0_ISR_rapid_periodic(void);
-    void nonBlockDelayT0_deinit_rapid(void);
-
-    uint32_t getSysTick_TM0(void);
-    void startDelay_rapid_TM0(void);
-    uint32_t getDurationTick_TM0(uint32_t delay_time_us, uint32_t Fosc);
-
-    uint8_t block_TMR0(void);
-    void unblock_TMR0(uint8_t tmr0ie_state);
-# 18 "Main.c" 2
-# 1 "./non-block-delay-T2.h" 1
-# 24 "./non-block-delay-T2.h"
-    void nonBlockDelayT2_init(uint8_t load_pr2, uint8_t activate_scaler, uint8_t prescaler, uint8_t postscaler);
-    uint8_t timerT2_expired(uint32_t durationTick, uint32_t startTick);
-    void TMR2_ISR(void);
-    void nonBlockDelayT2_deinit(void);
-
-    void nonBlockDelayT2_init_rapid(uint8_t load_pr2, uint8_t activate_scaler, uint8_t prescaler, uint8_t postscaler, uint32_t delay_time_us, uint32_t Fosc);
-    uint8_t TMR2_ISR_rapid_1shot(void);
-    uint8_t TMR2_ISR_rapid_periodic(void);
-    void nonBlockDelayT2_deinit_rapid(void);
-
-    void startDelay_rapid_TM2(void);
-    uint32_t getSysTick_TM2(void);
-    uint32_t getDurationTick_TM2(uint32_t delay_time_us, uint32_t Fosc);
-
-    uint8_t block_TMR2(void);
-    void unblock_TMR2(uint8_t tmr2ie_state);
-    uint8_t pause_TMR2(void);
-    void play_TMR2(uint8_t tmr2on_state);
-# 19 "Main.c" 2
+# 20 "Main.c" 2
 # 1 "./rtc_interface.h" 1
 # 16 "./rtc_interface.h"
 typedef struct _rtc_time {
@@ -1984,8 +1938,18 @@ typedef struct _rtc_time {
     uint8_t rtc_init(uint32_t Fosc, const char *time);
     rtc_time_t rtc_gettime(void);
     void rtc_deinit(void);
-# 20 "Main.c" 2
-# 38 "Main.c"
+# 21 "Main.c" 2
+# 1 "./ext_eeprom_interface.h" 1
+# 23 "./ext_eeprom_interface.h"
+    void ext_eeprom_init(uint32_t Fosc);
+    uint8_t ext_eeprom_read(uint8_t addr);
+    uint8_t ext_eeprom_write(uint8_t addr, uint8_t data);
+    void ext_eeprom_write_bytes(uint8_t addr_beg, uint8_t len, const void *data);
+    void ext_eeprom_read_bytes(uint8_t addr_beg, uint8_t len, void *data);
+    void ext_eeprom_clear_bytes(uint8_t addr_beg, uint8_t len);
+    void ext_eeprom_deinit(void);
+# 22 "Main.c" 2
+# 48 "Main.c"
 typedef enum _sm_blackbox {
     BB_NC = 0,
     DEFAULT_SCREEN,
@@ -1994,41 +1958,85 @@ typedef enum _sm_blackbox {
     CLEAN_LOG
 } sm_blackbox_e;
 
+typedef struct _bb_quantum {
+    rtc_time_t time;
+    int8_t gear;
+    uint8_t speed;
+}bb_quantum_t;
+
 static void timeToString(rtc_time_t *time, char *str_begloc);
-static __attribute__((inline)) void displayTimestampCLCD(void);
 static __attribute__((inline)) void displayEventCLCD(void);
 static void displaySpeedCLCD(void);
 static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt);
+static void clr_ext_eeprom(void);
 
-static char line1[16U] = "TIME - EV - SP\0\0";
-static char line2[16U] = {0};
+static char line1[16U + 1U] = "TIME - EV - SP\0\0";
+static char line2[16U + 1U] = {0};
 
-static int8_t bb_gear = -1;
-static uint8_t bb_speed = 0U;
+static int8_t bb_gear;
+static uint8_t bb_speed;
+static uint8_t change_flag;
 
-void __attribute__((picinterrupt(("")))) globalISR(void) {
-
-}
+static uint16_t ext_eeprom_used_space = 0U;
 
 void main(void) {
+    bb_gear = -1;
+    bb_speed = 0U;
+    change_flag = 0U;
+
+    uint8_t bb_quant_len = (uint8_t)sizeof(bb_quantum_t);
     sm_blackbox_e state = DEFAULT_SCREEN;
 
-    while(rtc_init(20000000U, "23:21:04") != 0U);
+    while(rtc_init(20000000U, "22:27:42") != 0U);
     CLCD_init(0, 1, 1, 0, 0);
     keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3));
+    adc_init();
+    ext_eeprom_init(20000000U);
+
+    if(ext_eeprom_read(0x00U) != 0xBCU) {
+        ext_eeprom_write(0x00U, 0xBCU);
+        ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
+    }
+    else {
+        ext_eeprom_read_bytes(0x01U, (uint8_t)sizeof(uint16_t), (void*)&ext_eeprom_used_space);
+    }
+
+
+
+
 
     writeStringCLCD((const unsigned char*)line1, (((0) == 0U) ? (0x80 + ((0)%16U)) : (((0) == 1U) ? (0xC0 + ((0)%16U)) : (((0) == 2U) ? (0x94 + ((0)%16U)) : (((0) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
 
     while(1) {
         switch(state) {
             case DEFAULT_SCREEN: {
-                displayTimestampCLCD();
+                rtc_time_t curr_ts = {0};
+                curr_ts = rtc_gettime();
+                timeToString(&curr_ts, line2);
+
                 sm_blackbox_e ret = updateBB(scanKeys_keypad_block(0, 10U));
                 if(ret != BB_NC) {
                     state = ret;
                 }
+
                 displayEventCLCD();
+                displaySpeedCLCD();
+
                 writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+
+                if(change_flag == 1U) {
+                    bb_quantum_t curr_quant = {0};
+                    change_flag = 0U;
+
+                    curr_quant.gear = bb_gear;
+                    curr_quant.speed = bb_speed;
+                    curr_quant.time = curr_ts;
+
+                    ext_eeprom_write_bytes((0x03U + (uint8_t)(ext_eeprom_used_space*bb_quant_len)), bb_quant_len, (const void*)&curr_quant);
+                    ext_eeprom_used_space++;
+                    ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
+                }
+
                 break;
             }
             case LOGIN_SCREEN: {
@@ -2044,7 +2052,30 @@ void main(void) {
                 break;
             }
         }
-        _delay((unsigned long)((10)*(20000000U/4000.0)));
+        _delay((unsigned long)((100)*(20000000U/4000.0)));
+    }
+
+    return;
+}
+
+static void clr_ext_eeprom(void) {
+    uint8_t half_size = 0xFFU;
+    ext_eeprom_clear_bytes(0x00U, half_size);
+    ext_eeprom_clear_bytes(half_size, half_size);
+    while(1);
+}
+
+static void displaySpeedCLCD(void) {
+    int iter2 = 12;
+    uint16_t pot = adc_read(0U);
+    pot = (pot*99U)/1023U;
+
+    line2[iter2++] = (char)(pot/10U) + '0';
+    line2[iter2] = (char)(pot%10U) + '0';
+
+    if(bb_speed != (uint8_t)pot) {
+        bb_speed = (uint8_t)pot;
+        change_flag = 1U;
     }
 
     return;
@@ -2052,22 +2083,31 @@ void main(void) {
 
 static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt) {
     sm_blackbox_e val = BB_NC;
-    if((opt | (1 << 0)) == 1U) {
+    if((opt & (1 << 0)) != 0U) {
+        change_flag = 1U;
         bb_gear++;
         if(bb_gear > 8) {
             bb_gear = 0;
         }
     }
-    if((opt | (1 << 1)) == 1U) {
-        bb_gear--;
-        if(bb_gear < 0) {
-            bb_gear = 8;
+    if((opt & (1 << 1)) != 0U) {
+        change_flag = 1U;
+        if(bb_gear != -2) {
+            bb_gear--;
+            if(bb_gear < 0) {
+                bb_gear = 8;
+            }
+        }
+        else {
+            bb_gear = -1;
         }
     }
-    if((opt | (1 << 2)) == 1U) {
+    if((opt & (1 << 2)) != 0U) {
+        change_flag = 1U;
         bb_gear = -2;
     }
-    if((opt | (1 << 3)) == 1U) {
+    if((opt & (1 << 3)) != 0U) {
+        change_flag = 1U;
         val = LOGIN_SCREEN;
     }
 
@@ -2075,7 +2115,7 @@ static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt) {
 }
 
 static __attribute__((inline)) void displayEventCLCD(void) {
-    int iter2 = 10;
+    int iter2 = 9;
     switch(bb_gear) {
         case -2: {
             line2[iter2++] = 'C';
@@ -2124,14 +2164,6 @@ static __attribute__((inline)) void displayEventCLCD(void) {
         }
     }
     line2[iter2] = ' ';
-
-    return;
-}
-
-static __attribute__((inline)) void displayTimestampCLCD(void) {
-    rtc_time_t curr;
-    curr = rtc_gettime();
-    timeToString(&curr, line2);
 
     return;
 }

@@ -8,8 +8,6 @@
       <itemPath>CLCD_Interface.h</itemPath>
       <itemPath>I2C_Interface.h</itemPath>
       <itemPath>Keypad_Scanner.h</itemPath>
-      <itemPath>non-block-delay-T0.h</itemPath>
-      <itemPath>non-block-delay-T2.h</itemPath>
       <itemPath>ext_eeprom_interface.h</itemPath>
       <itemPath>rtc_interface.h</itemPath>
     </logicalFolder>
@@ -30,8 +28,6 @@
       <itemPath>CLCD_Interface.c</itemPath>
       <itemPath>I2c_Interface.c</itemPath>
       <itemPath>Keypad_Scanner.c</itemPath>
-      <itemPath>non-block-delay-T0.c</itemPath>
-      <itemPath>non-block-delay-T2.c</itemPath>
       <itemPath>ext_eeprom_interface.c</itemPath>
       <itemPath>rtc_interface.c</itemPath>
     </logicalFolder>

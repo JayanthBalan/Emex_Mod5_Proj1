@@ -181,19 +181,3 @@ uint16_t scanKeys_keypad_block(uint8_t scanType, uint8_t block_delay_ms) {
 
     return keypad_keys;
 }
-
-uint16_t scanKeys_keypad_nonblock(uint8_t scanType, uint32_t currTick, uint32_t totTicks) {
-    uint16_t keypad_keys;
-
-    if (scanType == KEYPAD_EDGE_TRIGGER) {
-        keypad_keys = scanKeys_edge(currTick, totTicks);
-    }
-    else if (scanType == KEYPAD_LEVEL_TRIGGER) {
-        keypad_keys = scanKeys_level(currTick, totTicks);
-    }
-    else {
-        keypad_keys = UINT16_C(0);
-    }
-
-    return keypad_keys;
-}

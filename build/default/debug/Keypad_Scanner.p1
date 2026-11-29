@@ -11,9 +11,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "324
 [; ;D:/MPLABX/packs/Microchip/PIC16Fxxx_DFP/1.8.167/xc8\pic\include\proc/pic16f877a.h: 324: extern volatile unsigned char PORTD __attribute__((address(0x008)));
 [v _PORTD `Vuc ~T0 @X0 0 e@8 ]
-[v F174 `(v ~T0 @X0 1 tf1`ul ]
+[v F170 `(v ~T0 @X0 1 tf1`ul ]
 "20 D:\MPLABX\pic\include/builtins.h
-[v __delay `JF174 ~T0 @X0 0 e ]
+[v __delay `JF170 ~T0 @X0 0 e ]
 [p i __delay ]
 "38 D:/MPLABX/packs/Microchip/PIC16Fxxx_DFP/1.8.167/xc8\pic\include\proc/pic16f877a.h
 [; ;D:/MPLABX/packs/Microchip/PIC16Fxxx_DFP/1.8.167/xc8\pic\include\proc/pic16f877a.h: 38: __asm("INDF equ 00h");
@@ -387,10 +387,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [f ]
 "99
 [; ;Keypad_Scanner.c: 99:     static uint8_t debounce_active;
-[v F1045 `uc ~T0 @X0 1 s debounce_active ]
+[v F1041 `uc ~T0 @X0 1 s debounce_active ]
 "100
 [; ;Keypad_Scanner.c: 100:     static uint32_t startTick;
-[v F1046 `ul ~T0 @X0 1 s startTick ]
+[v F1042 `ul ~T0 @X0 1 s startTick ]
 "102
 [; ;Keypad_Scanner.c: 102:     uint16_t raw_keys = scanKeys_raw();
 [v _raw_keys `us ~T0 @X0 1 a ]
@@ -440,10 +440,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 111 ]
 "117
 [; ;Keypad_Scanner.c: 117:         debounce_active = 0;
-[e = F1045 -> -> 0 `i `uc ]
+[e = F1041 -> -> 0 `i `uc ]
 "118
 [; ;Keypad_Scanner.c: 118:         startTick = 0UL;
-[e = F1046 -> 0 `ul ]
+[e = F1042 -> 0 `ul ]
 "120
 [; ;Keypad_Scanner.c: 120:         return stable_keys;
 [e ) _stable_keys ]
@@ -461,10 +461,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _candidate_keys _raw_keys ]
 "125
 [; ;Keypad_Scanner.c: 125:         startTick = currTick;
-[e = F1046 _currTick ]
+[e = F1042 _currTick ]
 "126
 [; ;Keypad_Scanner.c: 126:         debounce_active = 1;
-[e = F1045 -> -> 1 `i `uc ]
+[e = F1041 -> -> 1 `i `uc ]
 "128
 [; ;Keypad_Scanner.c: 128:         return stable_keys;
 [e ) _stable_keys ]
@@ -475,18 +475,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 116 ]
 "131
 [; ;Keypad_Scanner.c: 131:     if (debounce_active != 0) {
-[e $ ! != -> F1045 `i -> 0 `i 117  ]
+[e $ ! != -> F1041 `i -> 0 `i 117  ]
 {
 "132
 [; ;Keypad_Scanner.c: 132:         if ((currTick - startTick) >= totTick) {
-[e $ ! >= - _currTick F1046 _totTick 118  ]
+[e $ ! >= - _currTick F1042 _totTick 118  ]
 {
 "133
 [; ;Keypad_Scanner.c: 133:             stable_keys = candidate_keys;
 [e = _stable_keys _candidate_keys ]
 "134
 [; ;Keypad_Scanner.c: 134:             debounce_active = 0;
-[e = F1045 -> -> 0 `i `uc ]
+[e = F1041 -> -> 0 `i `uc ]
 "135
 [; ;Keypad_Scanner.c: 135:         }
 }
@@ -602,59 +602,4 @@ Version 4.0 HI-TECH Software Intermediate Code
 "183
 [; ;Keypad_Scanner.c: 183: }
 [e :UE 121 ]
-}
-"185
-[; ;Keypad_Scanner.c: 185: uint16_t scanKeys_keypad_nonblock(uint8_t scanType, uint32_t currTick, uint32_t totTicks) {
-[v _scanKeys_keypad_nonblock `(us ~T0 @X0 1 ef3`uc`ul`ul ]
-{
-[e :U _scanKeys_keypad_nonblock ]
-[v _scanType `uc ~T0 @X0 1 r1 ]
-[v _currTick `ul ~T0 @X0 1 r2 ]
-[v _totTicks `ul ~T0 @X0 1 r3 ]
-[f ]
-"186
-[; ;Keypad_Scanner.c: 186:     uint16_t keypad_keys;
-[v _keypad_keys `us ~T0 @X0 1 a ]
-"188
-[; ;Keypad_Scanner.c: 188:     if (scanType == 0) {
-[e $ ! == -> _scanType `i -> 0 `i 127  ]
-{
-"189
-[; ;Keypad_Scanner.c: 189:         keypad_keys = scanKeys_edge(currTick, totTicks);
-[e = _keypad_keys ( _scanKeys_edge (2 , _currTick _totTicks ]
-"190
-[; ;Keypad_Scanner.c: 190:     }
-}
-[e $U 128  ]
-"191
-[; ;Keypad_Scanner.c: 191:     else if (scanType == 1) {
-[e :U 127 ]
-[e $ ! == -> _scanType `i -> 1 `i 129  ]
-{
-"192
-[; ;Keypad_Scanner.c: 192:         keypad_keys = scanKeys_level(currTick, totTicks);
-[e = _keypad_keys ( _scanKeys_level (2 , _currTick _totTicks ]
-"193
-[; ;Keypad_Scanner.c: 193:     }
-}
-[e $U 130  ]
-"194
-[; ;Keypad_Scanner.c: 194:     else {
-[e :U 129 ]
-{
-"195
-[; ;Keypad_Scanner.c: 195:         keypad_keys = 0;
-[e = _keypad_keys -> -> 0 `i `us ]
-"196
-[; ;Keypad_Scanner.c: 196:     }
-}
-[e :U 130 ]
-[e :U 128 ]
-"198
-[; ;Keypad_Scanner.c: 198:     return keypad_keys;
-[e ) _keypad_keys ]
-[e $UE 126  ]
-"199
-[; ;Keypad_Scanner.c: 199: }
-[e :UE 126 ]
 }

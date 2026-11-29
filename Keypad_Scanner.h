@@ -35,7 +35,6 @@ extern "C" {
     
     void keypad_keys_init(uint16_t sel_keys);
     uint16_t scanKeys_keypad_block(uint8_t scanType, uint8_t block_delay_ms);
-    uint16_t scanKeys_keypad_nonblock(uint8_t scanType, uint32_t currTick, uint32_t totTicks);
     void keypad_keys_deinit(void);
     
 #ifdef	__cplusplus

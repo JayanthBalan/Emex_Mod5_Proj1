@@ -107,7 +107,6 @@ typedef uint32_t uint_fast32_t;
 # 36 "./Keypad_Scanner.h"
     void keypad_keys_init(uint16_t sel_keys);
     uint16_t scanKeys_keypad_block(uint8_t scanType, uint8_t block_delay_ms);
-    uint16_t scanKeys_keypad_nonblock(uint8_t scanType, uint32_t currTick, uint32_t totTicks);
     void keypad_keys_deinit(void);
 # 3 "Keypad_Scanner.c" 2
 # 1 "D:\\MPLABX\\pic\\include/xc.h" 1 3
@@ -2028,22 +2027,6 @@ uint16_t scanKeys_keypad_block(uint8_t scanType, uint8_t block_delay_ms) {
     }
     else if (scanType == 1) {
         keypad_keys = scanKeys_level(0x00000000, 0x00000000);
-    }
-    else {
-        keypad_keys = 0;
-    }
-
-    return keypad_keys;
-}
-
-uint16_t scanKeys_keypad_nonblock(uint8_t scanType, uint32_t currTick, uint32_t totTicks) {
-    uint16_t keypad_keys;
-
-    if (scanType == 0) {
-        keypad_keys = scanKeys_edge(currTick, totTicks);
-    }
-    else if (scanType == 1) {
-        keypad_keys = scanKeys_level(currTick, totTicks);
     }
     else {
         keypad_keys = 0;
