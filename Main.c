@@ -23,6 +23,7 @@
 #define LINE1_DEFAULT_SCREEN_TITLE "  TIME - EV - SP" "\0"
 #define LINE1_LOG_SCREEN_TITLE "# TIME   EV  SP" "\0"
 #define LINE1_LOGIN_SCREEN_TITLE "PASSWORD" "\0"
+#define LINE1_SET_TIME_SCREEN_TITLE "    HH:MM:SS    " "\0"
 
 #define EMPTY_LINE "                "
 
@@ -56,6 +57,10 @@
 #define MENU_SET_TIME_OPT "    SET TIME" "\0"
 #define MENU_CLEAN_LOG_OPT "    CLEAN LOG" "\0"
 
+#define LINE2_SET_TIME_SCREEN "    00:00:00    " "\0"
+#define LINE2_SET_TIME_SCREEN_IDX1 4
+#define LINE2_SET_TIME_SCREEN_IDX2 11
+
 #define LOG_VIEW_CLCD_OFFSET 2
 
 typedef enum _sm_blackbox {
@@ -65,8 +70,7 @@ typedef enum _sm_blackbox {
     LOG_SCREEN,
     SET_TIME_SCREEN,
     MENU_SCREEN,
-    CLEAN_LOG,
-    BB_COL_IDLE
+    CLEAN_LOG
 } sm_blackbox_e;
 
 typedef struct _bb_quantum {
@@ -83,6 +87,7 @@ static void scrub_ext_eeprom(void);
 static inline void str_equate(char *dest, char *src);
 static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant);
 static inline void clearLinesCLCD(void);
+static inline void stringToTime(char *str, char *time);
 
 static char line1[CLCD_LINE_LEN + 1U] = LINE1_DEFAULT_SCREEN_TITLE;
 static char line2[CLCD_LINE_LEN + 1U] = {0};
@@ -108,10 +113,11 @@ void main(void) {
     
     uint8_t ext_eeprom_log_flag;
     uint8_t ext_eeprom_log_flag2;
+    uint8_t setTimeScreenFlag;
     
     while(rtc_init(_XTAL_FREQ, __TIME__) != I2C_SUCCESS);
     CLCD_init(CLCD_OPTION_OFF, CLCD_OPTION_ON, CLCD_OPTION_ON, CLCD_OPTION_OFF, CLCD_OPTION_OFF);
-    keypad_keys_init(KEY0 | KEY1 | KEY2 | KEY3);
+    keypad_keys_init(KEY0 | KEY1 | KEY2 | KEY3 | KEY4 | KEY5);
     adc_init();
     ext_eeprom_init(_XTAL_FREQ);
     
@@ -144,8 +150,8 @@ void main(void) {
                 displaySpeedCLCD();
                 
                 if(change_flag == 1U) {
-                    bb_quantum_t curr_quant = {0};
                     change_flag = 0U;
+                    bb_quantum_t curr_quant = {0};
                     
                     curr_quant.gear = bb_gear;
                     curr_quant.speed = bb_speed;
@@ -165,18 +171,17 @@ void main(void) {
             }
             case LOGIN_SCREEN: {
                 if((password & 0x0F) == (PASSWORD_VALUE & 0x0F)) {
-                    __delay_ms(1000U);
+                    __delay_ms(500U);
                     state = MENU_SCREEN;
                     clearLinesCLCD();
                     break;
                 }
                 if(login_try >= LOGIN_TRIES) {
-                    __delay_ms(1000U);
+                    __delay_ms(500U);
                     state = DEFAULT_SCREEN;
-                    line2[0] = 0;
-                    line1[0] = 0;
                     password = 0U;
-                    writeStringCLCD((const unsigned char*)EMPTY_LINE, CLCD_GET_ADDR(1,0));
+                    clearLinesCLCD();
+                    str_equate(line1, LINE1_DEFAULT_SCREEN_TITLE);
                     break;
                 }
                 if(pass_iter >= PASSWORD_CNT) {
@@ -203,6 +208,13 @@ void main(void) {
                     password &= ~(1U << pass_iter);
                     line2[++pass_iter] = 0;
                 }
+                if((keys & KEY2) != 0U) {
+                    __delay_ms(500U);
+                    state = DEFAULT_SCREEN;
+                    password = 0U;
+                    clearLinesCLCD();
+                    str_equate(line1, LINE1_DEFAULT_SCREEN_TITLE);
+                }
                 
                 break;
             }
@@ -222,6 +234,7 @@ void main(void) {
                     }
                     else if(((menu_sel_iter == 0U) && (menu_iter%3U == 1U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 0U))) {
                         state = SET_TIME_SCREEN;
+                        setTimeScreenFlag = 0U;
                     }
                     else {
                         state = LOG_SCREEN;
@@ -259,6 +272,60 @@ void main(void) {
                 break;
             }
             case SET_TIME_SCREEN: {
+                static int time_mod_iter2 = LINE2_SET_TIME_SCREEN_IDX1;
+                
+                if(setTimeScreenFlag == 0U) {
+                    str_equate(line1, LINE1_SET_TIME_SCREEN_TITLE);
+                    str_equate(line2, LINE2_SET_TIME_SCREEN);
+                    setTimeScreenFlag = 1U;
+                }
+                
+                uint16_t keys = scanKeys_keypad_block(KEYPAD_EDGE_TRIGGER, DEBOUNCE_BLOCK_DELAY_MS);
+                if((keys & KEY0) != 0U) {
+                    line2[time_mod_iter2]++;
+                    if(line2[time_mod_iter2] > '9' || line2[time_mod_iter2] < '0') {
+                        line2[time_mod_iter2] = '0';
+                    }
+                }
+                if((keys & KEY1) != 0U) {
+                    time_mod_iter2++;
+                    if(time_mod_iter2 > LINE2_SET_TIME_SCREEN_IDX2) {
+                        time_mod_iter2 = LINE2_SET_TIME_SCREEN_IDX1;
+                    }
+                    if(line2[time_mod_iter2] == ':') {
+                        time_mod_iter2++;
+                    }
+                    line2[time_mod_iter2] = 'X';
+                }
+                if((keys & KEY2) != 0U) {
+                    state = DEFAULT_SCREEN;
+                    char time_mod[9];
+                    stringToTime(line2, time_mod);
+                    while(rtc_init(_XTAL_FREQ, time_mod) != I2C_SUCCESS);
+                    clearLinesCLCD();
+                    str_equate(line1, LINE1_DEFAULT_SCREEN_TITLE);
+                }
+                if((keys & KEY5) != 0U) {
+                    state = MENU_SCREEN;
+                    clearLinesCLCD();
+                }
+                if((keys & KEY4) != 0U) {                    
+                    time_mod_iter2--;
+                    if(time_mod_iter2 < LINE2_SET_TIME_SCREEN_IDX1) {
+                        time_mod_iter2 = LINE2_SET_TIME_SCREEN_IDX2;
+                    }
+                    if(line2[time_mod_iter2] == ':') {
+                        time_mod_iter2--;
+                    }
+                    line2[time_mod_iter2] = 'X';
+                }
+                if((keys & KEY3) != 0U) {
+                    line2[time_mod_iter2]--;
+                    if(line2[time_mod_iter2] < '0' || line2[time_mod_iter2] > '9') {
+                        line2[time_mod_iter2] = '9';
+                    }
+                }
+                
                 break;
             }
             case LOG_SCREEN: {
@@ -423,6 +490,14 @@ static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant) {
     
     line[0] = (char)(idx%10) + '0';
     line[1] = ' ';
+    
+    return;
+}
+
+static inline void stringToTime(char *str, char* time) {
+    for(int idx = LINE2_SET_TIME_SCREEN_IDX1; idx <= LINE2_SET_TIME_SCREEN_IDX2; idx++) {
+        time[idx - LINE2_SET_TIME_SCREEN_IDX1] = str[idx];
+    }
     
     return;
 }
