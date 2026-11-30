@@ -1949,12 +1949,14 @@ typedef struct _rtc_time {
     void ext_eeprom_clear_bytes(uint8_t addr_beg, uint8_t len);
     void ext_eeprom_deinit(void);
 # 22 "Main.c" 2
-# 48 "Main.c"
+# 61 "Main.c"
 typedef enum _sm_blackbox {
     BB_NC = 0,
     DEFAULT_SCREEN,
     LOGIN_SCREEN,
     LOG_SCREEN,
+    SET_TIME_SCREEN,
+    MENU_SCREEN,
     CLEAN_LOG
 } sm_blackbox_e;
 
@@ -1968,9 +1970,12 @@ static void timeToString(rtc_time_t *time, char *str_begloc);
 static __attribute__((inline)) void displayEventCLCD(void);
 static void displaySpeedCLCD(void);
 static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt);
-static void clr_ext_eeprom(void);
+static void scrub_ext_eeprom(void);
+static __attribute__((inline)) void str_equate(char *dest, char *src);
+static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant);
+static __attribute__((inline)) void clearLinesCLCD(void);
 
-static char line1[16U + 1U] = "TIME - EV - SP\0\0";
+static char line1[16U + 1U] = "  TIME - EV - SP" "\0";
 static char line2[16U + 1U] = {0};
 
 static int8_t bb_gear;
@@ -1978,6 +1983,7 @@ static uint8_t bb_speed;
 static uint8_t change_flag;
 
 static uint16_t ext_eeprom_used_space = 0U;
+static uint8_t ext_eeprom_circled = 0U;
 
 void main(void) {
     bb_gear = -1;
@@ -1987,7 +1993,14 @@ void main(void) {
     uint8_t bb_quant_len = (uint8_t)sizeof(bb_quantum_t);
     sm_blackbox_e state = DEFAULT_SCREEN;
 
-    while(rtc_init(20000000U, "22:27:48") != 0U);
+    uint8_t login_try = 0U;
+    uint8_t pass_iter = 0U;
+    uint8_t password = 0U;
+
+    uint8_t ext_eeprom_log_flag;
+    uint8_t ext_eeprom_log_flag2;
+
+    while(rtc_init(20000000U, "21:06:14") != 0U);
     CLCD_init(0, 1, 1, 0, 0);
     keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3));
     adc_init();
@@ -2005,8 +2018,6 @@ void main(void) {
 
 
 
-    writeStringCLCD((const unsigned char*)line1, (((0) == 0U) ? (0x80 + ((0)%16U)) : (((0) == 1U) ? (0xC0 + ((0)%16U)) : (((0) == 2U) ? (0x94 + ((0)%16U)) : (((0) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
-
     while(1) {
         switch(state) {
             case DEFAULT_SCREEN: {
@@ -2017,12 +2028,11 @@ void main(void) {
                 sm_blackbox_e ret = updateBB(scanKeys_keypad_block(0, 10U));
                 if(ret != BB_NC) {
                     state = ret;
+                    clearLinesCLCD();
                 }
 
                 displayEventCLCD();
                 displaySpeedCLCD();
-
-                writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
 
                 if(change_flag == 1U) {
                     bb_quantum_t curr_quant = {0};
@@ -2032,6 +2042,11 @@ void main(void) {
                     curr_quant.speed = bb_speed;
                     curr_quant.time = curr_ts;
 
+                    if((0x03U + (uint8_t)(ext_eeprom_used_space*bb_quant_len) + bb_quant_len) > 0xFFU) {
+                        ext_eeprom_used_space = 0U;
+                        ext_eeprom_circled = 1U;
+                    }
+
                     ext_eeprom_write_bytes((0x03U + (uint8_t)(ext_eeprom_used_space*bb_quant_len)), bb_quant_len, (const void*)&curr_quant);
                     ext_eeprom_used_space++;
                     ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
@@ -2040,29 +2055,288 @@ void main(void) {
                 break;
             }
             case LOGIN_SCREEN: {
+                if((password & 0x0F) == (0x0A & 0x0F)) {
+                    _delay((unsigned long)((1000U)*(20000000U/4000.0)));
+                    state = MENU_SCREEN;
+                    clearLinesCLCD();
+                    break;
+                }
+                if(login_try >= 4U) {
+                    _delay((unsigned long)((1000U)*(20000000U/4000.0)));
+                    state = DEFAULT_SCREEN;
+                    line2[0] = 0;
+                    line1[0] = 0;
+                    password = 0U;
+                    writeStringCLCD((const unsigned char*)"                ", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+                    break;
+                }
+                if(pass_iter >= 4U) {
+                    _delay((unsigned long)((1000U)*(20000000U/4000.0)));
+                    pass_iter = 0U;
+                    login_try++;
+                    password = 0U;
+                    line2[0] = 0;
+                    line1[0] = 0;
+                    writeStringCLCD((const unsigned char*)"                ", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+                    break;
+                }
+
+                str_equate(line1, "PASSWORD" "\0");
+
+                uint16_t keys = scanKeys_keypad_block(0, 10U);
+                if((keys & (1 << 0)) != 0U) {
+                    line2[pass_iter] = '*';
+                    password |= (1U << pass_iter);
+                    line2[++pass_iter] = 0;
+                }
+                if((keys & (1 << 1)) != 0U) {
+                    line2[pass_iter] = '*';
+                    password &= ~(1U << pass_iter);
+                    line2[++pass_iter] = 0;
+                }
+
+                break;
+            }
+            case MENU_SCREEN: {
+                static uint8_t menu_iter = 0U;
+                static uint8_t menu_sel_iter = 0U;
+                static char *menu_opts[3] = {"    VIEW LOG" "\0", "    SET TIME" "\0", "    CLEAN LOG" "\0"};
+
+                uint16_t keys = scanKeys_keypad_block(0, 10U);
+                if((keys & (1 << 0)) != 0U) {
+                    menu_sel_iter++;
+                    clearCLCD();
+                }
+                if((keys & (1 << 1)) != 0U) {
+                    if(((menu_sel_iter == 0U) && (menu_iter%3U == 2U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 1U))) {
+                        state = CLEAN_LOG;
+                    }
+                    else if(((menu_sel_iter == 0U) && (menu_iter%3U == 1U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 0U))) {
+                        state = SET_TIME_SCREEN;
+                    }
+                    else {
+                        state = LOG_SCREEN;
+                        ext_eeprom_log_flag = 0U;
+                        ext_eeprom_log_flag2 = 0U;
+                    }
+                    clearLinesCLCD();
+                    break;
+                }
+                if((keys & (1 << 2)) != 0U) {
+                    state = DEFAULT_SCREEN;
+                    clearLinesCLCD();
+                    str_equate(line1, "  TIME - EV - SP" "\0");
+                    break;
+                }
+
+                if(menu_sel_iter > 1U) {
+                    menu_iter++;
+                    menu_sel_iter = 0U;
+                    clearCLCD();
+                }
+
+                str_equate(line1, menu_opts[(menu_iter%3U)]);
+                str_equate(line2, menu_opts[((menu_iter + 1U)%3U)]);
+
+                if(menu_sel_iter%2U == 0U) {
+                    line1[0] = '-';
+                    line1[1] = '>';
+                }
+                else {
+                    line2[0] = '-';
+                    line2[1] = '>';
+                }
+
+                break;
+            }
+            case SET_TIME_SCREEN: {
                 break;
             }
             case LOG_SCREEN: {
+                static uint8_t ext_eeprom_log_iter = 0U;
+                if(ext_eeprom_log_flag2 == 0U) {
+                    str_equate(line1, "# TIME   EV  SP" "\0");
+                    ext_eeprom_log_iter = 0U;
+                    ext_eeprom_log_flag2 = 1U;
+                }
+                if(ext_eeprom_circled == 1U && ext_eeprom_log_flag == 0U) {
+                    ext_eeprom_log_iter = (uint8_t)(ext_eeprom_used_space + 1U);
+                    ext_eeprom_log_flag = 1U;
+                }
+
+                uint16_t keys = scanKeys_keypad_block(0, 10U);
+                if((keys & (1 << 0)) != 0U) {
+                    ext_eeprom_log_iter++;
+                    clearCLCD();
+                }
+                if((keys & (1 << 1)) != 0U) {
+                    if(ext_eeprom_log_iter == 0U && ext_eeprom_circled == 0U) {
+                        ext_eeprom_log_iter = (uint8_t)(ext_eeprom_used_space - 1U);
+                    }
+                    else {
+                        ext_eeprom_log_iter--;
+                    }
+                    clearCLCD();
+                }
+                if((keys & (1 << 2)) != 0U) {
+                    clearLinesCLCD();
+                    state = MENU_SCREEN;
+                    break;
+                }
+
+                if((ext_eeprom_circled == 0U && ext_eeprom_log_iter >= ext_eeprom_used_space) || (ext_eeprom_circled == 1U)) {
+                    ext_eeprom_log_iter = 0U;
+                }
+                if((keys & ((1 << 0) | (1 << 1))) != 0U) {
+                    bb_quantum_t quantum1, quantum2;
+                    ext_eeprom_read_bytes((0x03U + (uint8_t)(ext_eeprom_log_iter*bb_quant_len)), bb_quant_len, &quantum1);
+                    ext_eeprom_read_bytes((0x03U + (uint8_t)((ext_eeprom_log_iter + 1U)*bb_quant_len)), bb_quant_len, &quantum2);
+
+                    fillLogLineCLCD((int)ext_eeprom_log_iter, 0, quantum1);
+                    if((ext_eeprom_log_iter + 1U) < ext_eeprom_used_space) {
+                        fillLogLineCLCD((int)(ext_eeprom_log_iter + 1U), 1, quantum2);
+                    }
+                    else {
+                        line2[0] = '\0';
+                    }
+                }
+
                 break;
             }
             case CLEAN_LOG: {
+                writeStringCLCD((const unsigned char*)"Scrubbing", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+                scrub_ext_eeprom();
+                writeStringCLCD((const unsigned char*)"BlackBox Reset", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+                _delay((unsigned long)((1000)*(20000000U/4000.0)));
+                writeStringCLCD((const unsigned char*)"                ", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+
+                line2[0] = 0;
+                state = DEFAULT_SCREEN;
+                ext_eeprom_used_space = 0U;
+
+                str_equate(line1, "  TIME - EV - SP" "\0");
+                ext_eeprom_write(0x00U, 0xBCU);
+                ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
                 break;
             }
             case BB_NC: {
                 break;
             }
         }
-        _delay((unsigned long)((100)*(20000000U/4000.0)));
+        _delay((unsigned long)((50)*(20000000U/4000.0)));
+        writeStringCLCD((const unsigned char*)line1, (((0) == 0U) ? (0x80 + ((0)%16U)) : (((0) == 1U) ? (0xC0 + ((0)%16U)) : (((0) == 2U) ? (0x94 + ((0)%16U)) : (((0) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+        writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
     }
 
     return;
 }
 
-static void clr_ext_eeprom(void) {
+static __attribute__((inline)) void clearLinesCLCD(void) {
+    clearCLCD();
+    line1[0] = 0;
+    line2[0] = 0;
+
+    return;
+}
+
+static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant) {
+    char *line = (line_num == 1U) ? line2 : line1;
+    int iter = 12 + 2;
+
+    for(int x = 0; x < (16U + 1U); x++) {
+        line[x] = ' ';
+    }
+    line[16U] = 0;
+
+    line[iter++] = (char)(quant.speed/10U) + '0';
+    line[iter++] = (char)(quant.speed%10U) + '0';
+
+    iter = 9 + 2;
+    switch(quant.gear) {
+        case -2: {
+            line[iter++] = 'C';
+            break;
+        }
+        case 0: {
+            line[iter++] = 'N';
+            break;
+        }
+        case 1: {
+            line[iter++] = '1';
+            break;
+        }
+        case 2: {
+            line[iter++] = '2';
+            break;
+        }
+        case 3: {
+            line[iter++] = '3';
+            break;
+        }
+        case 4: {
+            line[iter++] = '4';
+            break;
+        }
+        case 5: {
+            line[iter++] = '5';
+            break;
+        }
+        case 6: {
+            line[iter++] = '6';
+            break;
+        }
+        case 7: {
+            line[iter++] = 'R';
+            break;
+        }
+        case 8: {
+            line[iter++] = 'P';
+            break;
+        }
+        default: {
+            const char *tmp = "ON";
+            line[iter++] = tmp[0];
+            line[iter++] = tmp[1];
+        }
+    }
+    line[iter] = ' ';
+
+    iter = 2;
+    line[iter++] = (quant.time.hours / 10U) + '0';
+    line[iter++] = (quant.time.hours % 10U) + '0';
+    line[iter++] = ':';
+    line[iter++] = (quant.time.minutes / 10U) + '0';
+    line[iter++] = (quant.time.minutes % 10U) + '0';
+    line[iter++] = ':';
+    line[iter++] = (quant.time.seconds / 10U) + '0';
+    line[iter++] = (quant.time.seconds % 10U) + '0';
+    line[iter] = ' ';
+
+    line[0] = (char)(idx%10) + '0';
+    line[1] = ' ';
+
+    return;
+}
+
+static __attribute__((inline)) void str_equate(char *dest, char *src) {
+    int x = 0;
+    while(src[x] != 0) {
+        dest[x] = src[x];
+        x++;
+    }
+    dest[x] = 0;
+
+    return;
+}
+
+static void scrub_ext_eeprom(void) {
     uint8_t half_size = 0xFFU;
     ext_eeprom_clear_bytes(0x00U, half_size);
     ext_eeprom_clear_bytes(half_size, half_size);
-    while(1);
+    writeStringCLCD((const unsigned char*)"CLEAR COMPLETE", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+
+
+
 }
 
 static void displaySpeedCLCD(void) {
@@ -2070,6 +2344,8 @@ static void displaySpeedCLCD(void) {
     uint16_t pot = adc_read(0U);
     pot = (pot*99U)/1023U;
 
+    line2[iter2++] = ' ';
+    line2[iter2++] = ' ';
     line2[iter2++] = (char)(pot/10U) + '0';
     line2[iter2] = (char)(pot%10U) + '0';
 
@@ -2107,7 +2383,6 @@ static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt) {
         bb_gear = -2;
     }
     if((opt & (1 << 3)) != 0U) {
-        change_flag = 1U;
         val = LOGIN_SCREEN;
     }
 
@@ -2178,7 +2453,7 @@ static void timeToString(rtc_time_t *time, char *str_begloc) {
     str_begloc[iter2++] = ':';
     str_begloc[iter2++] = (time->seconds / 10U) + '0';
     str_begloc[iter2++] = (time->seconds % 10U) + '0';
-    str_begloc[iter2++] = ' ';
+    str_begloc[iter2] = ' ';
 
     return;
 }

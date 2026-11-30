@@ -4,14 +4,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./rtc_interface.h: 16: typedef struct _rtc_time {
 [s S99 `uc 1 `uc 1 `uc 1 ]
 [n S99 _rtc_time seconds minutes hours ]
-"56 Main.c
-[; ;Main.c: 56: typedef struct _bb_quantum {
+"71 Main.c
+[; ;Main.c: 71: typedef struct _bb_quantum {
 [s S100 `S99 1 `c 1 `uc 1 ]
 [n S100 _bb_quantum time gear speed ]
-"83
-[; ;Main.c: 83:     sm_blackbox_e state = DEFAULT_SCREEN;
-[c E1087 0 1 2 3 4 .. ]
-[n E1087 _sm_blackbox BB_NC DEFAULT_SCREEN LOGIN_SCREEN LOG_SCREEN CLEAN_LOG  ]
+"102
+[; ;Main.c: 102:     sm_blackbox_e state = DEFAULT_SCREEN;
+[c E1087 0 1 2 3 4 5 6 .. ]
+[n E1087 _sm_blackbox BB_NC DEFAULT_SCREEN LOGIN_SCREEN LOG_SCREEN SET_TIME_SCREEN MENU_SCREEN CLEAN_LOG  ]
 "26 ./rtc_interface.h
 [; ;./rtc_interface.h: 26:     uint8_t rtc_init(uint32_t Fosc, const char *time);
 [v _rtc_init `(uc ~T0 @X0 0 ef2`ul`*Cuc ]
@@ -39,33 +39,50 @@ Version 4.0 HI-TECH Software Intermediate Code
 "27
 [; ;./ext_eeprom_interface.h: 27:     void ext_eeprom_read_bytes(uint8_t addr_beg, uint8_t len, void *data);
 [v _ext_eeprom_read_bytes `(v ~T0 @X0 0 ef3`uc`uc`*v ]
-"42 ./CLCD_Interface.h
-[; ;./CLCD_Interface.h: 42:     void writeStringCLCD(const unsigned char *string, uint8_t start_Addr);
-[v _writeStringCLCD `(v ~T0 @X0 0 ef2`*Cuc`uc ]
 "27 ./rtc_interface.h
 [; ;./rtc_interface.h: 27:     rtc_time_t rtc_gettime(void);
 [v _rtc_gettime `(S99 ~T0 @X0 0 ef ]
-"62 Main.c
-[; ;Main.c: 62: static void timeToString(rtc_time_t *time, char *str_begloc);
+"77 Main.c
+[; ;Main.c: 77: static void timeToString(rtc_time_t *time, char *str_begloc);
 [v _timeToString `(v ~T0 @X0 0 sf2`*S99`*uc ]
-[v F1106 `(E1087 ~T0 @X0 1 tf1`us ]
-"65
-[; ;Main.c: 65: static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt);
-[v _updateBB `TF1106 ~T0 @X0 0 s ]
+[v F1108 `(E1087 ~T0 @X0 1 tf1`us ]
+"80
+[; ;Main.c: 80: static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt);
+[v _updateBB `TF1108 ~T0 @X0 0 s ]
 "37 ./Keypad_Scanner.h
 [; ;./Keypad_Scanner.h: 37:     uint16_t scanKeys_keypad_block(uint8_t scanType, uint8_t block_delay_ms);
 [v _scanKeys_keypad_block `(us ~T0 @X0 0 ef2`uc`uc ]
-[v F1103 `(v ~T0 @X0 1 tf ]
-"63 Main.c
-[; ;Main.c: 63: static __attribute__((inline)) void displayEventCLCD(void);
-[v _displayEventCLCD `TF1103 ~T0 @X0 0 s ]
-"64
-[; ;Main.c: 64: static void displaySpeedCLCD(void);
+[v F1120 `(v ~T0 @X0 1 tf ]
+"84 Main.c
+[; ;Main.c: 84: static __attribute__((inline)) void clearLinesCLCD(void);
+[v _clearLinesCLCD `TF1120 ~T0 @X0 0 s ]
+[v F1105 `(v ~T0 @X0 1 tf ]
+"78
+[; ;Main.c: 78: static __attribute__((inline)) void displayEventCLCD(void);
+[v _displayEventCLCD `TF1105 ~T0 @X0 0 s ]
+"79
+[; ;Main.c: 79: static void displaySpeedCLCD(void);
 [v _displaySpeedCLCD `(v ~T0 @X0 0 sf ]
 [v F164 `(v ~T0 @X0 1 tf1`ul ]
 "20 D:\MPLABX\pic\include/builtins.h
 [v __delay `JF164 ~T0 @X0 0 e ]
 [p i __delay ]
+"42 ./CLCD_Interface.h
+[; ;./CLCD_Interface.h: 42:     void writeStringCLCD(const unsigned char *string, uint8_t start_Addr);
+[v _writeStringCLCD `(v ~T0 @X0 0 ef2`*Cuc`uc ]
+[v F1112 `(v ~T0 @X0 1 tf2`*uc`*uc ]
+"82 Main.c
+[; ;Main.c: 82: static __attribute__((inline)) void str_equate(char *dest, char *src);
+[v _str_equate `TF1112 ~T0 @X0 0 s ]
+"46 ./CLCD_Interface.h
+[; ;./CLCD_Interface.h: 46:     void clearCLCD(void);
+[v _clearCLCD `(v ~T0 @X0 0 ef ]
+"83 Main.c
+[; ;Main.c: 83: static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant);
+[v _fillLogLineCLCD `(v ~T0 @X0 0 sf3`i`uc`S100 ]
+"81
+[; ;Main.c: 81: static void scrub_ext_eeprom(void);
+[v _scrub_ext_eeprom `(v ~T0 @X0 0 sf ]
 "28 ./ext_eeprom_interface.h
 [; ;./ext_eeprom_interface.h: 28:     void ext_eeprom_clear_bytes(uint8_t addr_beg, uint8_t len);
 [v _ext_eeprom_clear_bytes `(v ~T0 @X0 0 ef2`uc`uc ]
@@ -254,11 +271,13 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; <" EECON2 equ 018Dh ;# ">
 "14 Main.c
 [p x WDTE=OFF ]
-"68
-[; ;Main.c: 68: static char line1[16U + 1U] = "TIME - EV - SP\0\0";
+"86
+[; ;Main.c: 86: static char line1[16U + 1U] = "  TIME - EV - SP" "\0";
 [v _line1 `uc ~T0 @X0 -> 17 `i s ]
 [i _line1
 :U ..
+-> 32 `c
+-> 32 `c
 -> 84 `c
 -> 73 `c
 -> 77 `c
@@ -274,170 +293,189 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> 83 `c
 -> 80 `c
 -> 0 `c
--> 0 `c
--> 0 `c
 ..
 ]
-"69
-[; ;Main.c: 69: static char line2[16U + 1U] = {0};
+"87
+[; ;Main.c: 87: static char line2[16U + 1U] = {0};
 [v _line2 `uc ~T0 @X0 -> 17 `i s ]
 [i _line2
 :U ..
 -> -> 0 `i `uc
 ..
 ]
-"71
-[; ;Main.c: 71: static int8_t bb_gear;
+"89
+[; ;Main.c: 89: static int8_t bb_gear;
 [v _bb_gear `c ~T0 @X0 1 s ]
-"72
-[; ;Main.c: 72: static uint8_t bb_speed;
+"90
+[; ;Main.c: 90: static uint8_t bb_speed;
 [v _bb_speed `uc ~T0 @X0 1 s ]
-"73
-[; ;Main.c: 73: static uint8_t change_flag;
+"91
+[; ;Main.c: 91: static uint8_t change_flag;
 [v _change_flag `uc ~T0 @X0 1 s ]
-"75
-[; ;Main.c: 75: static uint16_t ext_eeprom_used_space = 0U;
+"93
+[; ;Main.c: 93: static uint16_t ext_eeprom_used_space = 0U;
 [v _ext_eeprom_used_space `us ~T0 @X0 1 s ]
 [i _ext_eeprom_used_space
 -> -> 0 `ui `us
 ]
+"94
+[; ;Main.c: 94: static uint8_t ext_eeprom_circled = 0U;
+[v _ext_eeprom_circled `uc ~T0 @X0 1 s ]
+[i _ext_eeprom_circled
+-> -> 0 `ui `uc
+]
 [v $root$_main `(v ~T0 @X0 0 e ]
-"77
-[; ;Main.c: 77: void main(void) {
+"96
+[; ;Main.c: 96: void main(void) {
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
-"78
-[; ;Main.c: 78:     bb_gear = -1;
+"97
+[; ;Main.c: 97:     bb_gear = -1;
 [e = _bb_gear -> -U -> 1 `i `c ]
-"79
-[; ;Main.c: 79:     bb_speed = 0U;
+"98
+[; ;Main.c: 98:     bb_speed = 0U;
 [e = _bb_speed -> -> 0 `ui `uc ]
-"80
-[; ;Main.c: 80:     change_flag = 0U;
+"99
+[; ;Main.c: 99:     change_flag = 0U;
 [e = _change_flag -> -> 0 `ui `uc ]
-"82
-[; ;Main.c: 82:     uint8_t bb_quant_len = (uint8_t)sizeof(bb_quantum_t);
+"101
+[; ;Main.c: 101:     uint8_t bb_quant_len = (uint8_t)sizeof(bb_quantum_t);
 [v _bb_quant_len `uc ~T0 @X0 1 a ]
 [e = _bb_quant_len -> -> # `S100 `ui `uc ]
-"83
-[; ;Main.c: 83:     sm_blackbox_e state = DEFAULT_SCREEN;
+"102
+[; ;Main.c: 102:     sm_blackbox_e state = DEFAULT_SCREEN;
 [v _state `E1087 ~T0 @X0 1 a ]
 [e = _state . `E1087 1 ]
-"85
-[; ;Main.c: 85:     while(rtc_init(20000000U, "22:27:48") != 0U);
+"104
+[; ;Main.c: 104:     uint8_t login_try = 0U;
+[v _login_try `uc ~T0 @X0 1 a ]
+[e = _login_try -> -> 0 `ui `uc ]
+"105
+[; ;Main.c: 105:     uint8_t pass_iter = 0U;
+[v _pass_iter `uc ~T0 @X0 1 a ]
+[e = _pass_iter -> -> 0 `ui `uc ]
+"106
+[; ;Main.c: 106:     uint8_t password = 0U;
+[v _password `uc ~T0 @X0 1 a ]
+[e = _password -> -> 0 `ui `uc ]
+"108
+[; ;Main.c: 108:     uint8_t ext_eeprom_log_flag;
+[v _ext_eeprom_log_flag `uc ~T0 @X0 1 a ]
+"109
+[; ;Main.c: 109:     uint8_t ext_eeprom_log_flag2;
+[v _ext_eeprom_log_flag2 `uc ~T0 @X0 1 a ]
+"111
+[; ;Main.c: 111:     while(rtc_init(20000000U, "21:06:14") != 0U);
 [e $U 102  ]
 [e :U 103 ]
 [e :U 102 ]
 [e $ != -> ( _rtc_init (2 , -> 20000000 `ul :s 1C `ui -> 0 `ui 103  ]
 [e :U 104 ]
-"86
-[; ;Main.c: 86:     CLCD_init(0, 1, 1, 0, 0);
+"112
+[; ;Main.c: 112:     CLCD_init(0, 1, 1, 0, 0);
 [e ( _CLCD_init (4 , , , , -> -> 0 `i `uc -> -> 1 `i `uc -> -> 1 `i `uc -> -> 0 `i `uc -> -> 0 `i `uc ]
-"87
-[; ;Main.c: 87:     keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3));
+"113
+[; ;Main.c: 113:     keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3));
 [e ( _keypad_keys_init (1 -> | | | << -> 1 `i -> 0 `i << -> 1 `i -> 1 `i << -> 1 `i -> 2 `i << -> 1 `i -> 3 `i `us ]
-"88
-[; ;Main.c: 88:     adc_init();
+"114
+[; ;Main.c: 114:     adc_init();
 [e ( _adc_init ..  ]
-"89
-[; ;Main.c: 89:     ext_eeprom_init(20000000U);
+"115
+[; ;Main.c: 115:     ext_eeprom_init(20000000U);
 [e ( _ext_eeprom_init (1 -> 20000000 `ul ]
-"91
-[; ;Main.c: 91:     if(ext_eeprom_read(0x00U) != 0xBCU) {
+"117
+[; ;Main.c: 117:     if(ext_eeprom_read(0x00U) != 0xBCU) {
 [e $ ! != -> ( _ext_eeprom_read (1 -> -> 0 `ui `uc `ui -> 188 `ui 105  ]
 {
-"92
-[; ;Main.c: 92:         ext_eeprom_write(0x00U, 0xBCU);
+"118
+[; ;Main.c: 118:         ext_eeprom_write(0x00U, 0xBCU);
 [e ( _ext_eeprom_write (2 , -> -> 0 `ui `uc -> -> 188 `ui `uc ]
-"93
-[; ;Main.c: 93:         ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
+"119
+[; ;Main.c: 119:         ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
 [e ( _ext_eeprom_write_bytes (3 , , -> -> 1 `ui `uc -> -> # `us `ui `uc -> &U _ext_eeprom_used_space `*Cv ]
-"94
-[; ;Main.c: 94:     }
+"120
+[; ;Main.c: 120:     }
 }
 [e $U 106  ]
-"95
-[; ;Main.c: 95:     else {
+"121
+[; ;Main.c: 121:     else {
 [e :U 105 ]
 {
-"96
-[; ;Main.c: 96:         ext_eeprom_read_bytes(0x01U, (uint8_t)sizeof(uint16_t), (void*)&ext_eeprom_used_space);
+"122
+[; ;Main.c: 122:         ext_eeprom_read_bytes(0x01U, (uint8_t)sizeof(uint16_t), (void*)&ext_eeprom_used_space);
 [e ( _ext_eeprom_read_bytes (3 , , -> -> 1 `ui `uc -> -> # `us `ui `uc -> &U _ext_eeprom_used_space `*v ]
-"97
-[; ;Main.c: 97:     }
+"123
+[; ;Main.c: 123:     }
 }
 [e :U 106 ]
-"103
-[; ;Main.c: 103:     writeStringCLCD((const unsigned char*)line1, (((0) == 0U) ? (0x80 + ((0)%16U)) : (((0) == 1U) ? (0xC0 + ((0)%16U)) : (((0) == 2U) ? (0x94 + ((0)%16U)) : (((0) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
-[e ( _writeStringCLCD (2 , -> &U _line1 `*Cuc -> ? == -> -> 0 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 0 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 0 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 0 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
-"105
-[; ;Main.c: 105:     while(1) {
+"129
+[; ;Main.c: 129:     while(1) {
 [e :U 108 ]
 {
-"106
-[; ;Main.c: 106:         switch(state) {
+"130
+[; ;Main.c: 130:         switch(state) {
 [e $U 111  ]
 {
-"107
-[; ;Main.c: 107:             case DEFAULT_SCREEN: {
+"131
+[; ;Main.c: 131:             case DEFAULT_SCREEN: {
 [e :U 112 ]
 {
-[v F1118 `S99 ~T0 @X0 1 s ]
-[i F1118
+[v F1136 `S99 ~T0 @X0 1 s ]
+[i F1136
 :U ..
 :U ..
-"108
-[; ;Main.c: 108:                 rtc_time_t curr_ts = {0};
+"132
+[; ;Main.c: 132:                 rtc_time_t curr_ts = {0};
 -> -> 0 `i `uc
 ..
 ..
 ]
 [v _curr_ts `S99 ~T0 @X0 1 a ]
-[e = _curr_ts F1118 ]
-"109
-[; ;Main.c: 109:                 curr_ts = rtc_gettime();
+[e = _curr_ts F1136 ]
+"133
+[; ;Main.c: 133:                 curr_ts = rtc_gettime();
 [e = _curr_ts ( _rtc_gettime ..  ]
-"110
-[; ;Main.c: 110:                 timeToString(&curr_ts, line2);
+"134
+[; ;Main.c: 134:                 timeToString(&curr_ts, line2);
 [e ( _timeToString (2 , &U _curr_ts &U _line2 ]
-"112
-[; ;Main.c: 112:                 sm_blackbox_e ret = updateBB(scanKeys_keypad_block(0, 10U));
+"136
+[; ;Main.c: 136:                 sm_blackbox_e ret = updateBB(scanKeys_keypad_block(0, 10U));
 [v _ret `E1087 ~T0 @X0 1 a ]
 [e = _ret ( _updateBB (1 ( _scanKeys_keypad_block (2 , -> -> 0 `i `uc -> -> 10 `ui `uc ]
-"113
-[; ;Main.c: 113:                 if(ret != BB_NC) {
+"137
+[; ;Main.c: 137:                 if(ret != BB_NC) {
 [e $ ! != -> _ret `ui -> . `E1087 0 `ui 113  ]
 {
-"114
-[; ;Main.c: 114:                     state = ret;
+"138
+[; ;Main.c: 138:                     state = ret;
 [e = _state _ret ]
-"115
-[; ;Main.c: 115:                 }
+"139
+[; ;Main.c: 139:                     clearLinesCLCD();
+[e ( _clearLinesCLCD ..  ]
+"140
+[; ;Main.c: 140:                 }
 }
 [e :U 113 ]
-"117
-[; ;Main.c: 117:                 displayEventCLCD();
+"142
+[; ;Main.c: 142:                 displayEventCLCD();
 [e ( _displayEventCLCD ..  ]
-"118
-[; ;Main.c: 118:                 displaySpeedCLCD();
+"143
+[; ;Main.c: 143:                 displaySpeedCLCD();
 [e ( _displaySpeedCLCD ..  ]
-"120
-[; ;Main.c: 120:                 writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
-[e ( _writeStringCLCD (2 , -> &U _line2 `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
-"122
-[; ;Main.c: 122:                 if(change_flag == 1U) {
+"145
+[; ;Main.c: 145:                 if(change_flag == 1U) {
 [e $ ! == -> _change_flag `ui -> 1 `ui 114  ]
 {
-[v F1121 `S100 ~T0 @X0 1 s ]
-[i F1121
+[v F1139 `S100 ~T0 @X0 1 s ]
+[i F1139
 :U ..
 :U ..
 :U ..
 :U ..
-"123
-[; ;Main.c: 123:                     bb_quantum_t curr_quant = {0};
+"146
+[; ;Main.c: 146:                     bb_quantum_t curr_quant = {0};
 -> -> 0 `i `uc
 ..
 ..
@@ -445,527 +483,1390 @@ Version 4.0 HI-TECH Software Intermediate Code
 ..
 ]
 [v _curr_quant `S100 ~T0 @X0 1 a ]
-[e = _curr_quant F1121 ]
-"124
-[; ;Main.c: 124:                     change_flag = 0U;
+[e = _curr_quant F1139 ]
+"147
+[; ;Main.c: 147:                     change_flag = 0U;
 [e = _change_flag -> -> 0 `ui `uc ]
-"126
-[; ;Main.c: 126:                     curr_quant.gear = bb_gear;
+"149
+[; ;Main.c: 149:                     curr_quant.gear = bb_gear;
 [e = . _curr_quant 1 _bb_gear ]
-"127
-[; ;Main.c: 127:                     curr_quant.speed = bb_speed;
+"150
+[; ;Main.c: 150:                     curr_quant.speed = bb_speed;
 [e = . _curr_quant 2 _bb_speed ]
-"128
-[; ;Main.c: 128:                     curr_quant.time = curr_ts;
+"151
+[; ;Main.c: 151:                     curr_quant.time = curr_ts;
 [e = . _curr_quant 0 _curr_ts ]
-"130
-[; ;Main.c: 130:                     ext_eeprom_write_bytes((0x03U + (uint8_t)(ext_eeprom_used_space*bb_quant_len)), bb_quant_len, (const void*)&curr_quant);
+"153
+[; ;Main.c: 153:                     if((0x03U + (uint8_t)(ext_eeprom_used_space*bb_quant_len) + bb_quant_len) > 0xFFU) {
+[e $ ! > + + -> 3 `ui -> -> * -> _ext_eeprom_used_space `ui -> _bb_quant_len `ui `uc `ui -> _bb_quant_len `ui -> 255 `ui 115  ]
+{
+"154
+[; ;Main.c: 154:                         ext_eeprom_used_space = 0U;
+[e = _ext_eeprom_used_space -> -> 0 `ui `us ]
+"155
+[; ;Main.c: 155:                         ext_eeprom_circled = 1U;
+[e = _ext_eeprom_circled -> -> 1 `ui `uc ]
+"156
+[; ;Main.c: 156:                     }
+}
+[e :U 115 ]
+"158
+[; ;Main.c: 158:                     ext_eeprom_write_bytes((0x03U + (uint8_t)(ext_eeprom_used_space*bb_quant_len)), bb_quant_len, (const void*)&curr_quant);
 [e ( _ext_eeprom_write_bytes (3 , , -> + -> 3 `ui -> -> * -> _ext_eeprom_used_space `ui -> _bb_quant_len `ui `uc `ui `uc _bb_quant_len -> &U _curr_quant `*Cv ]
-"131
-[; ;Main.c: 131:                     ext_eeprom_used_space++;
+"159
+[; ;Main.c: 159:                     ext_eeprom_used_space++;
 [e ++ _ext_eeprom_used_space -> -> 1 `i `us ]
-"132
-[; ;Main.c: 132:                     ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
+"160
+[; ;Main.c: 160:                     ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
 [e ( _ext_eeprom_write_bytes (3 , , -> -> 1 `ui `uc -> -> # `us `ui `uc -> &U _ext_eeprom_used_space `*Cv ]
-"133
-[; ;Main.c: 133:                 }
+"161
+[; ;Main.c: 161:                 }
 }
 [e :U 114 ]
-"135
-[; ;Main.c: 135:                 break;
+"163
+[; ;Main.c: 163:                 break;
 [e $U 110  ]
-"136
-[; ;Main.c: 136:             }
+"164
+[; ;Main.c: 164:             }
 }
-"137
-[; ;Main.c: 137:             case LOGIN_SCREEN: {
-[e :U 115 ]
-{
-"138
-[; ;Main.c: 138:                 break;
-[e $U 110  ]
-"139
-[; ;Main.c: 139:             }
-}
-"140
-[; ;Main.c: 140:             case LOG_SCREEN: {
+"165
+[; ;Main.c: 165:             case LOGIN_SCREEN: {
 [e :U 116 ]
 {
-"141
-[; ;Main.c: 141:                 break;
+"166
+[; ;Main.c: 166:                 if((password & 0x0F) == (0x0A & 0x0F)) {
+[e $ ! == & -> _password `i -> 15 `i & -> 10 `i -> 15 `i 117  ]
+{
+"167
+[; ;Main.c: 167:                     _delay((unsigned long)((1000U)*(20000000U/4000.0)));
+[e ( __delay (1 -> * -> -> 1000 `ui `d / -> -> 20000000 `ul `d .4000.0 `ul ]
+"168
+[; ;Main.c: 168:                     state = MENU_SCREEN;
+[e = _state . `E1087 5 ]
+"169
+[; ;Main.c: 169:                     clearLinesCLCD();
+[e ( _clearLinesCLCD ..  ]
+"170
+[; ;Main.c: 170:                     break;
 [e $U 110  ]
-"142
-[; ;Main.c: 142:             }
+"171
+[; ;Main.c: 171:                 }
 }
-"143
-[; ;Main.c: 143:             case CLEAN_LOG: {
 [e :U 117 ]
+"172
+[; ;Main.c: 172:                 if(login_try >= 4U) {
+[e $ ! >= -> _login_try `ui -> 4 `ui 118  ]
 {
-"144
-[; ;Main.c: 144:                 break;
+"173
+[; ;Main.c: 173:                     _delay((unsigned long)((1000U)*(20000000U/4000.0)));
+[e ( __delay (1 -> * -> -> 1000 `ui `d / -> -> 20000000 `ul `d .4000.0 `ul ]
+"174
+[; ;Main.c: 174:                     state = DEFAULT_SCREEN;
+[e = _state . `E1087 1 ]
+"175
+[; ;Main.c: 175:                     line2[0] = 0;
+[e = *U + &U _line2 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `i `uc ]
+"176
+[; ;Main.c: 176:                     line1[0] = 0;
+[e = *U + &U _line1 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line1 `ui `ux -> -> 0 `i `uc ]
+"177
+[; ;Main.c: 177:                     password = 0U;
+[e = _password -> -> 0 `ui `uc ]
+"178
+[; ;Main.c: 178:                     writeStringCLCD((const unsigned char*)"                ", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> :s 2C `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"179
+[; ;Main.c: 179:                     break;
 [e $U 110  ]
-"145
-[; ;Main.c: 145:             }
+"180
+[; ;Main.c: 180:                 }
 }
-"146
-[; ;Main.c: 146:             case BB_NC: {
 [e :U 118 ]
+"181
+[; ;Main.c: 181:                 if(pass_iter >= 4U) {
+[e $ ! >= -> _pass_iter `ui -> 4 `ui 119  ]
 {
-"147
-[; ;Main.c: 147:                 break;
+"182
+[; ;Main.c: 182:                     _delay((unsigned long)((1000U)*(20000000U/4000.0)));
+[e ( __delay (1 -> * -> -> 1000 `ui `d / -> -> 20000000 `ul `d .4000.0 `ul ]
+"183
+[; ;Main.c: 183:                     pass_iter = 0U;
+[e = _pass_iter -> -> 0 `ui `uc ]
+"184
+[; ;Main.c: 184:                     login_try++;
+[e ++ _login_try -> -> 1 `i `uc ]
+"185
+[; ;Main.c: 185:                     password = 0U;
+[e = _password -> -> 0 `ui `uc ]
+"186
+[; ;Main.c: 186:                     line2[0] = 0;
+[e = *U + &U _line2 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `i `uc ]
+"187
+[; ;Main.c: 187:                     line1[0] = 0;
+[e = *U + &U _line1 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line1 `ui `ux -> -> 0 `i `uc ]
+"188
+[; ;Main.c: 188:                     writeStringCLCD((const unsigned char*)"                ", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> :s 3C `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"189
+[; ;Main.c: 189:                     break;
 [e $U 110  ]
-"148
-[; ;Main.c: 148:             }
+"190
+[; ;Main.c: 190:                 }
 }
-"149
-[; ;Main.c: 149:         }
+[e :U 119 ]
+"192
+[; ;Main.c: 192:                 str_equate(line1, "PASSWORD" "\0");
+[e ( _str_equate (2 , &U _line1 :s 4C ]
+"194
+[; ;Main.c: 194:                 uint16_t keys = scanKeys_keypad_block(0, 10U);
+[v _keys `us ~T0 @X0 1 a ]
+[e = _keys ( _scanKeys_keypad_block (2 , -> -> 0 `i `uc -> -> 10 `ui `uc ]
+"195
+[; ;Main.c: 195:                 if((keys & (1 << 0)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 0 `i `ui -> 0 `ui 120  ]
+{
+"196
+[; ;Main.c: 196:                     line2[pass_iter] = '*';
+[e = *U + &U _line2 * -> _pass_iter `ux -> -> # *U &U _line2 `ui `ux -> -> 42 `ui `uc ]
+"197
+[; ;Main.c: 197:                     password |= (1U << pass_iter);
+[e =| _password -> << -> 1 `ui -> _pass_iter `i `uc ]
+"198
+[; ;Main.c: 198:                     line2[++pass_iter] = 0;
+[e = *U + &U _line2 * -> =+ _pass_iter -> -> 1 `i `uc `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `i `uc ]
+"199
+[; ;Main.c: 199:                 }
+}
+[e :U 120 ]
+"200
+[; ;Main.c: 200:                 if((keys & (1 << 1)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 1 `i `ui -> 0 `ui 121  ]
+{
+"201
+[; ;Main.c: 201:                     line2[pass_iter] = '*';
+[e = *U + &U _line2 * -> _pass_iter `ux -> -> # *U &U _line2 `ui `ux -> -> 42 `ui `uc ]
+"202
+[; ;Main.c: 202:                     password &= ~(1U << pass_iter);
+[e =& _password -> ~ << -> 1 `ui -> _pass_iter `i `uc ]
+"203
+[; ;Main.c: 203:                     line2[++pass_iter] = 0;
+[e = *U + &U _line2 * -> =+ _pass_iter -> -> 1 `i `uc `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `i `uc ]
+"204
+[; ;Main.c: 204:                 }
+}
+[e :U 121 ]
+"206
+[; ;Main.c: 206:                 break;
+[e $U 110  ]
+"207
+[; ;Main.c: 207:             }
+}
+"208
+[; ;Main.c: 208:             case MENU_SCREEN: {
+[e :U 122 ]
+{
+"209
+[; ;Main.c: 209:                 static uint8_t menu_iter = 0U;
+[v F1142 `uc ~T0 @X0 1 s menu_iter ]
+[i F1142
+-> -> 0 `ui `uc
+]
+"210
+[; ;Main.c: 210:                 static uint8_t menu_sel_iter = 0U;
+[v F1143 `uc ~T0 @X0 1 s menu_sel_iter ]
+[i F1143
+-> -> 0 `ui `uc
+]
+"211
+[; ;Main.c: 211:                 static char *menu_opts[3] = {"    VIEW LOG" "\0", "    SET TIME" "\0", "    CLEAN LOG" "\0"};
+[v F1144 `*uc ~T0 @X0 -> 3 `i s menu_opts ]
+[i F1144
+:U ..
+:s 5C
+:s 6C
+:s 7C
+..
+]
+"213
+[; ;Main.c: 213:                 uint16_t keys = scanKeys_keypad_block(0, 10U);
+[v _keys `us ~T0 @X0 1 a ]
+[e = _keys ( _scanKeys_keypad_block (2 , -> -> 0 `i `uc -> -> 10 `ui `uc ]
+"214
+[; ;Main.c: 214:                 if((keys & (1 << 0)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 0 `i `ui -> 0 `ui 123  ]
+{
+"215
+[; ;Main.c: 215:                     menu_sel_iter++;
+[e ++ F1143 -> -> 1 `i `uc ]
+"216
+[; ;Main.c: 216:                     clearCLCD();
+[e ( _clearCLCD ..  ]
+"217
+[; ;Main.c: 217:                 }
+}
+[e :U 123 ]
+"218
+[; ;Main.c: 218:                 if((keys & (1 << 1)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 1 `i `ui -> 0 `ui 124  ]
+{
+"219
+[; ;Main.c: 219:                     if(((menu_sel_iter == 0U) && (menu_iter%3U == 2U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 1U))) {
+[e $ ! || && == -> F1143 `ui -> 0 `ui == % -> F1142 `ui -> 3 `ui -> 2 `ui && == -> F1143 `ui -> 1 `ui == % -> F1142 `ui -> 3 `ui -> 1 `ui 125  ]
+{
+"220
+[; ;Main.c: 220:                         state = CLEAN_LOG;
+[e = _state . `E1087 6 ]
+"221
+[; ;Main.c: 221:                     }
+}
+[e $U 126  ]
+"222
+[; ;Main.c: 222:                     else if(((menu_sel_iter == 0U) && (menu_iter%3U == 1U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 0U))) {
+[e :U 125 ]
+[e $ ! || && == -> F1143 `ui -> 0 `ui == % -> F1142 `ui -> 3 `ui -> 1 `ui && == -> F1143 `ui -> 1 `ui == % -> F1142 `ui -> 3 `ui -> 0 `ui 127  ]
+{
+"223
+[; ;Main.c: 223:                         state = SET_TIME_SCREEN;
+[e = _state . `E1087 4 ]
+"224
+[; ;Main.c: 224:                     }
+}
+[e $U 128  ]
+"225
+[; ;Main.c: 225:                     else {
+[e :U 127 ]
+{
+"226
+[; ;Main.c: 226:                         state = LOG_SCREEN;
+[e = _state . `E1087 3 ]
+"227
+[; ;Main.c: 227:                         ext_eeprom_log_flag = 0U;
+[e = _ext_eeprom_log_flag -> -> 0 `ui `uc ]
+"228
+[; ;Main.c: 228:                         ext_eeprom_log_flag2 = 0U;
+[e = _ext_eeprom_log_flag2 -> -> 0 `ui `uc ]
+"229
+[; ;Main.c: 229:                     }
+}
+[e :U 128 ]
+[e :U 126 ]
+"230
+[; ;Main.c: 230:                     clearLinesCLCD();
+[e ( _clearLinesCLCD ..  ]
+"231
+[; ;Main.c: 231:                     break;
+[e $U 110  ]
+"232
+[; ;Main.c: 232:                 }
+}
+[e :U 124 ]
+"233
+[; ;Main.c: 233:                 if((keys & (1 << 2)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 2 `i `ui -> 0 `ui 129  ]
+{
+"234
+[; ;Main.c: 234:                     state = DEFAULT_SCREEN;
+[e = _state . `E1087 1 ]
+"235
+[; ;Main.c: 235:                     clearLinesCLCD();
+[e ( _clearLinesCLCD ..  ]
+"236
+[; ;Main.c: 236:                     str_equate(line1, "  TIME - EV - SP" "\0");
+[e ( _str_equate (2 , &U _line1 :s 8C ]
+"237
+[; ;Main.c: 237:                     break;
+[e $U 110  ]
+"238
+[; ;Main.c: 238:                 }
+}
+[e :U 129 ]
+"240
+[; ;Main.c: 240:                 if(menu_sel_iter > 1U) {
+[e $ ! > -> F1143 `ui -> 1 `ui 130  ]
+{
+"241
+[; ;Main.c: 241:                     menu_iter++;
+[e ++ F1142 -> -> 1 `i `uc ]
+"242
+[; ;Main.c: 242:                     menu_sel_iter = 0U;
+[e = F1143 -> -> 0 `ui `uc ]
+"243
+[; ;Main.c: 243:                     clearCLCD();
+[e ( _clearCLCD ..  ]
+"244
+[; ;Main.c: 244:                 }
+}
+[e :U 130 ]
+"246
+[; ;Main.c: 246:                 str_equate(line1, menu_opts[(menu_iter%3U)]);
+[e ( _str_equate (2 , &U _line1 *U + &U F1144 * -> % -> F1142 `ui -> 3 `ui `ux -> -> # *U &U F1144 `ui `ux ]
+"247
+[; ;Main.c: 247:                 str_equate(line2, menu_opts[((menu_iter + 1U)%3U)]);
+[e ( _str_equate (2 , &U _line2 *U + &U F1144 * -> % + -> F1142 `ui -> 1 `ui -> 3 `ui `ux -> -> # *U &U F1144 `ui `ux ]
+"249
+[; ;Main.c: 249:                 if(menu_sel_iter%2U == 0U) {
+[e $ ! == % -> F1143 `ui -> 2 `ui -> 0 `ui 131  ]
+{
+"250
+[; ;Main.c: 250:                     line1[0] = '-';
+[e = *U + &U _line1 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line1 `ui `ux -> -> 45 `ui `uc ]
+"251
+[; ;Main.c: 251:                     line1[1] = '>';
+[e = *U + &U _line1 * -> -> -> 1 `i `ui `ux -> -> # *U &U _line1 `ui `ux -> -> 62 `ui `uc ]
+"252
+[; ;Main.c: 252:                 }
+}
+[e $U 132  ]
+"253
+[; ;Main.c: 253:                 else {
+[e :U 131 ]
+{
+"254
+[; ;Main.c: 254:                     line2[0] = '-';
+[e = *U + &U _line2 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 45 `ui `uc ]
+"255
+[; ;Main.c: 255:                     line2[1] = '>';
+[e = *U + &U _line2 * -> -> -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 62 `ui `uc ]
+"256
+[; ;Main.c: 256:                 }
+}
+[e :U 132 ]
+"258
+[; ;Main.c: 258:                 break;
+[e $U 110  ]
+"259
+[; ;Main.c: 259:             }
+}
+"260
+[; ;Main.c: 260:             case SET_TIME_SCREEN: {
+[e :U 133 ]
+{
+"261
+[; ;Main.c: 261:                 break;
+[e $U 110  ]
+"262
+[; ;Main.c: 262:             }
+}
+"263
+[; ;Main.c: 263:             case LOG_SCREEN: {
+[e :U 134 ]
+{
+"264
+[; ;Main.c: 264:                 static uint8_t ext_eeprom_log_iter = 0U;
+[v F1146 `uc ~T0 @X0 1 s ext_eeprom_log_iter ]
+[i F1146
+-> -> 0 `ui `uc
+]
+"265
+[; ;Main.c: 265:                 if(ext_eeprom_log_flag2 == 0U) {
+[e $ ! == -> _ext_eeprom_log_flag2 `ui -> 0 `ui 135  ]
+{
+"266
+[; ;Main.c: 266:                     str_equate(line1, "# TIME   EV  SP" "\0");
+[e ( _str_equate (2 , &U _line1 :s 9C ]
+"267
+[; ;Main.c: 267:                     ext_eeprom_log_iter = 0U;
+[e = F1146 -> -> 0 `ui `uc ]
+"268
+[; ;Main.c: 268:                     ext_eeprom_log_flag2 = 1U;
+[e = _ext_eeprom_log_flag2 -> -> 1 `ui `uc ]
+"269
+[; ;Main.c: 269:                 }
+}
+[e :U 135 ]
+"270
+[; ;Main.c: 270:                 if(ext_eeprom_circled == 1U && ext_eeprom_log_flag == 0U) {
+[e $ ! && == -> _ext_eeprom_circled `ui -> 1 `ui == -> _ext_eeprom_log_flag `ui -> 0 `ui 136  ]
+{
+"271
+[; ;Main.c: 271:                     ext_eeprom_log_iter = (uint8_t)(ext_eeprom_used_space + 1U);
+[e = F1146 -> + -> _ext_eeprom_used_space `ui -> 1 `ui `uc ]
+"272
+[; ;Main.c: 272:                     ext_eeprom_log_flag = 1U;
+[e = _ext_eeprom_log_flag -> -> 1 `ui `uc ]
+"273
+[; ;Main.c: 273:                 }
+}
+[e :U 136 ]
+"275
+[; ;Main.c: 275:                 uint16_t keys = scanKeys_keypad_block(0, 10U);
+[v _keys `us ~T0 @X0 1 a ]
+[e = _keys ( _scanKeys_keypad_block (2 , -> -> 0 `i `uc -> -> 10 `ui `uc ]
+"276
+[; ;Main.c: 276:                 if((keys & (1 << 0)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 0 `i `ui -> 0 `ui 137  ]
+{
+"277
+[; ;Main.c: 277:                     ext_eeprom_log_iter++;
+[e ++ F1146 -> -> 1 `i `uc ]
+"278
+[; ;Main.c: 278:                     clearCLCD();
+[e ( _clearCLCD ..  ]
+"279
+[; ;Main.c: 279:                 }
+}
+[e :U 137 ]
+"280
+[; ;Main.c: 280:                 if((keys & (1 << 1)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 1 `i `ui -> 0 `ui 138  ]
+{
+"281
+[; ;Main.c: 281:                     if(ext_eeprom_log_iter == 0U && ext_eeprom_circled == 0U) {
+[e $ ! && == -> F1146 `ui -> 0 `ui == -> _ext_eeprom_circled `ui -> 0 `ui 139  ]
+{
+"282
+[; ;Main.c: 282:                         ext_eeprom_log_iter = (uint8_t)(ext_eeprom_used_space - 1U);
+[e = F1146 -> - -> _ext_eeprom_used_space `ui -> 1 `ui `uc ]
+"283
+[; ;Main.c: 283:                     }
+}
+[e $U 140  ]
+"284
+[; ;Main.c: 284:                     else {
+[e :U 139 ]
+{
+"285
+[; ;Main.c: 285:                         ext_eeprom_log_iter--;
+[e -- F1146 -> -> 1 `i `uc ]
+"286
+[; ;Main.c: 286:                     }
+}
+[e :U 140 ]
+"287
+[; ;Main.c: 287:                     clearCLCD();
+[e ( _clearCLCD ..  ]
+"288
+[; ;Main.c: 288:                 }
+}
+[e :U 138 ]
+"289
+[; ;Main.c: 289:                 if((keys & (1 << 2)) != 0U) {
+[e $ ! != & -> _keys `ui -> << -> 1 `i -> 2 `i `ui -> 0 `ui 141  ]
+{
+"290
+[; ;Main.c: 290:                     clearLinesCLCD();
+[e ( _clearLinesCLCD ..  ]
+"291
+[; ;Main.c: 291:                     state = MENU_SCREEN;
+[e = _state . `E1087 5 ]
+"292
+[; ;Main.c: 292:                     break;
+[e $U 110  ]
+"293
+[; ;Main.c: 293:                 }
+}
+[e :U 141 ]
+"295
+[; ;Main.c: 295:                 if((ext_eeprom_circled == 0U && ext_eeprom_log_iter >= ext_eeprom_used_space) || (ext_eeprom_circled == 1U)) {
+[e $ ! || && == -> _ext_eeprom_circled `ui -> 0 `ui >= -> F1146 `ui -> _ext_eeprom_used_space `ui == -> _ext_eeprom_circled `ui -> 1 `ui 142  ]
+{
+"296
+[; ;Main.c: 296:                     ext_eeprom_log_iter = 0U;
+[e = F1146 -> -> 0 `ui `uc ]
+"297
+[; ;Main.c: 297:                 }
+}
+[e :U 142 ]
+"298
+[; ;Main.c: 298:                 if((keys & ((1 << 0) | (1 << 1))) != 0U) {
+[e $ ! != & -> _keys `ui -> | << -> 1 `i -> 0 `i << -> 1 `i -> 1 `i `ui -> 0 `ui 143  ]
+{
+"299
+[; ;Main.c: 299:                     bb_quantum_t quantum1, quantum2;
+[v _quantum1 `S100 ~T0 @X0 1 a ]
+[v _quantum2 `S100 ~T0 @X0 1 a ]
+"300
+[; ;Main.c: 300:                     ext_eeprom_read_bytes((0x03U + (uint8_t)(ext_eeprom_log_iter*bb_quant_len)), bb_quant_len, &quantum1);
+[e ( _ext_eeprom_read_bytes (3 , , -> + -> 3 `ui -> -> * -> F1146 `i -> _bb_quant_len `i `uc `ui `uc _bb_quant_len -> &U _quantum1 `*v ]
+"301
+[; ;Main.c: 301:                     ext_eeprom_read_bytes((0x03U + (uint8_t)((ext_eeprom_log_iter + 1U)*bb_quant_len)), bb_quant_len, &quantum2);
+[e ( _ext_eeprom_read_bytes (3 , , -> + -> 3 `ui -> -> * + -> F1146 `ui -> 1 `ui -> _bb_quant_len `ui `uc `ui `uc _bb_quant_len -> &U _quantum2 `*v ]
+"303
+[; ;Main.c: 303:                     fillLogLineCLCD((int)ext_eeprom_log_iter, 0, quantum1);
+[e ( _fillLogLineCLCD (3 , , -> F1146 `i -> -> 0 `i `uc _quantum1 ]
+"304
+[; ;Main.c: 304:                     if((ext_eeprom_log_iter + 1U) < ext_eeprom_used_space) {
+[e $ ! < + -> F1146 `ui -> 1 `ui -> _ext_eeprom_used_space `ui 144  ]
+{
+"305
+[; ;Main.c: 305:                         fillLogLineCLCD((int)(ext_eeprom_log_iter + 1U), 1, quantum2);
+[e ( _fillLogLineCLCD (3 , , -> + -> F1146 `ui -> 1 `ui `i -> -> 1 `i `uc _quantum2 ]
+"306
+[; ;Main.c: 306:                     }
+}
+[e $U 145  ]
+"307
+[; ;Main.c: 307:                     else {
+[e :U 144 ]
+{
+"308
+[; ;Main.c: 308:                         line2[0] = '\0';
+[e = *U + &U _line2 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `ui `uc ]
+"309
+[; ;Main.c: 309:                     }
+}
+[e :U 145 ]
+"310
+[; ;Main.c: 310:                 }
+}
+[e :U 143 ]
+"312
+[; ;Main.c: 312:                 break;
+[e $U 110  ]
+"313
+[; ;Main.c: 313:             }
+}
+"314
+[; ;Main.c: 314:             case CLEAN_LOG: {
+[e :U 146 ]
+{
+"315
+[; ;Main.c: 315:                 writeStringCLCD((const unsigned char*)"Scrubbing", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> :s 10C `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"316
+[; ;Main.c: 316:                 scrub_ext_eeprom();
+[e ( _scrub_ext_eeprom ..  ]
+"317
+[; ;Main.c: 317:                 writeStringCLCD((const unsigned char*)"BlackBox Reset", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> :s 11C `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"318
+[; ;Main.c: 318:                 _delay((unsigned long)((1000)*(20000000U/4000.0)));
+[e ( __delay (1 -> * -> -> 1000 `i `d / -> -> 20000000 `ul `d .4000.0 `ul ]
+"319
+[; ;Main.c: 319:                 writeStringCLCD((const unsigned char*)"                ", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> :s 12C `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"321
+[; ;Main.c: 321:                 line2[0] = 0;
+[e = *U + &U _line2 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `i `uc ]
+"322
+[; ;Main.c: 322:                 state = DEFAULT_SCREEN;
+[e = _state . `E1087 1 ]
+"323
+[; ;Main.c: 323:                 ext_eeprom_used_space = 0U;
+[e = _ext_eeprom_used_space -> -> 0 `ui `us ]
+"325
+[; ;Main.c: 325:                 str_equate(line1, "  TIME - EV - SP" "\0");
+[e ( _str_equate (2 , &U _line1 :s 13C ]
+"326
+[; ;Main.c: 326:                 ext_eeprom_write(0x00U, 0xBCU);
+[e ( _ext_eeprom_write (2 , -> -> 0 `ui `uc -> -> 188 `ui `uc ]
+"327
+[; ;Main.c: 327:                 ext_eeprom_write_bytes(0x01U, (uint8_t)sizeof(uint16_t), &ext_eeprom_used_space);
+[e ( _ext_eeprom_write_bytes (3 , , -> -> 1 `ui `uc -> -> # `us `ui `uc -> &U _ext_eeprom_used_space `*Cv ]
+"328
+[; ;Main.c: 328:                 break;
+[e $U 110  ]
+"329
+[; ;Main.c: 329:             }
+}
+"330
+[; ;Main.c: 330:             case BB_NC: {
+[e :U 147 ]
+{
+"331
+[; ;Main.c: 331:                 break;
+[e $U 110  ]
+"332
+[; ;Main.c: 332:             }
+}
+"333
+[; ;Main.c: 333:         }
 }
 [e $U 110  ]
 [e :U 111 ]
 [e [\ -> _state `ui , $ -> . `E1087 1 `ui 112
- , $ -> . `E1087 2 `ui 115
- , $ -> . `E1087 3 `ui 116
- , $ -> . `E1087 4 `ui 117
- , $ -> . `E1087 0 `ui 118
+ , $ -> . `E1087 2 `ui 116
+ , $ -> . `E1087 5 `ui 122
+ , $ -> . `E1087 4 `ui 133
+ , $ -> . `E1087 3 `ui 134
+ , $ -> . `E1087 6 `ui 146
+ , $ -> . `E1087 0 `ui 147
  110 ]
 [e :U 110 ]
-"150
-[; ;Main.c: 150:         _delay((unsigned long)((100)*(20000000U/4000.0)));
-[e ( __delay (1 -> * -> -> 100 `i `d / -> -> 20000000 `ul `d .4000.0 `ul ]
-"151
-[; ;Main.c: 151:     }
+"334
+[; ;Main.c: 334:         _delay((unsigned long)((50)*(20000000U/4000.0)));
+[e ( __delay (1 -> * -> -> 50 `i `d / -> -> 20000000 `ul `d .4000.0 `ul ]
+"335
+[; ;Main.c: 335:         writeStringCLCD((const unsigned char*)line1, (((0) == 0U) ? (0x80 + ((0)%16U)) : (((0) == 1U) ? (0xC0 + ((0)%16U)) : (((0) == 2U) ? (0x94 + ((0)%16U)) : (((0) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> &U _line1 `*Cuc -> ? == -> -> 0 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 0 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 0 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 0 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"336
+[; ;Main.c: 336:         writeStringCLCD((const unsigned char*)line2, (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> &U _line2 `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"337
+[; ;Main.c: 337:     }
 }
 [e :U 107 ]
 [e $U 108  ]
 [e :U 109 ]
-"153
-[; ;Main.c: 153:     return;
+"339
+[; ;Main.c: 339:     return;
 [e $UE 101  ]
-"154
-[; ;Main.c: 154: }
+"340
+[; ;Main.c: 340: }
 [e :UE 101 ]
 }
-"156
-[; ;Main.c: 156: static void clr_ext_eeprom(void) {
-[v _clr_ext_eeprom `(v ~T0 @X0 1 sf ]
+[v F1151 `(v ~T0 @X0 1 tf ]
+"342
+[; ;Main.c: 342: static __attribute__((inline)) void clearLinesCLCD(void) {
+[v _clearLinesCLCD `TF1151 ~T0 @X0 1 s ]
 {
-[e :U _clr_ext_eeprom ]
+[e :U _clearLinesCLCD ]
 [f ]
-"157
-[; ;Main.c: 157:     uint8_t half_size = 0xFFU;
+"343
+[; ;Main.c: 343:     clearCLCD();
+[e ( _clearCLCD ..  ]
+"344
+[; ;Main.c: 344:     line1[0] = 0;
+[e = *U + &U _line1 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line1 `ui `ux -> -> 0 `i `uc ]
+"345
+[; ;Main.c: 345:     line2[0] = 0;
+[e = *U + &U _line2 * -> -> -> 0 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 0 `i `uc ]
+"347
+[; ;Main.c: 347:     return;
+[e $UE 148  ]
+"348
+[; ;Main.c: 348: }
+[e :UE 148 ]
+}
+"350
+[; ;Main.c: 350: static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant) {
+[v _fillLogLineCLCD `(v ~T0 @X0 1 sf3`i`uc`S100 ]
+{
+[e :U _fillLogLineCLCD ]
+[v _idx `i ~T0 @X0 1 r1 ]
+[v _line_num `uc ~T0 @X0 1 r2 ]
+[v _quant `S100 ~T0 @X0 1 r3 ]
+[f ]
+"351
+[; ;Main.c: 351:     char *line = (line_num == 1U) ? line2 : line1;
+[v _line `*uc ~T0 @X0 1 a ]
+[e = _line ? == -> _line_num `ui -> 1 `ui : &U _line2 &U _line1 ]
+"352
+[; ;Main.c: 352:     int iter = 12 + 2;
+[v _iter `i ~T0 @X0 1 a ]
+[e = _iter + -> 12 `i -> 2 `i ]
+"354
+[; ;Main.c: 354:     for(int x = 0; x < (16U + 1U); x++) {
+{
+[v _x `i ~T0 @X0 1 a ]
+[e = _x -> 0 `i ]
+[e $ < -> _x `ui + -> 16 `ui -> 1 `ui 150  ]
+[e $U 151  ]
+[e :U 150 ]
+{
+"355
+[; ;Main.c: 355:         line[x] = ' ';
+[e = *U + _line * -> _x `x -> -> # *U _line `i `x -> -> 32 `ui `uc ]
+"356
+[; ;Main.c: 356:     }
+}
+[e ++ _x -> 1 `i ]
+[e $ < -> _x `ui + -> 16 `ui -> 1 `ui 150  ]
+[e :U 151 ]
+}
+"357
+[; ;Main.c: 357:     line[16U] = 0;
+[e = *U + _line * -> -> 16 `ui `ux -> -> # *U _line `ui `ux -> -> 0 `i `uc ]
+"359
+[; ;Main.c: 359:     line[iter++] = (char)(quant.speed/10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + -> -> / -> . _quant 2 `ui -> 10 `ui `uc `ui -> 48 `ui `uc ]
+"360
+[; ;Main.c: 360:     line[iter++] = (char)(quant.speed%10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + -> -> % -> . _quant 2 `ui -> 10 `ui `uc `ui -> 48 `ui `uc ]
+"362
+[; ;Main.c: 362:     iter = 9 + 2;
+[e = _iter + -> 9 `i -> 2 `i ]
+"363
+[; ;Main.c: 363:     switch(quant.gear) {
+[e $U 154  ]
+{
+"364
+[; ;Main.c: 364:         case -2: {
+[e :U 155 ]
+{
+"365
+[; ;Main.c: 365:             line[iter++] = 'C';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 67 `ui `uc ]
+"366
+[; ;Main.c: 366:             break;
+[e $U 153  ]
+"367
+[; ;Main.c: 367:         }
+}
+"368
+[; ;Main.c: 368:         case 0: {
+[e :U 156 ]
+{
+"369
+[; ;Main.c: 369:             line[iter++] = 'N';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 78 `ui `uc ]
+"370
+[; ;Main.c: 370:             break;
+[e $U 153  ]
+"371
+[; ;Main.c: 371:         }
+}
+"372
+[; ;Main.c: 372:         case 1: {
+[e :U 157 ]
+{
+"373
+[; ;Main.c: 373:             line[iter++] = '1';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 49 `ui `uc ]
+"374
+[; ;Main.c: 374:             break;
+[e $U 153  ]
+"375
+[; ;Main.c: 375:         }
+}
+"376
+[; ;Main.c: 376:         case 2: {
+[e :U 158 ]
+{
+"377
+[; ;Main.c: 377:             line[iter++] = '2';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 50 `ui `uc ]
+"378
+[; ;Main.c: 378:             break;
+[e $U 153  ]
+"379
+[; ;Main.c: 379:         }
+}
+"380
+[; ;Main.c: 380:         case 3: {
+[e :U 159 ]
+{
+"381
+[; ;Main.c: 381:             line[iter++] = '3';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 51 `ui `uc ]
+"382
+[; ;Main.c: 382:             break;
+[e $U 153  ]
+"383
+[; ;Main.c: 383:         }
+}
+"384
+[; ;Main.c: 384:         case 4: {
+[e :U 160 ]
+{
+"385
+[; ;Main.c: 385:             line[iter++] = '4';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 52 `ui `uc ]
+"386
+[; ;Main.c: 386:             break;
+[e $U 153  ]
+"387
+[; ;Main.c: 387:         }
+}
+"388
+[; ;Main.c: 388:         case 5: {
+[e :U 161 ]
+{
+"389
+[; ;Main.c: 389:             line[iter++] = '5';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 53 `ui `uc ]
+"390
+[; ;Main.c: 390:             break;
+[e $U 153  ]
+"391
+[; ;Main.c: 391:         }
+}
+"392
+[; ;Main.c: 392:         case 6: {
+[e :U 162 ]
+{
+"393
+[; ;Main.c: 393:             line[iter++] = '6';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 54 `ui `uc ]
+"394
+[; ;Main.c: 394:             break;
+[e $U 153  ]
+"395
+[; ;Main.c: 395:         }
+}
+"396
+[; ;Main.c: 396:         case 7: {
+[e :U 163 ]
+{
+"397
+[; ;Main.c: 397:             line[iter++] = 'R';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 82 `ui `uc ]
+"398
+[; ;Main.c: 398:             break;
+[e $U 153  ]
+"399
+[; ;Main.c: 399:         }
+}
+"400
+[; ;Main.c: 400:         case 8: {
+[e :U 164 ]
+{
+"401
+[; ;Main.c: 401:             line[iter++] = 'P';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 80 `ui `uc ]
+"402
+[; ;Main.c: 402:             break;
+[e $U 153  ]
+"403
+[; ;Main.c: 403:         }
+}
+"404
+[; ;Main.c: 404:         default: {
+[e :U 165 ]
+{
+"405
+[; ;Main.c: 405:             const char *tmp = "ON";
+[v _tmp `*Cuc ~T0 @X0 1 a ]
+[e = _tmp :s 14C ]
+"406
+[; ;Main.c: 406:             line[iter++] = tmp[0];
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x *U + _tmp * -> -> 0 `i `x -> -> # *U _tmp `i `x ]
+"407
+[; ;Main.c: 407:             line[iter++] = tmp[1];
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x *U + _tmp * -> -> 1 `i `x -> -> # *U _tmp `i `x ]
+"408
+[; ;Main.c: 408:         }
+}
+"409
+[; ;Main.c: 409:     }
+}
+[e $U 153  ]
+[e :U 154 ]
+[e [\ . _quant 1 , $ -U -> 2 `i 155
+ , $ -> 0 `i 156
+ , $ -> 1 `i 157
+ , $ -> 2 `i 158
+ , $ -> 3 `i 159
+ , $ -> 4 `i 160
+ , $ -> 5 `i 161
+ , $ -> 6 `i 162
+ , $ -> 7 `i 163
+ , $ -> 8 `i 164
+ 165 ]
+[e :U 153 ]
+"410
+[; ;Main.c: 410:     line[iter] = ' ';
+[e = *U + _line * -> _iter `x -> -> # *U _line `i `x -> -> 32 `ui `uc ]
+"412
+[; ;Main.c: 412:     iter = 2;
+[e = _iter -> 2 `i ]
+"413
+[; ;Main.c: 413:     line[iter++] = (quant.time.hours / 10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + / -> . . _quant 0 2 `ui -> 10 `ui -> 48 `ui `uc ]
+"414
+[; ;Main.c: 414:     line[iter++] = (quant.time.hours % 10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + % -> . . _quant 0 2 `ui -> 10 `ui -> 48 `ui `uc ]
+"415
+[; ;Main.c: 415:     line[iter++] = ':';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 58 `ui `uc ]
+"416
+[; ;Main.c: 416:     line[iter++] = (quant.time.minutes / 10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + / -> . . _quant 0 1 `ui -> 10 `ui -> 48 `ui `uc ]
+"417
+[; ;Main.c: 417:     line[iter++] = (quant.time.minutes % 10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + % -> . . _quant 0 1 `ui -> 10 `ui -> 48 `ui `uc ]
+"418
+[; ;Main.c: 418:     line[iter++] = ':';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> -> 58 `ui `uc ]
+"419
+[; ;Main.c: 419:     line[iter++] = (quant.time.seconds / 10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + / -> . . _quant 0 0 `ui -> 10 `ui -> 48 `ui `uc ]
+"420
+[; ;Main.c: 420:     line[iter++] = (quant.time.seconds % 10U) + '0';
+[e = *U + _line * -> ++ _iter -> 1 `i `x -> -> # *U _line `i `x -> + % -> . . _quant 0 0 `ui -> 10 `ui -> 48 `ui `uc ]
+"421
+[; ;Main.c: 421:     line[iter] = ' ';
+[e = *U + _line * -> _iter `x -> -> # *U _line `i `x -> -> 32 `ui `uc ]
+"423
+[; ;Main.c: 423:     line[0] = (char)(idx%10) + '0';
+[e = *U + _line * -> -> 0 `i `x -> -> # *U _line `i `x -> + -> -> % _idx -> 10 `i `uc `ui -> 48 `ui `uc ]
+"424
+[; ;Main.c: 424:     line[1] = ' ';
+[e = *U + _line * -> -> 1 `i `x -> -> # *U _line `i `x -> -> 32 `ui `uc ]
+"426
+[; ;Main.c: 426:     return;
+[e $UE 149  ]
+"427
+[; ;Main.c: 427: }
+[e :UE 149 ]
+}
+[v F1161 `(v ~T0 @X0 1 tf2`*uc`*uc ]
+"429
+[; ;Main.c: 429: static __attribute__((inline)) void str_equate(char *dest, char *src) {
+[v _str_equate `TF1161 ~T0 @X0 1 s ]
+{
+[e :U _str_equate ]
+[v _dest `*uc ~T0 @X0 1 r1 ]
+[v _src `*uc ~T0 @X0 1 r2 ]
+[f ]
+"430
+[; ;Main.c: 430:     int x = 0;
+[v _x `i ~T0 @X0 1 a ]
+[e = _x -> 0 `i ]
+"431
+[; ;Main.c: 431:     while(src[x] != 0) {
+[e $U 167  ]
+[e :U 168 ]
+{
+"432
+[; ;Main.c: 432:         dest[x] = src[x];
+[e = *U + _dest * -> _x `x -> -> # *U _dest `i `x *U + _src * -> _x `x -> -> # *U _src `i `x ]
+"433
+[; ;Main.c: 433:         x++;
+[e ++ _x -> 1 `i ]
+"434
+[; ;Main.c: 434:     }
+}
+[e :U 167 ]
+"431
+[; ;Main.c: 431:     while(src[x] != 0) {
+[e $ != -> *U + _src * -> _x `x -> -> # *U _src `i `x `i -> 0 `i 168  ]
+[e :U 169 ]
+"435
+[; ;Main.c: 435:     dest[x] = 0;
+[e = *U + _dest * -> _x `x -> -> # *U _dest `i `x -> -> 0 `i `uc ]
+"437
+[; ;Main.c: 437:     return;
+[e $UE 166  ]
+"438
+[; ;Main.c: 438: }
+[e :UE 166 ]
+}
+"440
+[; ;Main.c: 440: static void scrub_ext_eeprom(void) {
+[v _scrub_ext_eeprom `(v ~T0 @X0 1 sf ]
+{
+[e :U _scrub_ext_eeprom ]
+[f ]
+"441
+[; ;Main.c: 441:     uint8_t half_size = 0xFFU;
 [v _half_size `uc ~T0 @X0 1 a ]
 [e = _half_size -> -> 255 `ui `uc ]
-"158
-[; ;Main.c: 158:     ext_eeprom_clear_bytes(0x00U, half_size);
+"442
+[; ;Main.c: 442:     ext_eeprom_clear_bytes(0x00U, half_size);
 [e ( _ext_eeprom_clear_bytes (2 , -> -> 0 `ui `uc _half_size ]
-"159
-[; ;Main.c: 159:     ext_eeprom_clear_bytes(half_size, half_size);
+"443
+[; ;Main.c: 443:     ext_eeprom_clear_bytes(half_size, half_size);
 [e ( _ext_eeprom_clear_bytes (2 , _half_size _half_size ]
-"160
-[; ;Main.c: 160:     while(1);
-[e :U 121 ]
-[e :U 120 ]
-[e $U 121  ]
-[e :U 122 ]
-"161
-[; ;Main.c: 161: }
-[e :UE 119 ]
+"444
+[; ;Main.c: 444:     writeStringCLCD((const unsigned char*)"CLEAR COMPLETE", (((1) == 0U) ? (0x80 + ((0)%16U)) : (((1) == 1U) ? (0xC0 + ((0)%16U)) : (((1) == 2U) ? (0x94 + ((0)%16U)) : (((1) == 3U) ? (0xD4 + ((0)%16U)) : 0x01U)))));
+[e ( _writeStringCLCD (2 , -> :s 15C `*Cuc -> ? == -> -> 1 `i `ui -> 0 `ui : + -> -> 128 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 1 `ui : + -> -> 192 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 2 `ui : + -> -> 148 `i `ui % -> -> 0 `i `ui -> 16 `ui ? == -> -> 1 `i `ui -> 3 `ui : + -> -> 212 `i `ui % -> -> 0 `i `ui -> 16 `ui -> 1 `ui `uc ]
+"448
+[; ;Main.c: 448: }
+[e :UE 170 ]
 }
-"163
-[; ;Main.c: 163: static void displaySpeedCLCD(void) {
+"450
+[; ;Main.c: 450: static void displaySpeedCLCD(void) {
 [v _displaySpeedCLCD `(v ~T0 @X0 1 sf ]
 {
 [e :U _displaySpeedCLCD ]
 [f ]
-"164
-[; ;Main.c: 164:     int iter2 = 12;
+"451
+[; ;Main.c: 451:     int iter2 = 12;
 [v _iter2 `i ~T0 @X0 1 a ]
 [e = _iter2 -> 12 `i ]
-"165
-[; ;Main.c: 165:     uint16_t pot = adc_read(0U);
+"452
+[; ;Main.c: 452:     uint16_t pot = adc_read(0U);
 [v _pot `us ~T0 @X0 1 a ]
 [e = _pot ( _adc_read (1 -> -> 0 `ui `uc ]
-"166
-[; ;Main.c: 166:     pot = (pot*99U)/1023U;
+"453
+[; ;Main.c: 453:     pot = (pot*99U)/1023U;
 [e = _pot -> / * -> _pot `ui -> 99 `ui -> 1023 `ui `us ]
-"168
-[; ;Main.c: 168:     line2[iter2++] = (char)(pot/10U) + '0';
+"455
+[; ;Main.c: 455:     line2[iter2++] = ' ';
+[e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 32 `ui `uc ]
+"456
+[; ;Main.c: 456:     line2[iter2++] = ' ';
+[e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 32 `ui `uc ]
+"457
+[; ;Main.c: 457:     line2[iter2++] = (char)(pot/10U) + '0';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> + -> -> / -> _pot `ui -> 10 `ui `uc `ui -> 48 `ui `uc ]
-"169
-[; ;Main.c: 169:     line2[iter2] = (char)(pot%10U) + '0';
+"458
+[; ;Main.c: 458:     line2[iter2] = (char)(pot%10U) + '0';
 [e = *U + &U _line2 * -> -> _iter2 `ui `ux -> -> # *U &U _line2 `ui `ux -> + -> -> % -> _pot `ui -> 10 `ui `uc `ui -> 48 `ui `uc ]
-"171
-[; ;Main.c: 171:     if(bb_speed != (uint8_t)pot) {
-[e $ ! != -> _bb_speed `i -> -> _pot `uc `i 124  ]
+"460
+[; ;Main.c: 460:     if(bb_speed != (uint8_t)pot) {
+[e $ ! != -> _bb_speed `i -> -> _pot `uc `i 172  ]
 {
-"172
-[; ;Main.c: 172:         bb_speed = (uint8_t)pot;
+"461
+[; ;Main.c: 461:         bb_speed = (uint8_t)pot;
 [e = _bb_speed -> _pot `uc ]
-"173
-[; ;Main.c: 173:         change_flag = 1U;
+"462
+[; ;Main.c: 462:         change_flag = 1U;
 [e = _change_flag -> -> 1 `ui `uc ]
-"174
-[; ;Main.c: 174:     }
+"463
+[; ;Main.c: 463:     }
 }
-[e :U 124 ]
-"176
-[; ;Main.c: 176:     return;
-[e $UE 123  ]
-"177
-[; ;Main.c: 177: }
-[e :UE 123 ]
+[e :U 172 ]
+"465
+[; ;Main.c: 465:     return;
+[e $UE 171  ]
+"466
+[; ;Main.c: 466: }
+[e :UE 171 ]
 }
-[v F1129 `(E1087 ~T0 @X0 1 tf1`us ]
-"179
-[; ;Main.c: 179: static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt) {
-[v _updateBB `TF1129 ~T0 @X0 1 s ]
+[v F1171 `(E1087 ~T0 @X0 1 tf1`us ]
+"468
+[; ;Main.c: 468: static __attribute__((inline)) sm_blackbox_e updateBB(uint16_t opt) {
+[v _updateBB `TF1171 ~T0 @X0 1 s ]
 {
 [e :U _updateBB ]
 [v _opt `us ~T0 @X0 1 r1 ]
 [f ]
-"180
-[; ;Main.c: 180:     sm_blackbox_e val = BB_NC;
+"469
+[; ;Main.c: 469:     sm_blackbox_e val = BB_NC;
 [v _val `E1087 ~T0 @X0 1 a ]
 [e = _val . `E1087 0 ]
-"181
-[; ;Main.c: 181:     if((opt & (1 << 0)) != 0U) {
-[e $ ! != & -> _opt `ui -> << -> 1 `i -> 0 `i `ui -> 0 `ui 126  ]
+"470
+[; ;Main.c: 470:     if((opt & (1 << 0)) != 0U) {
+[e $ ! != & -> _opt `ui -> << -> 1 `i -> 0 `i `ui -> 0 `ui 174  ]
 {
-"182
-[; ;Main.c: 182:         change_flag = 1U;
+"471
+[; ;Main.c: 471:         change_flag = 1U;
 [e = _change_flag -> -> 1 `ui `uc ]
-"183
-[; ;Main.c: 183:         bb_gear++;
+"472
+[; ;Main.c: 472:         bb_gear++;
 [e ++ _bb_gear -> -> 1 `i `c ]
-"184
-[; ;Main.c: 184:         if(bb_gear > 8) {
-[e $ ! > -> _bb_gear `i -> 8 `i 127  ]
+"473
+[; ;Main.c: 473:         if(bb_gear > 8) {
+[e $ ! > -> _bb_gear `i -> 8 `i 175  ]
 {
-"185
-[; ;Main.c: 185:             bb_gear = 0;
+"474
+[; ;Main.c: 474:             bb_gear = 0;
 [e = _bb_gear -> -> 0 `i `c ]
-"186
-[; ;Main.c: 186:         }
+"475
+[; ;Main.c: 475:         }
 }
-[e :U 127 ]
-"187
-[; ;Main.c: 187:     }
+[e :U 175 ]
+"476
+[; ;Main.c: 476:     }
 }
-[e :U 126 ]
-"188
-[; ;Main.c: 188:     if((opt & (1 << 1)) != 0U) {
-[e $ ! != & -> _opt `ui -> << -> 1 `i -> 1 `i `ui -> 0 `ui 128  ]
+[e :U 174 ]
+"477
+[; ;Main.c: 477:     if((opt & (1 << 1)) != 0U) {
+[e $ ! != & -> _opt `ui -> << -> 1 `i -> 1 `i `ui -> 0 `ui 176  ]
 {
-"189
-[; ;Main.c: 189:         change_flag = 1U;
+"478
+[; ;Main.c: 478:         change_flag = 1U;
 [e = _change_flag -> -> 1 `ui `uc ]
-"190
-[; ;Main.c: 190:         if(bb_gear != -2) {
-[e $ ! != -> _bb_gear `i -U -> 2 `i 129  ]
+"479
+[; ;Main.c: 479:         if(bb_gear != -2) {
+[e $ ! != -> _bb_gear `i -U -> 2 `i 177  ]
 {
-"191
-[; ;Main.c: 191:             bb_gear--;
+"480
+[; ;Main.c: 480:             bb_gear--;
 [e -- _bb_gear -> -> 1 `i `c ]
-"192
-[; ;Main.c: 192:             if(bb_gear < 0) {
-[e $ ! < -> _bb_gear `i -> 0 `i 130  ]
+"481
+[; ;Main.c: 481:             if(bb_gear < 0) {
+[e $ ! < -> _bb_gear `i -> 0 `i 178  ]
 {
-"193
-[; ;Main.c: 193:                 bb_gear = 8;
+"482
+[; ;Main.c: 482:                 bb_gear = 8;
 [e = _bb_gear -> -> 8 `i `c ]
-"194
-[; ;Main.c: 194:             }
+"483
+[; ;Main.c: 483:             }
 }
-[e :U 130 ]
-"195
-[; ;Main.c: 195:         }
+[e :U 178 ]
+"484
+[; ;Main.c: 484:         }
 }
-[e $U 131  ]
-"196
-[; ;Main.c: 196:         else {
-[e :U 129 ]
+[e $U 179  ]
+"485
+[; ;Main.c: 485:         else {
+[e :U 177 ]
 {
-"197
-[; ;Main.c: 197:             bb_gear = -1;
+"486
+[; ;Main.c: 486:             bb_gear = -1;
 [e = _bb_gear -> -U -> 1 `i `c ]
-"198
-[; ;Main.c: 198:         }
+"487
+[; ;Main.c: 487:         }
 }
-[e :U 131 ]
-"199
-[; ;Main.c: 199:     }
+[e :U 179 ]
+"488
+[; ;Main.c: 488:     }
 }
-[e :U 128 ]
-"200
-[; ;Main.c: 200:     if((opt & (1 << 2)) != 0U) {
-[e $ ! != & -> _opt `ui -> << -> 1 `i -> 2 `i `ui -> 0 `ui 132  ]
+[e :U 176 ]
+"489
+[; ;Main.c: 489:     if((opt & (1 << 2)) != 0U) {
+[e $ ! != & -> _opt `ui -> << -> 1 `i -> 2 `i `ui -> 0 `ui 180  ]
 {
-"201
-[; ;Main.c: 201:         change_flag = 1U;
+"490
+[; ;Main.c: 490:         change_flag = 1U;
 [e = _change_flag -> -> 1 `ui `uc ]
-"202
-[; ;Main.c: 202:         bb_gear = -2;
+"491
+[; ;Main.c: 491:         bb_gear = -2;
 [e = _bb_gear -> -U -> 2 `i `c ]
-"203
-[; ;Main.c: 203:     }
+"492
+[; ;Main.c: 492:     }
 }
-[e :U 132 ]
-"204
-[; ;Main.c: 204:     if((opt & (1 << 3)) != 0U) {
-[e $ ! != & -> _opt `ui -> << -> 1 `i -> 3 `i `ui -> 0 `ui 133  ]
+[e :U 180 ]
+"493
+[; ;Main.c: 493:     if((opt & (1 << 3)) != 0U) {
+[e $ ! != & -> _opt `ui -> << -> 1 `i -> 3 `i `ui -> 0 `ui 181  ]
 {
-"205
-[; ;Main.c: 205:         change_flag = 1U;
-[e = _change_flag -> -> 1 `ui `uc ]
-"206
-[; ;Main.c: 206:         val = LOGIN_SCREEN;
+"494
+[; ;Main.c: 494:         val = LOGIN_SCREEN;
 [e = _val . `E1087 2 ]
-"207
-[; ;Main.c: 207:     }
+"495
+[; ;Main.c: 495:     }
 }
-[e :U 133 ]
-"209
-[; ;Main.c: 209:     return val;
+[e :U 181 ]
+"497
+[; ;Main.c: 497:     return val;
 [e ) _val ]
-[e $UE 125  ]
-"210
-[; ;Main.c: 210: }
-[e :UE 125 ]
+[e $UE 173  ]
+"498
+[; ;Main.c: 498: }
+[e :UE 173 ]
 }
-[v F1133 `(v ~T0 @X0 1 tf ]
-"212
-[; ;Main.c: 212: static __attribute__((inline)) void displayEventCLCD(void) {
-[v _displayEventCLCD `TF1133 ~T0 @X0 1 s ]
+[v F1175 `(v ~T0 @X0 1 tf ]
+"500
+[; ;Main.c: 500: static __attribute__((inline)) void displayEventCLCD(void) {
+[v _displayEventCLCD `TF1175 ~T0 @X0 1 s ]
 {
 [e :U _displayEventCLCD ]
 [f ]
-"213
-[; ;Main.c: 213:     int iter2 = 9;
+"501
+[; ;Main.c: 501:     int iter2 = 9;
 [v _iter2 `i ~T0 @X0 1 a ]
 [e = _iter2 -> 9 `i ]
-"214
-[; ;Main.c: 214:     switch(bb_gear) {
-[e $U 136  ]
+"502
+[; ;Main.c: 502:     switch(bb_gear) {
+[e $U 184  ]
 {
-"215
-[; ;Main.c: 215:         case -2: {
-[e :U 137 ]
+"503
+[; ;Main.c: 503:         case -2: {
+[e :U 185 ]
 {
-"216
-[; ;Main.c: 216:             line2[iter2++] = 'C';
+"504
+[; ;Main.c: 504:             line2[iter2++] = 'C';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 67 `ui `uc ]
-"217
-[; ;Main.c: 217:             break;
-[e $U 135  ]
-"218
-[; ;Main.c: 218:         }
+"505
+[; ;Main.c: 505:             break;
+[e $U 183  ]
+"506
+[; ;Main.c: 506:         }
 }
-"219
-[; ;Main.c: 219:         case 0: {
-[e :U 138 ]
+"507
+[; ;Main.c: 507:         case 0: {
+[e :U 186 ]
 {
-"220
-[; ;Main.c: 220:             line2[iter2++] = 'N';
+"508
+[; ;Main.c: 508:             line2[iter2++] = 'N';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 78 `ui `uc ]
-"221
-[; ;Main.c: 221:             break;
-[e $U 135  ]
-"222
-[; ;Main.c: 222:         }
+"509
+[; ;Main.c: 509:             break;
+[e $U 183  ]
+"510
+[; ;Main.c: 510:         }
 }
-"223
-[; ;Main.c: 223:         case 1: {
-[e :U 139 ]
+"511
+[; ;Main.c: 511:         case 1: {
+[e :U 187 ]
 {
-"224
-[; ;Main.c: 224:             line2[iter2++] = '1';
+"512
+[; ;Main.c: 512:             line2[iter2++] = '1';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 49 `ui `uc ]
-"225
-[; ;Main.c: 225:             break;
-[e $U 135  ]
-"226
-[; ;Main.c: 226:         }
+"513
+[; ;Main.c: 513:             break;
+[e $U 183  ]
+"514
+[; ;Main.c: 514:         }
 }
-"227
-[; ;Main.c: 227:         case 2: {
-[e :U 140 ]
+"515
+[; ;Main.c: 515:         case 2: {
+[e :U 188 ]
 {
-"228
-[; ;Main.c: 228:             line2[iter2++] = '2';
+"516
+[; ;Main.c: 516:             line2[iter2++] = '2';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 50 `ui `uc ]
-"229
-[; ;Main.c: 229:             break;
-[e $U 135  ]
-"230
-[; ;Main.c: 230:         }
+"517
+[; ;Main.c: 517:             break;
+[e $U 183  ]
+"518
+[; ;Main.c: 518:         }
 }
-"231
-[; ;Main.c: 231:         case 3: {
-[e :U 141 ]
+"519
+[; ;Main.c: 519:         case 3: {
+[e :U 189 ]
 {
-"232
-[; ;Main.c: 232:             line2[iter2++] = '3';
+"520
+[; ;Main.c: 520:             line2[iter2++] = '3';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 51 `ui `uc ]
-"233
-[; ;Main.c: 233:             break;
-[e $U 135  ]
-"234
-[; ;Main.c: 234:         }
+"521
+[; ;Main.c: 521:             break;
+[e $U 183  ]
+"522
+[; ;Main.c: 522:         }
 }
-"235
-[; ;Main.c: 235:         case 4: {
-[e :U 142 ]
+"523
+[; ;Main.c: 523:         case 4: {
+[e :U 190 ]
 {
-"236
-[; ;Main.c: 236:             line2[iter2++] = '4';
+"524
+[; ;Main.c: 524:             line2[iter2++] = '4';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 52 `ui `uc ]
-"237
-[; ;Main.c: 237:             break;
-[e $U 135  ]
-"238
-[; ;Main.c: 238:         }
+"525
+[; ;Main.c: 525:             break;
+[e $U 183  ]
+"526
+[; ;Main.c: 526:         }
 }
-"239
-[; ;Main.c: 239:         case 5: {
-[e :U 143 ]
+"527
+[; ;Main.c: 527:         case 5: {
+[e :U 191 ]
 {
-"240
-[; ;Main.c: 240:             line2[iter2++] = '5';
+"528
+[; ;Main.c: 528:             line2[iter2++] = '5';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 53 `ui `uc ]
-"241
-[; ;Main.c: 241:             break;
-[e $U 135  ]
-"242
-[; ;Main.c: 242:         }
+"529
+[; ;Main.c: 529:             break;
+[e $U 183  ]
+"530
+[; ;Main.c: 530:         }
 }
-"243
-[; ;Main.c: 243:         case 6: {
-[e :U 144 ]
+"531
+[; ;Main.c: 531:         case 6: {
+[e :U 192 ]
 {
-"244
-[; ;Main.c: 244:             line2[iter2++] = '6';
+"532
+[; ;Main.c: 532:             line2[iter2++] = '6';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 54 `ui `uc ]
-"245
-[; ;Main.c: 245:             break;
-[e $U 135  ]
-"246
-[; ;Main.c: 246:         }
+"533
+[; ;Main.c: 533:             break;
+[e $U 183  ]
+"534
+[; ;Main.c: 534:         }
 }
-"247
-[; ;Main.c: 247:         case 7: {
-[e :U 145 ]
+"535
+[; ;Main.c: 535:         case 7: {
+[e :U 193 ]
 {
-"248
-[; ;Main.c: 248:             line2[iter2++] = 'R';
+"536
+[; ;Main.c: 536:             line2[iter2++] = 'R';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 82 `ui `uc ]
-"249
-[; ;Main.c: 249:             break;
-[e $U 135  ]
-"250
-[; ;Main.c: 250:         }
+"537
+[; ;Main.c: 537:             break;
+[e $U 183  ]
+"538
+[; ;Main.c: 538:         }
 }
-"251
-[; ;Main.c: 251:         case 8: {
-[e :U 146 ]
+"539
+[; ;Main.c: 539:         case 8: {
+[e :U 194 ]
 {
-"252
-[; ;Main.c: 252:             line2[iter2++] = 'P';
+"540
+[; ;Main.c: 540:             line2[iter2++] = 'P';
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 80 `ui `uc ]
-"253
-[; ;Main.c: 253:             break;
-[e $U 135  ]
-"254
-[; ;Main.c: 254:         }
+"541
+[; ;Main.c: 541:             break;
+[e $U 183  ]
+"542
+[; ;Main.c: 542:         }
 }
-"255
-[; ;Main.c: 255:         default: {
-[e :U 147 ]
+"543
+[; ;Main.c: 543:         default: {
+[e :U 195 ]
 {
-"256
-[; ;Main.c: 256:             const char *tmp = "ON";
+"544
+[; ;Main.c: 544:             const char *tmp = "ON";
 [v _tmp `*Cuc ~T0 @X0 1 a ]
-[e = _tmp :s 2C ]
-"257
-[; ;Main.c: 257:             line2[iter2++] = tmp[0];
+[e = _tmp :s 16C ]
+"545
+[; ;Main.c: 545:             line2[iter2++] = tmp[0];
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux *U + _tmp * -> -> 0 `i `x -> -> # *U _tmp `i `x ]
-"258
-[; ;Main.c: 258:             line2[iter2++] = tmp[1];
+"546
+[; ;Main.c: 546:             line2[iter2++] = tmp[1];
 [e = *U + &U _line2 * -> -> ++ _iter2 -> 1 `i `ui `ux -> -> # *U &U _line2 `ui `ux *U + _tmp * -> -> 1 `i `x -> -> # *U _tmp `i `x ]
-"259
-[; ;Main.c: 259:         }
+"547
+[; ;Main.c: 547:         }
 }
-"260
-[; ;Main.c: 260:     }
+"548
+[; ;Main.c: 548:     }
 }
-[e $U 135  ]
-[e :U 136 ]
-[e [\ _bb_gear , $ -U -> 2 `i 137
- , $ -> 0 `i 138
- , $ -> 1 `i 139
- , $ -> 2 `i 140
- , $ -> 3 `i 141
- , $ -> 4 `i 142
- , $ -> 5 `i 143
- , $ -> 6 `i 144
- , $ -> 7 `i 145
- , $ -> 8 `i 146
- 147 ]
-[e :U 135 ]
-"261
-[; ;Main.c: 261:     line2[iter2] = ' ';
+[e $U 183  ]
+[e :U 184 ]
+[e [\ _bb_gear , $ -U -> 2 `i 185
+ , $ -> 0 `i 186
+ , $ -> 1 `i 187
+ , $ -> 2 `i 188
+ , $ -> 3 `i 189
+ , $ -> 4 `i 190
+ , $ -> 5 `i 191
+ , $ -> 6 `i 192
+ , $ -> 7 `i 193
+ , $ -> 8 `i 194
+ 195 ]
+[e :U 183 ]
+"549
+[; ;Main.c: 549:     line2[iter2] = ' ';
 [e = *U + &U _line2 * -> -> _iter2 `ui `ux -> -> # *U &U _line2 `ui `ux -> -> 32 `ui `uc ]
-"263
-[; ;Main.c: 263:     return;
-[e $UE 134  ]
-"264
-[; ;Main.c: 264: }
-[e :UE 134 ]
+"551
+[; ;Main.c: 551:     return;
+[e $UE 182  ]
+"552
+[; ;Main.c: 552: }
+[e :UE 182 ]
 }
-"266
-[; ;Main.c: 266: static void timeToString(rtc_time_t *time, char *str_begloc) {
+"554
+[; ;Main.c: 554: static void timeToString(rtc_time_t *time, char *str_begloc) {
 [v _timeToString `(v ~T0 @X0 1 sf2`*S99`*uc ]
 {
 [e :U _timeToString ]
 [v _time `*S99 ~T0 @X0 1 r1 ]
 [v _str_begloc `*uc ~T0 @X0 1 r2 ]
 [f ]
-"267
-[; ;Main.c: 267:     int iter2 = 0;
+"555
+[; ;Main.c: 555:     int iter2 = 0;
 [v _iter2 `i ~T0 @X0 1 a ]
 [e = _iter2 -> 0 `i ]
-"268
-[; ;Main.c: 268:     str_begloc[iter2++] = (time->hours / 10U) + '0';
+"556
+[; ;Main.c: 556:     str_begloc[iter2++] = (time->hours / 10U) + '0';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> + / -> . *U _time 2 `ui -> 10 `ui -> 48 `ui `uc ]
-"269
-[; ;Main.c: 269:     str_begloc[iter2++] = (time->hours % 10U) + '0';
+"557
+[; ;Main.c: 557:     str_begloc[iter2++] = (time->hours % 10U) + '0';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> + % -> . *U _time 2 `ui -> 10 `ui -> 48 `ui `uc ]
-"270
-[; ;Main.c: 270:     str_begloc[iter2++] = ':';
+"558
+[; ;Main.c: 558:     str_begloc[iter2++] = ':';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> -> 58 `ui `uc ]
-"271
-[; ;Main.c: 271:     str_begloc[iter2++] = (time->minutes / 10U) + '0';
+"559
+[; ;Main.c: 559:     str_begloc[iter2++] = (time->minutes / 10U) + '0';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> + / -> . *U _time 1 `ui -> 10 `ui -> 48 `ui `uc ]
-"272
-[; ;Main.c: 272:     str_begloc[iter2++] = (time->minutes % 10U) + '0';
+"560
+[; ;Main.c: 560:     str_begloc[iter2++] = (time->minutes % 10U) + '0';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> + % -> . *U _time 1 `ui -> 10 `ui -> 48 `ui `uc ]
-"273
-[; ;Main.c: 273:     str_begloc[iter2++] = ':';
+"561
+[; ;Main.c: 561:     str_begloc[iter2++] = ':';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> -> 58 `ui `uc ]
-"274
-[; ;Main.c: 274:     str_begloc[iter2++] = (time->seconds / 10U) + '0';
+"562
+[; ;Main.c: 562:     str_begloc[iter2++] = (time->seconds / 10U) + '0';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> + / -> . *U _time 0 `ui -> 10 `ui -> 48 `ui `uc ]
-"275
-[; ;Main.c: 275:     str_begloc[iter2++] = (time->seconds % 10U) + '0';
+"563
+[; ;Main.c: 563:     str_begloc[iter2++] = (time->seconds % 10U) + '0';
 [e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> + % -> . *U _time 0 `ui -> 10 `ui -> 48 `ui `uc ]
-"276
-[; ;Main.c: 276:     str_begloc[iter2++] = ' ';
-[e = *U + _str_begloc * -> ++ _iter2 -> 1 `i `x -> -> # *U _str_begloc `i `x -> -> 32 `ui `uc ]
-"278
-[; ;Main.c: 278:     return;
-[e $UE 148  ]
-"279
-[; ;Main.c: 279: }
-[e :UE 148 ]
+"564
+[; ;Main.c: 564:     str_begloc[iter2] = ' ';
+[e = *U + _str_begloc * -> _iter2 `x -> -> # *U _str_begloc `i `x -> -> 32 `ui `uc ]
+"566
+[; ;Main.c: 566:     return;
+[e $UE 196  ]
+"567
+[; ;Main.c: 567: }
+[e :UE 196 ]
 }
-[a 2C 79 78 0 ]
-[a 1C 50 50 58 50 55 58 52 56 0 ]
+[a 11C 66 108 97 99 107 66 111 120 32 82 101 115 101 116 0 ]
+[a 10C 83 99 114 117 98 98 105 110 103 0 ]
+[a 14C 79 78 0 ]
+[a 16C 79 78 0 ]
+[a 15C 67 76 69 65 82 32 67 79 77 80 76 69 84 69 0 ]
+[a 1C 50 49 58 48 54 58 49 52 0 ]
+[a 2C 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 0 ]
+[a 3C 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 0 ]
+[a 12C 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 0 ]
+[a 8C 32 32 84 73 77 69 32 45 32 69 86 32 45 32 83 80 0 0 ]
+[a 13C 32 32 84 73 77 69 32 45 32 69 86 32 45 32 83 80 0 0 ]
+[a 9C 35 32 84 73 77 69 32 32 32 69 86 32 32 83 80 0 0 ]
+[a 5C 32 32 32 32 86 73 69 87 32 76 79 71 0 0 ]
+[a 7C 32 32 32 32 67 76 69 65 78 32 76 79 71 0 0 ]
+[a 6C 32 32 32 32 83 69 84 32 84 73 77 69 0 0 ]
+[a 4C 80 65 83 83 87 79 82 68 0 0 ]
