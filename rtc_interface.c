@@ -54,6 +54,24 @@ uint8_t rtc_init(uint32_t Fosc, const char *time) {
     return I2C_SUCCESS;
 }
 
+uint8_t rtc_reinit(uint32_t Fosc, const char *time) {
+    if(time == 0 || Fosc == 0UL) {
+        return I2C_ERROR;
+    }
+
+    i2c_init(Fosc, I2C_CLOCK_FREQ);
+
+    if(setTimeRegisters(time) != I2C_SUCCESS) {
+        return I2C_ERROR;
+    }
+
+    if(setRegisterValue(CONTROL_REG_ADDR, DEFAULT_CONTROL_REG_VAL) != I2C_SUCCESS) {
+        return I2C_ERROR;
+    }
+
+    return I2C_SUCCESS;
+}
+
 rtc_time_t rtc_gettime(void) {
     rtc_time_t currentTime = {0};
     uint8_t buffer[7];

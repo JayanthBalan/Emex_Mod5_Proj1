@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=Main.c ADC_Interface.c CLCD_Interface.c I2c_Interface.c Keypad_Scanner.c ext_eeprom_interface.c rtc_interface.c
+SOURCEFILES_QUOTED_IF_SPACED=Main.c ADC_Interface.c CLCD_Interface.c I2c_Interface.c Keypad_Scanner.c ext_eeprom_interface.c rtc_interface.c UART_Interface.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/Main.p1 ${OBJECTDIR}/ADC_Interface.p1 ${OBJECTDIR}/CLCD_Interface.p1 ${OBJECTDIR}/I2c_Interface.p1 ${OBJECTDIR}/Keypad_Scanner.p1 ${OBJECTDIR}/ext_eeprom_interface.p1 ${OBJECTDIR}/rtc_interface.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/Main.p1.d ${OBJECTDIR}/ADC_Interface.p1.d ${OBJECTDIR}/CLCD_Interface.p1.d ${OBJECTDIR}/I2c_Interface.p1.d ${OBJECTDIR}/Keypad_Scanner.p1.d ${OBJECTDIR}/ext_eeprom_interface.p1.d ${OBJECTDIR}/rtc_interface.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/Main.p1 ${OBJECTDIR}/ADC_Interface.p1 ${OBJECTDIR}/CLCD_Interface.p1 ${OBJECTDIR}/I2c_Interface.p1 ${OBJECTDIR}/Keypad_Scanner.p1 ${OBJECTDIR}/ext_eeprom_interface.p1 ${OBJECTDIR}/rtc_interface.p1 ${OBJECTDIR}/UART_Interface.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/Main.p1.d ${OBJECTDIR}/ADC_Interface.p1.d ${OBJECTDIR}/CLCD_Interface.p1.d ${OBJECTDIR}/I2c_Interface.p1.d ${OBJECTDIR}/Keypad_Scanner.p1.d ${OBJECTDIR}/ext_eeprom_interface.p1.d ${OBJECTDIR}/rtc_interface.p1.d ${OBJECTDIR}/UART_Interface.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/Main.p1 ${OBJECTDIR}/ADC_Interface.p1 ${OBJECTDIR}/CLCD_Interface.p1 ${OBJECTDIR}/I2c_Interface.p1 ${OBJECTDIR}/Keypad_Scanner.p1 ${OBJECTDIR}/ext_eeprom_interface.p1 ${OBJECTDIR}/rtc_interface.p1
+OBJECTFILES=${OBJECTDIR}/Main.p1 ${OBJECTDIR}/ADC_Interface.p1 ${OBJECTDIR}/CLCD_Interface.p1 ${OBJECTDIR}/I2c_Interface.p1 ${OBJECTDIR}/Keypad_Scanner.p1 ${OBJECTDIR}/ext_eeprom_interface.p1 ${OBJECTDIR}/rtc_interface.p1 ${OBJECTDIR}/UART_Interface.p1
 
 # Source Files
-SOURCEFILES=Main.c ADC_Interface.c CLCD_Interface.c I2c_Interface.c Keypad_Scanner.c ext_eeprom_interface.c rtc_interface.c
+SOURCEFILES=Main.c ADC_Interface.c CLCD_Interface.c I2c_Interface.c Keypad_Scanner.c ext_eeprom_interface.c rtc_interface.c UART_Interface.c
 
 
 
@@ -144,6 +144,14 @@ ${OBJECTDIR}/rtc_interface.p1: rtc_interface.c  nbproject/Makefile-${CND_CONF}.m
 	@-${MV} ${OBJECTDIR}/rtc_interface.d ${OBJECTDIR}/rtc_interface.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/rtc_interface.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+${OBJECTDIR}/UART_Interface.p1: UART_Interface.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/UART_Interface.p1.d 
+	@${RM} ${OBJECTDIR}/UART_Interface.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/UART_Interface.p1 UART_Interface.c 
+	@-${MV} ${OBJECTDIR}/UART_Interface.d ${OBJECTDIR}/UART_Interface.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/UART_Interface.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
 else
 ${OBJECTDIR}/Main.p1: Main.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -200,6 +208,14 @@ ${OBJECTDIR}/rtc_interface.p1: rtc_interface.c  nbproject/Makefile-${CND_CONF}.m
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/rtc_interface.p1 rtc_interface.c 
 	@-${MV} ${OBJECTDIR}/rtc_interface.d ${OBJECTDIR}/rtc_interface.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/rtc_interface.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/UART_Interface.p1: UART_Interface.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/UART_Interface.p1.d 
+	@${RM} ${OBJECTDIR}/UART_Interface.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/UART_Interface.p1 UART_Interface.c 
+	@-${MV} ${OBJECTDIR}/UART_Interface.d ${OBJECTDIR}/UART_Interface.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/UART_Interface.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
 endif
 

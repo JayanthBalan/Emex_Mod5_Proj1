@@ -26,6 +26,7 @@ extern "C" {
     uint8_t rtc_init(uint32_t Fosc, const char *time);
     rtc_time_t rtc_gettime(void);
     void rtc_deinit(void);
+    uint8_t rtc_reinit(uint32_t Fosc, const char *time);
     
 #ifdef	__cplusplus
 }

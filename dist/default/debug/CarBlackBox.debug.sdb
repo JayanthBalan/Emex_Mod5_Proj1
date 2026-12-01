@@ -3,8 +3,8 @@
 [d edition pro ]
 [d chip 16F877A ]
 [d frameptr 0 ]
-"108 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
-[e E1087 _sm_blackbox `uc
+"117 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+[e E1105 _sm_blackbox `uc
 BB_NC 0
 DEFAULT_SCREEN 1
 LOGIN_SCREEN 2
@@ -87,56 +87,89 @@ CLEAN_LOG 6
 [v _scanKeys_level scanKeys_level `(us  1 s 2 scanKeys_level ]
 "168
 [v _scanKeys_keypad_block scanKeys_keypad_block `(us  1 e 2 0 ]
-"102 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+"105 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+[v _globalISR globalISR `II(v  1 s 1 globalISR ]
+"111
 [v _main main `(v  1 e 1 0 ]
-"410
+"427
+[v _serialTransferLogs serialTransferLogs `(v  1 s 1 serialTransferLogs ]
+"452
 [v _clearLinesCLCD clearLinesCLCD `T(v  1 s 1 clearLinesCLCD ]
-"418
+"460
 [v _fillLogLineCLCD fillLogLineCLCD `(v  1 s 1 fillLogLineCLCD ]
-"497
+"539
 [v _stringToTime stringToTime `T(v  1 s 1 stringToTime ]
-"505
+"553
 [v _str_equate str_equate `T(v  1 s 1 str_equate ]
-"516
+"564
 [v _scrub_ext_eeprom scrub_ext_eeprom `(v  1 s 1 scrub_ext_eeprom ]
-"526
+"574
 [v _displaySpeedCLCD displaySpeedCLCD `(v  1 s 1 displaySpeedCLCD ]
-"544
-[v _updateBB updateBB `T(E1087  1 s 1 updateBB ]
-"576
+"592
+[v _updateBB updateBB `T(E1105  1 s 1 updateBB ]
+"624
 [v _displayEventCLCD displayEventCLCD `T(v  1 s 1 displayEventCLCD ]
-"630
+"678
 [v _timeToString timeToString `(v  1 s 1 timeToString ]
 "22 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
 [v _rtc_init rtc_init `(uc  1 e 1 0 ]
+"57
+[v _rtc_reinit rtc_reinit `(uc  1 e 1 0 ]
 "16 D:\_Programming\Firmware\Emex-Project\CarBlackBox/rtc_interface.h
-[s S22 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
-"57 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
-[v _rtc_gettime rtc_gettime `(S22  1 e 3 0 ]
-"127
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
+"75 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
+[v _rtc_gettime rtc_gettime `(S68  1 e 3 0 ]
+"145
 [v _setTimeRegisters setTimeRegisters `(uc  1 s 1 setTimeRegisters ]
-"172
+"190
 [v _parseTime parseTime `(uc  1 s 1 parseTime ]
-"194
+"212
 [v _getRegisterValue getRegisterValue `(uc  1 s 1 getRegisterValue ]
-"235
+"253
 [v _setRegisterValue setRegisterValue `(uc  1 s 1 setRegisterValue ]
-"262
+"280
 [v _bcdToDecimal bcdToDecimal `(uc  1 s 1 bcdToDecimal ]
-"266
+"284
 [v _decimalToBcd decimalToBcd `(uc  1 s 1 decimalToBcd ]
+"12 D:\_Programming\Firmware\Emex-Project\CarBlackBox\UART_Interface.c
+[v _uart_init uart_init `(v  1 e 1 0 ]
+"37
+[v _uart_isr uart_isr `(v  1 e 1 0 ]
+"66
+[v _getByte_uart getByte_uart `(uc  1 e 1 0 ]
+"77
+[v _putByte_uart putByte_uart `(v  1 e 1 0 ]
+"87
+[v _writeBytes_uart writeBytes_uart `(v  1 e 1 0 ]
 "200 D:/MPLABX/packs/Microchip/PIC16Fxxx_DFP/1.8.167/xc8\pic\include\proc/pic16f877a.h
 [v _PORTB PORTB `VEuc  1 e 1 @6 ]
 "324
 [v _PORTD PORTD `VEuc  1 e 1 @8 ]
-[s S450 . 1 `uc 1 RE0 1 0 :1:0 
+[s S555 . 1 `uc 1 RE0 1 0 :1:0 
 `uc 1 RE1 1 0 :1:1 
 `uc 1 RE2 1 0 :1:2 
 ]
 "398
-[u S454 . 1 `S450 1 . 1 0 ]
-[v _PORTEbits PORTEbits `VES454  1 e 1 @9 ]
-[s S658 . 1 `uc 1 TMR1IF 1 0 :1:0 
+[u S559 . 1 `S555 1 . 1 0 ]
+[v _PORTEbits PORTEbits `VES559  1 e 1 @9 ]
+[s S1137 . 1 `uc 1 RBIF 1 0 :1:0 
+`uc 1 INTF 1 0 :1:1 
+`uc 1 TMR0IF 1 0 :1:2 
+`uc 1 RBIE 1 0 :1:3 
+`uc 1 INTE 1 0 :1:4 
+`uc 1 TMR0IE 1 0 :1:5 
+`uc 1 PEIE 1 0 :1:6 
+`uc 1 GIE 1 0 :1:7 
+]
+"461
+[s S1146 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 T0IF 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 T0IE 1 0 :1:5 
+]
+[u S1151 . 1 `S1137 1 . 1 0 `S1146 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES1151  1 e 1 @11 ]
+[s S43 . 1 `uc 1 TMR1IF 1 0 :1:0 
 `uc 1 TMR2IF 1 0 :1:1 
 `uc 1 CCP1IF 1 0 :1:2 
 `uc 1 SSPIF 1 0 :1:3 
@@ -146,38 +179,64 @@ CLEAN_LOG 6
 `uc 1 PSPIF 1 0 :1:7 
 ]
 "533
-[u S667 . 1 `S658 1 . 1 0 ]
-[v _PIR1bits PIR1bits `VES667  1 e 1 @12 ]
+[u S52 . 1 `S43 1 . 1 0 ]
+[v _PIR1bits PIR1bits `VES52  1 e 1 @12 ]
 "792
 [v _SSPBUF SSPBUF `VEuc  1 e 1 @19 ]
 "799
 [v _SSPCON SSPCON `VEuc  1 e 1 @20 ]
-[s S587 . 1 `uc 1 SSPM 1 0 :4:0 
+[s S692 . 1 `uc 1 SSPM 1 0 :4:0 
 `uc 1 CKP 1 0 :1:4 
 `uc 1 SSPEN 1 0 :1:5 
 `uc 1 SSPOV 1 0 :1:6 
 `uc 1 WCOL 1 0 :1:7 
 ]
 "819
-[s S593 . 1 `uc 1 SSPM0 1 0 :1:0 
+[s S698 . 1 `uc 1 SSPM0 1 0 :1:0 
 `uc 1 SSPM1 1 0 :1:1 
 `uc 1 SSPM2 1 0 :1:2 
 `uc 1 SSPM3 1 0 :1:3 
 ]
-[u S598 . 1 `S587 1 . 1 0 `S593 1 . 1 0 ]
-[v _SSPCONbits SSPCONbits `VES598  1 e 1 @20 ]
+[u S703 . 1 `S692 1 . 1 0 `S698 1 . 1 0 ]
+[v _SSPCONbits SSPCONbits `VES703  1 e 1 @20 ]
+[s S1081 . 1 `uc 1 RX9D 1 0 :1:0 
+`uc 1 OERR 1 0 :1:1 
+`uc 1 FERR 1 0 :1:2 
+`uc 1 ADDEN 1 0 :1:3 
+`uc 1 CREN 1 0 :1:4 
+`uc 1 SREN 1 0 :1:5 
+`uc 1 RX9 1 0 :1:6 
+`uc 1 SPEN 1 0 :1:7 
+]
+"978
+[s S1090 . 1 `uc 1 RCD8 1 0 :1:0 
+`uc 1 . 1 0 :5:1 
+`uc 1 RC9 1 0 :1:6 
+]
+[s S1094 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 nRC8 1 0 :1:6 
+]
+[s S1097 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 RC8_9 1 0 :1:6 
+]
+[u S1100 . 1 `S1081 1 . 1 0 `S1090 1 . 1 0 `S1094 1 . 1 0 `S1097 1 . 1 0 ]
+[v _RCSTAbits RCSTAbits `VES1100  1 e 1 @24 ]
+"1043
+[v _TXREG TXREG `VEuc  1 e 1 @25 ]
+"1050
+[v _RCREG RCREG `VEuc  1 e 1 @26 ]
 "1136
 [v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
 "1143
 [v _ADCON0 ADCON0 `VEuc  1 e 1 @31 ]
-[s S378 . 1 `uc 1 ADON 1 0 :1:0 
+[s S483 . 1 `uc 1 ADON 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 GO_nDONE 1 0 :1:2 
 `uc 1 CHS 1 0 :3:3 
 `uc 1 ADCS 1 0 :2:6 
 ]
 "1174
-[s S384 . 1 `uc 1 . 1 0 :2:0 
+[s S489 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 GO 1 0 :1:2 
 `uc 1 CHS0 1 0 :1:3 
 `uc 1 CHS1 1 0 :1:4 
@@ -185,17 +244,17 @@ CLEAN_LOG 6
 `uc 1 ADCS0 1 0 :1:6 
 `uc 1 ADCS1 1 0 :1:7 
 ]
-[s S392 . 1 `uc 1 . 1 0 :2:0 
+[s S497 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nDONE 1 0 :1:2 
 ]
-[s S395 . 1 `uc 1 . 1 0 :2:0 
+[s S500 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 GO_DONE 1 0 :1:2 
 ]
-[u S398 . 1 `S378 1 . 1 0 `S384 1 . 1 0 `S392 1 . 1 0 `S395 1 . 1 0 ]
-[v _ADCON0bits ADCON0bits `VES398  1 e 1 @31 ]
+[u S503 . 1 `S483 1 . 1 0 `S489 1 . 1 0 `S497 1 . 1 0 `S500 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES503  1 e 1 @31 ]
 "1359
 [v _TRISB TRISB `VEuc  1 e 1 @134 ]
-[s S613 . 1 `uc 1 TRISC0 1 0 :1:0 
+[s S718 . 1 `uc 1 TRISC0 1 0 :1:0 
 `uc 1 TRISC1 1 0 :1:1 
 `uc 1 TRISC2 1 0 :1:2 
 `uc 1 TRISC3 1 0 :1:3 
@@ -205,11 +264,11 @@ CLEAN_LOG 6
 `uc 1 TRISC7 1 0 :1:7 
 ]
 "1438
-[u S622 . 1 `S613 1 . 1 0 ]
-[v _TRISCbits TRISCbits `VES622  1 e 1 @135 ]
+[u S727 . 1 `S718 1 . 1 0 ]
+[v _TRISCbits TRISCbits `VES727  1 e 1 @135 ]
 "1483
 [v _TRISD TRISD `VEuc  1 e 1 @136 ]
-[s S634 . 1 `uc 1 TMR1IE 1 0 :1:0 
+[s S22 . 1 `uc 1 TMR1IE 1 0 :1:0 
 `uc 1 TMR2IE 1 0 :1:1 
 `uc 1 CCP1IE 1 0 :1:2 
 `uc 1 SSPIE 1 0 :1:3 
@@ -219,11 +278,11 @@ CLEAN_LOG 6
 `uc 1 PSPIE 1 0 :1:7 
 ]
 "1619
-[u S643 . 1 `S634 1 . 1 0 ]
-[v _PIE1bits PIE1bits `VES643  1 e 1 @140 ]
+[u S31 . 1 `S22 1 . 1 0 ]
+[v _PIE1bits PIE1bits `VES31  1 e 1 @140 ]
 "1738
 [v _SSPCON2 SSPCON2 `VEuc  1 e 1 @145 ]
-[s S679 . 1 `uc 1 SEN 1 0 :1:0 
+[s S766 . 1 `uc 1 SEN 1 0 :1:0 
 `uc 1 RSEN 1 0 :1:1 
 `uc 1 PEN 1 0 :1:2 
 `uc 1 RCEN 1 0 :1:3 
@@ -233,13 +292,13 @@ CLEAN_LOG 6
 `uc 1 GCEN 1 0 :1:7 
 ]
 "1755
-[u S688 . 1 `S679 1 . 1 0 ]
-[v _SSPCON2bits SSPCON2bits `VES688  1 e 1 @145 ]
+[u S775 . 1 `S766 1 . 1 0 ]
+[v _SSPCON2bits SSPCON2bits `VES775  1 e 1 @145 ]
 "1807
 [v _SSPADD SSPADD `VEuc  1 e 1 @147 ]
 "1814
 [v _SSPSTAT SSPSTAT `VEuc  1 e 1 @148 ]
-[s S498 . 1 `uc 1 BF 1 0 :1:0 
+[s S603 . 1 `uc 1 BF 1 0 :1:0 
 `uc 1 UA 1 0 :1:1 
 `uc 1 R_nW 1 0 :1:2 
 `uc 1 S 1 0 :1:3 
@@ -249,56 +308,77 @@ CLEAN_LOG 6
 `uc 1 SMP 1 0 :1:7 
 ]
 "1868
-[s S507 . 1 `uc 1 . 1 0 :2:0 
+[s S612 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 R 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 D 1 0 :1:5 
 ]
-[s S512 . 1 `uc 1 . 1 0 :2:0 
+[s S617 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 I2C_READ 1 0 :1:2 
 `uc 1 I2C_START 1 0 :1:3 
 `uc 1 I2C_STOP 1 0 :1:4 
 `uc 1 I2C_DATA 1 0 :1:5 
 ]
-[s S518 . 1 `uc 1 . 1 0 :2:0 
+[s S623 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nW 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 nA 1 0 :1:5 
 ]
-[s S523 . 1 `uc 1 . 1 0 :2:0 
+[s S628 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 nWRITE 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 nADDRESS 1 0 :1:5 
 ]
-[s S528 . 1 `uc 1 . 1 0 :2:0 
+[s S633 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 R_W 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 D_A 1 0 :1:5 
 ]
-[s S533 . 1 `uc 1 . 1 0 :2:0 
+[s S638 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 READ_WRITE 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
 `uc 1 DATA_ADDRESS 1 0 :1:5 
 ]
-[u S538 . 1 `S498 1 . 1 0 `S507 1 . 1 0 `S512 1 . 1 0 `S518 1 . 1 0 `S523 1 . 1 0 `S528 1 . 1 0 `S533 1 . 1 0 ]
-[v _SSPSTATbits SSPSTATbits `VES538  1 e 1 @148 ]
+[u S643 . 1 `S603 1 . 1 0 `S612 1 . 1 0 `S617 1 . 1 0 `S623 1 . 1 0 `S628 1 . 1 0 `S633 1 . 1 0 `S638 1 . 1 0 ]
+[v _SSPSTATbits SSPSTATbits `VES643  1 e 1 @148 ]
+[s S1043 . 1 `uc 1 TX9D 1 0 :1:0 
+`uc 1 TRMT 1 0 :1:1 
+`uc 1 BRGH 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 SYNC 1 0 :1:4 
+`uc 1 TXEN 1 0 :1:5 
+`uc 1 TX9 1 0 :1:6 
+`uc 1 CSRC 1 0 :1:7 
+]
+"2009
+[s S1052 . 1 `uc 1 TXD8 1 0 :1:0 
+`uc 1 . 1 0 :5:1 
+`uc 1 nTX8 1 0 :1:6 
+]
+[s S1056 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 TX8_9 1 0 :1:6 
+]
+[u S1059 . 1 `S1043 1 . 1 0 `S1052 1 . 1 0 `S1056 1 . 1 0 ]
+[v _TXSTAbits TXSTAbits `VES1059  1 e 1 @152 ]
+"2064
+[v _SPBRG SPBRG `VEuc  1 e 1 @153 ]
 "2206
 [v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
 "2213
 [v _ADCON1 ADCON1 `VEuc  1 e 1 @159 ]
-[s S354 . 1 `uc 1 PCFG 1 0 :4:0 
+[s S459 . 1 `uc 1 PCFG 1 0 :4:0 
 `uc 1 . 1 0 :2:4 
 `uc 1 ADCS2 1 0 :1:6 
 `uc 1 ADFM 1 0 :1:7 
 ]
 "2232
-[s S359 . 1 `uc 1 PCFG0 1 0 :1:0 
+[s S464 . 1 `uc 1 PCFG0 1 0 :1:0 
 `uc 1 PCFG1 1 0 :1:1 
 `uc 1 PCFG2 1 0 :1:2 
 `uc 1 PCFG3 1 0 :1:3 
 ]
-[u S364 . 1 `S354 1 . 1 0 `S359 1 . 1 0 ]
-[v _ADCON1bits ADCON1bits `VES364  1 e 1 @159 ]
+[u S469 . 1 `S459 1 . 1 0 `S464 1 . 1 0 ]
+[v _ADCON1bits ADCON1bits `VES469  1 e 1 @159 ]
 "2998
 [v _TRISE1 TRISE1 `VEb  1 e 0 @1097 ]
 "3001
@@ -313,121 +393,227 @@ CLEAN_LOG 6
 [v _stable_keys stable_keys `us  1 s 2 stable_keys ]
 "29
 [v _delay_ms delay_ms `uc  1 s 1 delay_ms ]
-"92 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+"95 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
 [v _line1 line1 `[17]uc  1 s 17 line1 ]
-"93
-[v _line2 line2 `[17]uc  1 s 17 line2 ]
-"95
-[v _bb_gear bb_gear `c  1 s 1 bb_gear ]
 "96
-[v _bb_speed bb_speed `uc  1 s 1 bb_speed ]
-"97
-[v _change_flag change_flag `uc  1 s 1 change_flag ]
+[v _line2 line2 `[17]uc  1 s 17 line2 ]
+"98
+[v _bb_gear bb_gear `c  1 s 1 bb_gear ]
 "99
-[v _ext_eeprom_used_space ext_eeprom_used_space `us  1 s 2 ext_eeprom_used_space ]
+[v _bb_speed bb_speed `uc  1 s 1 bb_speed ]
 "100
-[v _ext_eeprom_circled ext_eeprom_circled `uc  1 s 1 ext_eeprom_circled ]
+[v _change_flag change_flag `uc  1 s 1 change_flag ]
 "102
+[v _ext_eeprom_used_space ext_eeprom_used_space `us  1 s 2 ext_eeprom_used_space ]
+"103
+[v _ext_eeprom_circled ext_eeprom_circled `uc  1 s 1 ext_eeprom_circled ]
+"7 D:\_Programming\Firmware\Emex-Project\CarBlackBox\UART_Interface.c
+[v _uart_buffer uart_buffer `VE[32]uc  1 s 32 uart_buffer ]
+"8
+[v _rd_off rd_off `VEuc  1 s 1 rd_off ]
+"9
+[v _wr_off wr_off `VEuc  1 s 1 wr_off ]
+"10
+[v _buffer_ov buffer_ov `VEuc  1 s 1 buffer_ov ]
+"111 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
 [v _main main `(v  1 e 1 0 ]
 {
-[s S22 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
-"367
-[s S26 _bb_quantum 5 `S22 1 time 3 0 `c 1 gear 1 3 `uc 1 speed 1 4 ]
-[v main@quantum2 quantum2 `S26  1 a 5 40 ]
-[v main@quantum1 quantum1 `S26  1 a 5 35 ]
-"302
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
+"384
+[s S72 _bb_quantum 5 `S68 1 time 3 0 `c 1 gear 1 3 `uc 1 speed 1 4 ]
+[v main@quantum2 quantum2 `S72  1 a 5 40 ]
+[v main@quantum1 quantum1 `S72  1 a 5 35 ]
+"319
 [v main@time_mod time_mod `[9]uc  1 a 9 0 ]
-"154
-[v main@curr_quant curr_quant `S26  1 a 5 56 ]
-"343
-[v main@keys_258 keys `us  1 a 2 54 ]
-"283
-[v main@keys_253 keys `us  1 a 2 62 ]
-"226
-[v main@keys_248 keys `us  1 a 2 49 ]
-"200
+"168
+[v main@curr_quant curr_quant `S72  1 a 5 57 ]
+"360
+[v main@keys_351 keys `us  1 a 2 54 ]
+"300
+[v main@keys_346 keys `us  1 a 2 62 ]
+"240
+[v main@keys_341 keys `us  1 a 2 49 ]
+"214
 [v main@keys keys `us  1 a 2 47 ]
-[s S22 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
-"139
-[v main@curr_ts curr_ts `S22  1 a 3 51 ]
-"143
-[v main@ret ret `E1087  1 a 1 45 ]
-"107
-[v main@bb_quant_len bb_quant_len `uc  1 a 1 65 ]
-"111
-[v main@pass_iter pass_iter `uc  1 a 1 64 ]
-"108
-[v main@state state `E1087  1 a 1 61 ]
-"112
-[v main@password password `uc  1 a 1 46 ]
-"116
-[v main@setTimeScreenFlag setTimeScreenFlag `uc  1 a 1 34 ]
-"115
-[v main@ext_eeprom_log_flag2 ext_eeprom_log_flag2 `uc  1 a 1 33 ]
-"114
-[v main@ext_eeprom_log_flag ext_eeprom_log_flag `uc  1 a 1 32 ]
-"110
-[v main@login_try login_try `uc  1 a 1 31 ]
-"138
-[v main@F1141 F1141 `S22  1 s 3 F1141 ]
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
 "153
-[v main@F1144 F1144 `S26  1 s 5 F1144 ]
-"222
+[v main@curr_ts curr_ts `S68  1 a 3 51 ]
+"157
+[v main@ret ret `E1105  1 a 1 45 ]
+"126
+[v main@time_mod_iter2 time_mod_iter2 `i  1 a 2 66 ]
+"116
+[v main@bb_quant_len bb_quant_len `uc  1 a 1 65 ]
+"120
+[v main@pass_iter pass_iter `uc  1 a 1 64 ]
+"117
+[v main@state state `E1105  1 a 1 56 ]
+"121
+[v main@password password `uc  1 a 1 46 ]
+"125
+[v main@setTimeScreenFlag setTimeScreenFlag `uc  1 a 1 34 ]
+"124
+[v main@ext_eeprom_log_flag2 ext_eeprom_log_flag2 `uc  1 a 1 33 ]
+"123
+[v main@ext_eeprom_log_flag ext_eeprom_log_flag `uc  1 a 1 32 ]
+"119
+[v main@login_try login_try `uc  1 a 1 31 ]
+"152
+[v main@F1162 F1162 `S68  1 s 3 F1162 ]
+"167
+[v main@F1165 F1165 `S72  1 s 5 F1165 ]
+"236
 [v main@menu_iter menu_iter `uc  1 s 1 menu_iter ]
-"223
+"237
 [v main@menu_sel_iter menu_sel_iter `uc  1 s 1 menu_sel_iter ]
-"224
-[v main@menu_opts menu_opts `[3]*.24uc  1 s 3 menu_opts ]
-"275
-[v main@time_mod_iter2 time_mod_iter2 `i  1 s 2 time_mod_iter2 ]
-"332
+"238
+[v main@menu_opts menu_opts `[4]*.24uc  1 s 4 menu_opts ]
+"349
 [v main@ext_eeprom_log_iter ext_eeprom_log_iter `uc  1 s 1 ext_eeprom_log_iter ]
-"408
+"425
 } 0
-"544
-[v _updateBB updateBB `T(E1087  1 s 1 updateBB ]
+"592
+[v _updateBB updateBB `T(E1105  1 s 1 updateBB ]
 {
-"545
-[v updateBB@val val `E1087  1 a 1 38 ]
-"544
-[v updateBB@opt opt `us  1 p 2 36 ]
-"574
+"593
+[v updateBB@val val `E1105  1 a 1 52 ]
+"592
+[v updateBB@opt opt `us  1 p 2 50 ]
+"622
 } 0
-"630
+"12 D:\_Programming\Firmware\Emex-Project\CarBlackBox\UART_Interface.c
+[v _uart_init uart_init `(v  1 e 1 0 ]
+{
+[v uart_init@bauds bauds `ul  1 p 4 14 ]
+[v uart_init@Fosc Fosc `ul  1 p 4 18 ]
+"35
+} 0
+"678 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
 [v _timeToString timeToString `(v  1 s 1 timeToString ]
 {
-"631
-[v timeToString@iter2 iter2 `i  1 a 2 9 ]
-[s S22 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
-"630
-[v timeToString@time time `*.39S22  1 p 2 0 ]
-[v timeToString@str_begloc str_begloc `*.4uc  1 p 1 2 ]
-"643
+"679
+[v timeToString@iter2 iter2 `i  1 a 2 22 ]
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
+"678
+[v timeToString@time time `*.39S68  1 p 2 13 ]
+[v timeToString@str_begloc str_begloc `*.5uc  1 p 1 15 ]
+"691
 } 0
-"497
+"539
 [v _stringToTime stringToTime `T(v  1 s 1 stringToTime ]
 {
-"498
+"540
 [v stringToTime@idx idx `i  1 a 2 5 ]
-"497
-[v stringToTime@str str `*.4uc  1 p 1 0 ]
+"539
+[v stringToTime@str str `*.5uc  1 p 1 0 ]
 [v stringToTime@time time `*.4uc  1 p 1 1 ]
-"503
+"551
 } 0
-"505
+"553
 [v _str_equate str_equate `T(v  1 s 1 str_equate ]
 {
-"506
-[v str_equate@x x `i  1 a 2 12 ]
-"505
-[v str_equate@dest dest `*.39uc  1 p 2 5 ]
-[v str_equate@src src `*.24uc  1 p 1 7 ]
-"514
+"554
+[v str_equate@x x `i  1 a 2 4 ]
+"553
+[v str_equate@dest dest `*.5uc  1 p 1 0 ]
+[v str_equate@src src `*.24uc  1 p 1 1 ]
+"562
 } 0
-"516
+"427
+[v _serialTransferLogs serialTransferLogs `(v  1 s 1 serialTransferLogs ]
+{
+"442
+[v serialTransferLogs@idx idx `uc  1 a 1 42 ]
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
+"428
+[s S72 _bb_quantum 5 `S68 1 time 3 0 `c 1 gear 1 3 `uc 1 speed 1 4 ]
+[v serialTransferLogs@quantum1 quantum1 `S72  1 a 5 36 ]
+"429
+[v serialTransferLogs@unit_len unit_len `uc  1 a 1 41 ]
+"431
+[v serialTransferLogs@end end `uc  1 a 1 35 ]
+"430
+[v serialTransferLogs@beg beg `uc  1 a 1 34 ]
+"450
+} 0
+"87 D:\_Programming\Firmware\Emex-Project\CarBlackBox\UART_Interface.c
+[v _writeBytes_uart writeBytes_uart `(v  1 e 1 0 ]
+{
+"89
+[v writeBytes_uart@iter iter `uc  1 a 1 4 ]
+"87
+[v writeBytes_uart@data data `*.26DCuc  1 p 2 1 ]
+[v writeBytes_uart@size size `uc  1 p 1 3 ]
+"94
+} 0
+"77
+[v _putByte_uart putByte_uart `(v  1 e 1 0 ]
+{
+[v putByte_uart@data data `uc  1 p 1 wreg ]
+[v putByte_uart@data data `uc  1 p 1 wreg ]
+[v putByte_uart@data data `uc  1 p 1 0 ]
+"85
+} 1
+"460 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+[v _fillLogLineCLCD fillLogLineCLCD `(v  1 s 1 fillLogLineCLCD ]
+{
+"515
+[v fillLogLineCLCD@tmp tmp `*.24DCuc  1 a 1 24 ]
+"464
+[v fillLogLineCLCD@x x `i  1 a 2 25 ]
+"462
+[v fillLogLineCLCD@iter iter `i  1 a 2 28 ]
+"461
+[v fillLogLineCLCD@line line `*.5uc  1 a 1 27 ]
+"460
+[v fillLogLineCLCD@idx idx `i  1 p 2 13 ]
+[v fillLogLineCLCD@line_num line_num `uc  1 p 1 15 ]
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
+[s S72 _bb_quantum 5 `S68 1 time 3 0 `c 1 gear 1 3 `uc 1 speed 1 4 ]
+[v fillLogLineCLCD@quant quant `S72  1 p 5 16 ]
+"537
+} 0
+"5 D:\MPLABX\pic\sources\c99\common\awmod.c
+[v ___awmod __awmod `(i  1 e 2 0 ]
+{
+"10
+[v ___awmod@sign sign `uc  1 a 1 5 ]
+[v ___awmod@counter counter `uc  1 a 1 4 ]
+"5
+[v ___awmod@divisor divisor `i  1 p 2 0 ]
+[v ___awmod@dividend dividend `i  1 p 2 2 ]
+"34
+} 0
+"20 D:\_Programming\Firmware\Emex-Project\CarBlackBox\ext_eeprom_interface.c
+[v _ext_eeprom_read_bytes ext_eeprom_read_bytes `(v  1 e 1 0 ]
+{
+[v ext_eeprom_read_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
+"23
+[v ext_eeprom_read_bytes@iter iter `uc  1 a 1 31 ]
+"21
+[v ext_eeprom_read_bytes@data_tmp data_tmp `*.4uc  1 a 1 30 ]
+"20
+[v ext_eeprom_read_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
+[v ext_eeprom_read_bytes@len len `uc  1 p 1 24 ]
+[v ext_eeprom_read_bytes@data data `*.39v  1 p 2 25 ]
+[v ext_eeprom_read_bytes@addr_beg addr_beg `uc  1 p 1 29 ]
+"28
+} 1
+"40
+[v _ext_eeprom_read ext_eeprom_read `(uc  1 e 1 0 ]
+{
+[v ext_eeprom_read@addr addr `uc  1 p 1 wreg ]
+"41
+[v ext_eeprom_read@ret ret `uc  1 a 1 23 ]
+"40
+[v ext_eeprom_read@addr addr `uc  1 p 1 wreg ]
+[v ext_eeprom_read@addr addr `uc  1 p 1 22 ]
+"75
+} 1
+"564 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
 [v _scrub_ext_eeprom scrub_ext_eeprom `(v  1 s 1 scrub_ext_eeprom ]
 {
-"524
+"572
 } 0
 "49 D:\_Programming\Firmware\Emex-Project\CarBlackBox\CLCD_Interface.c
 [v _writeStringCLCD writeStringCLCD `(v  1 e 1 0 ]
@@ -446,11 +632,11 @@ CLEAN_LOG 6
 {
 [v ext_eeprom_clear_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
 "13
-[v ext_eeprom_clear_bytes@iter iter `uc  1 a 1 14 ]
+[v ext_eeprom_clear_bytes@iter iter `uc  1 a 1 28 ]
 "12
 [v ext_eeprom_clear_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
-[v ext_eeprom_clear_bytes@len len `uc  1 p 1 12 ]
-[v ext_eeprom_clear_bytes@addr_beg addr_beg `uc  1 p 1 13 ]
+[v ext_eeprom_clear_bytes@len len `uc  1 p 1 26 ]
+[v ext_eeprom_clear_bytes@addr_beg addr_beg `uc  1 p 1 27 ]
 "18
 } 1
 "168 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Keypad_Scanner.c
@@ -458,43 +644,43 @@ CLEAN_LOG 6
 {
 [v scanKeys_keypad_block@scanType scanType `uc  1 p 1 wreg ]
 "169
-[v scanKeys_keypad_block@keypad_keys keypad_keys `us  1 a 2 33 ]
+[v scanKeys_keypad_block@keypad_keys keypad_keys `us  1 a 2 47 ]
 "168
 [v scanKeys_keypad_block@scanType scanType `uc  1 p 1 wreg ]
-[v scanKeys_keypad_block@block_delay_ms block_delay_ms `uc  1 p 1 31 ]
+[v scanKeys_keypad_block@block_delay_ms block_delay_ms `uc  1 p 1 45 ]
 "170
-[v scanKeys_keypad_block@scanType scanType `uc  1 p 1 35 ]
+[v scanKeys_keypad_block@scanType scanType `uc  1 p 1 49 ]
 "183
 } 1
 "164
 [v _scanKeys_level scanKeys_level `(us  1 s 2 scanKeys_level ]
 {
-[v scanKeys_level@curr curr `ul  1 p 4 19 ]
-[v scanKeys_level@tot tot `ul  1 p 4 23 ]
+[v scanKeys_level@curr curr `ul  1 p 4 31 ]
+[v scanKeys_level@tot tot `ul  1 p 4 35 ]
 "166
 } 0
 "155
 [v _scanKeys_edge scanKeys_edge `(us  1 s 2 scanKeys_edge ]
 {
 "156
-[v scanKeys_edge@keys keys `us  1 a 2 29 ]
+[v scanKeys_edge@keys keys `us  1 a 2 43 ]
 "157
-[v scanKeys_edge@out_val out_val `us  1 a 2 27 ]
+[v scanKeys_edge@out_val out_val `us  1 a 2 41 ]
 "155
-[v scanKeys_edge@curr curr `ul  1 p 4 19 ]
-[v scanKeys_edge@tot tot `ul  1 p 4 23 ]
+[v scanKeys_edge@curr curr `ul  1 p 4 31 ]
+[v scanKeys_edge@tot tot `ul  1 p 4 35 ]
 "162
 } 0
 "97
 [v _debounceKeys debounceKeys `(us  1 s 2 debounceKeys ]
 {
 "106
-[v debounceKeys@iter iter `uc  1 a 1 16 ]
+[v debounceKeys@iter iter `uc  1 a 1 28 ]
 "102
-[v debounceKeys@raw_keys raw_keys `us  1 a 2 17 ]
+[v debounceKeys@raw_keys raw_keys `us  1 a 2 29 ]
 "97
-[v debounceKeys@currTick currTick `ul  1 p 4 8 ]
-[v debounceKeys@totTick totTick `ul  1 p 4 12 ]
+[v debounceKeys@currTick currTick `ul  1 p 4 16 ]
+[v debounceKeys@totTick totTick `ul  1 p 4 20 ]
 "99
 [v debounceKeys@debounce_active debounce_active `uc  1 s 1 debounce_active ]
 "100
@@ -505,110 +691,132 @@ CLEAN_LOG 6
 [v _scanKeys_raw scanKeys_raw `(us  1 s 2 scanKeys_raw ]
 {
 "69
-[v scanKeys_raw@file file `uc  1 a 1 7 ]
+[v scanKeys_raw@file file `uc  1 a 1 15 ]
 "62
-[v scanKeys_raw@row_mask row_mask `uc  1 a 1 5 ]
+[v scanKeys_raw@row_mask row_mask `uc  1 a 1 13 ]
 "61
-[v scanKeys_raw@rank rank `uc  1 a 1 6 ]
+[v scanKeys_raw@rank rank `uc  1 a 1 14 ]
 "50
-[v scanKeys_raw@keypad_keys keypad_keys `us  1 a 2 0 ]
+[v scanKeys_raw@keypad_keys keypad_keys `us  1 a 2 8 ]
 "53
-[v scanKeys_raw@trisd_status trisd_status `uc  1 a 1 4 ]
+[v scanKeys_raw@trisd_status trisd_status `uc  1 a 1 12 ]
 "52
-[v scanKeys_raw@trisb_status trisb_status `uc  1 a 1 3 ]
+[v scanKeys_raw@trisb_status trisb_status `uc  1 a 1 11 ]
 "51
-[v scanKeys_raw@portb_status portb_status `uc  1 a 1 2 ]
+[v scanKeys_raw@portb_status portb_status `uc  1 a 1 10 ]
 "82
 } 0
-"22 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
+"57 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
+[v _rtc_reinit rtc_reinit `(uc  1 e 1 0 ]
+{
+[v rtc_reinit@Fosc Fosc `ul  1 p 4 30 ]
+[v rtc_reinit@time time `*.4DCuc  1 p 1 34 ]
+"73
+} 0
+"22
 [v _rtc_init rtc_init `(uc  1 e 1 0 ]
 {
 "24
-[v rtc_init@seconds seconds `uc  1 a 1 23 ]
+[v rtc_init@seconds seconds `uc  1 a 1 36 ]
 "23
-[v rtc_init@marker marker `uc  1 a 1 22 ]
+[v rtc_init@marker marker `uc  1 a 1 35 ]
 "22
-[v rtc_init@Fosc Fosc `ul  1 p 4 16 ]
-[v rtc_init@time time `*.26DCuc  1 p 2 20 ]
+[v rtc_init@Fosc Fosc `ul  1 p 4 30 ]
+[v rtc_init@time time `*.24DCuc  1 p 1 34 ]
 "55
 } 0
-"127
+"145
 [v _setTimeRegisters setTimeRegisters `(uc  1 s 1 setTimeRegisters ]
 {
-"130
-[v setTimeRegisters@seconds seconds `uc  1 a 1 14 ]
-"129
-[v setTimeRegisters@minutes minutes `uc  1 a 1 13 ]
-"128
-[v setTimeRegisters@hours hours `uc  1 a 1 12 ]
-"127
-[v setTimeRegisters@time time `*.26DCuc  1 p 2 10 ]
-"170
+"148
+[v setTimeRegisters@seconds seconds `uc  1 a 1 26 ]
+"147
+[v setTimeRegisters@minutes minutes `uc  1 a 1 25 ]
+"146
+[v setTimeRegisters@hours hours `uc  1 a 1 24 ]
+"145
+[v setTimeRegisters@time time `*.26DCuc  1 p 2 22 ]
+"188
 } 0
-"172
+"190
 [v _parseTime parseTime `(uc  1 s 1 parseTime ]
 {
-"177
-[v parseTime@iter iter `uc  1 a 1 8 ]
-"172
+"195
+[v parseTime@iter iter `uc  1 a 1 18 ]
+"190
 [v parseTime@time time `*.26DCuc  1 p 2 3 ]
 [v parseTime@hours hours `*.4uc  1 p 1 5 ]
 [v parseTime@minutes minutes `*.4uc  1 p 1 6 ]
 [v parseTime@seconds seconds `*.4uc  1 p 1 7 ]
-"192
+"210
 } 0
-"266
+"284
 [v _decimalToBcd decimalToBcd `(uc  1 s 1 decimalToBcd ]
 {
 [v decimalToBcd@value value `uc  1 p 1 wreg ]
 [v decimalToBcd@value value `uc  1 p 1 wreg ]
-[v decimalToBcd@value value `uc  1 p 1 13 ]
-"268
+[v decimalToBcd@value value `uc  1 p 1 20 ]
+"286
 } 1
-"235
+"253
 [v _setRegisterValue setRegisterValue `(uc  1 s 1 setRegisterValue ]
 {
 [v setRegisterValue@addr addr `uc  1 p 1 wreg ]
 [v setRegisterValue@addr addr `uc  1 p 1 wreg ]
-[v setRegisterValue@value value `uc  1 p 1 8 ]
-[v setRegisterValue@addr addr `uc  1 p 1 9 ]
-"260
+[v setRegisterValue@value value `uc  1 p 1 22 ]
+[v setRegisterValue@addr addr `uc  1 p 1 23 ]
+"278
 } 1
-"194
+"212
 [v _getRegisterValue getRegisterValue `(uc  1 s 1 getRegisterValue ]
 {
 [v getRegisterValue@addr addr `uc  1 p 1 wreg ]
 [v getRegisterValue@addr addr `uc  1 p 1 wreg ]
-[v getRegisterValue@value value `*.4uc  1 p 1 8 ]
-[v getRegisterValue@addr addr `uc  1 p 1 9 ]
-"233
+[v getRegisterValue@value value `*.4uc  1 p 1 22 ]
+[v getRegisterValue@addr addr `uc  1 p 1 23 ]
+"251
 } 1
 "16 D:\_Programming\Firmware\Emex-Project\CarBlackBox/rtc_interface.h
-[s S22 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
-"57 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
-[v _rtc_gettime rtc_gettime `(S22  1 e 3 0 ]
+[s S68 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
+"75 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
+[v _rtc_gettime rtc_gettime `(S68  1 e 3 0 ]
 {
-"87
-[v rtc_gettime@iter iter `uc  1 a 1 25 ]
-"59
-[v rtc_gettime@buffer buffer `[7]uc  1 a 7 13 ]
-"58
-[v rtc_gettime@currentTime currentTime `S22  1 a 3 27 ]
-"60
-[v rtc_gettime@hour hour `uc  1 a 1 26 ]
-"61
-[v rtc_gettime@isPM isPM `uc  1 a 1 24 ]
-"57
-[v rtc_gettime@F1059 F1059 `S22  1 s 3 F1059 ]
-"119
+"105
+[v rtc_gettime@iter iter `uc  1 a 1 39 ]
+"77
+[v rtc_gettime@buffer buffer `[7]uc  1 a 7 27 ]
+"76
+[v rtc_gettime@currentTime currentTime `S68  1 a 3 41 ]
+"78
+[v rtc_gettime@hour hour `uc  1 a 1 40 ]
+"79
+[v rtc_gettime@isPM isPM `uc  1 a 1 38 ]
+"75
+[v rtc_gettime@F1065 F1065 `S68  1 s 3 F1065 ]
+"137
 } 0
-"262
+"66 D:\_Programming\Firmware\Emex-Project\CarBlackBox\I2c_Interface.c
+[v _i2c_restart i2c_restart `(uc  1 e 1 0 ]
+{
+"76
+} 0
+"110
+[v _i2c_read i2c_read `(uc  1 e 1 0 ]
+{
+"112
+[v i2c_read@timeout timeout `ul  1 a 4 14 ]
+"110
+[v i2c_read@data data `*.4uc  1 p 1 8 ]
+[v i2c_read@ack ack `uc  1 p 1 9 ]
+"146
+} 0
+"280 D:\_Programming\Firmware\Emex-Project\CarBlackBox\rtc_interface.c
 [v _bcdToDecimal bcdToDecimal `(uc  1 s 1 bcdToDecimal ]
 {
 [v bcdToDecimal@value value `uc  1 p 1 wreg ]
 [v bcdToDecimal@value value `uc  1 p 1 wreg ]
 [v bcdToDecimal@value value `uc  1 p 1 5 ]
-"264
+"282
 } 1
 "4 D:\MPLABX\pic\sources\c99\common\Umul8.c
 [v ___bmul __bmul `(uc  1 e 1 0 ]
@@ -629,49 +837,19 @@ CLEAN_LOG 6
 [v keypad_keys_init@sel_keys sel_keys `us  1 p 2 0 ]
 "38
 } 0
-"418 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
-[v _fillLogLineCLCD fillLogLineCLCD `(v  1 s 1 fillLogLineCLCD ]
-{
-"473
-[v fillLogLineCLCD@tmp tmp `*.24DCuc  1 a 1 14 ]
-"422
-[v fillLogLineCLCD@x x `i  1 a 2 15 ]
-"420
-[v fillLogLineCLCD@iter iter `i  1 a 2 19 ]
-"419
-[v fillLogLineCLCD@line line `*.39uc  1 a 2 17 ]
-"418
-[v fillLogLineCLCD@idx idx `i  1 p 2 0 ]
-[v fillLogLineCLCD@line_num line_num `uc  1 p 1 2 ]
-[s S22 _rtc_time 3 `uc 1 seconds 1 0 `uc 1 minutes 1 1 `uc 1 hours 1 2 ]
-[s S26 _bb_quantum 5 `S22 1 time 3 0 `c 1 gear 1 3 `uc 1 speed 1 4 ]
-[v fillLogLineCLCD@quant quant `S26  1 p 5 3 ]
-"495
-} 0
-"5 D:\MPLABX\pic\sources\c99\common\awmod.c
-[v ___awmod __awmod `(i  1 e 2 0 ]
-{
-"10
-[v ___awmod@sign sign `uc  1 a 1 5 ]
-[v ___awmod@counter counter `uc  1 a 1 4 ]
-"5
-[v ___awmod@divisor divisor `i  1 p 2 0 ]
-[v ___awmod@dividend dividend `i  1 p 2 2 ]
-"34
-} 0
 "30 D:\_Programming\Firmware\Emex-Project\CarBlackBox\ext_eeprom_interface.c
 [v _ext_eeprom_write_bytes ext_eeprom_write_bytes `(v  1 e 1 0 ]
 {
 [v ext_eeprom_write_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
 "33
-[v ext_eeprom_write_bytes@iter iter `uc  1 a 1 18 ]
+[v ext_eeprom_write_bytes@iter iter `uc  1 a 1 32 ]
 "31
-[v ext_eeprom_write_bytes@data_tmp data_tmp `*.4uc  1 a 1 17 ]
+[v ext_eeprom_write_bytes@data_tmp data_tmp `*.4uc  1 a 1 31 ]
 "30
 [v ext_eeprom_write_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
-[v ext_eeprom_write_bytes@len len `uc  1 p 1 12 ]
-[v ext_eeprom_write_bytes@data data `*.39DCv  1 p 2 13 ]
-[v ext_eeprom_write_bytes@addr_beg addr_beg `uc  1 p 1 16 ]
+[v ext_eeprom_write_bytes@len len `uc  1 p 1 26 ]
+[v ext_eeprom_write_bytes@data data `*.39DCv  1 p 2 27 ]
+[v ext_eeprom_write_bytes@addr_beg addr_beg `uc  1 p 1 30 ]
 "38
 } 1
 "77
@@ -679,35 +857,9 @@ CLEAN_LOG 6
 {
 [v ext_eeprom_write@addr addr `uc  1 p 1 wreg ]
 [v ext_eeprom_write@addr addr `uc  1 p 1 wreg ]
-[v ext_eeprom_write@data data `uc  1 p 1 8 ]
-[v ext_eeprom_write@addr addr `uc  1 p 1 11 ]
+[v ext_eeprom_write@data data `uc  1 p 1 22 ]
+[v ext_eeprom_write@addr addr `uc  1 p 1 25 ]
 "104
-} 1
-"20
-[v _ext_eeprom_read_bytes ext_eeprom_read_bytes `(v  1 e 1 0 ]
-{
-[v ext_eeprom_read_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
-"23
-[v ext_eeprom_read_bytes@iter iter `uc  1 a 1 17 ]
-"21
-[v ext_eeprom_read_bytes@data_tmp data_tmp `*.4uc  1 a 1 16 ]
-"20
-[v ext_eeprom_read_bytes@addr_beg addr_beg `uc  1 p 1 wreg ]
-[v ext_eeprom_read_bytes@len len `uc  1 p 1 10 ]
-[v ext_eeprom_read_bytes@data data `*.39v  1 p 2 11 ]
-[v ext_eeprom_read_bytes@addr_beg addr_beg `uc  1 p 1 15 ]
-"28
-} 1
-"40
-[v _ext_eeprom_read ext_eeprom_read `(uc  1 e 1 0 ]
-{
-[v ext_eeprom_read@addr addr `uc  1 p 1 wreg ]
-"41
-[v ext_eeprom_read@ret ret `uc  1 a 1 9 ]
-"40
-[v ext_eeprom_read@addr addr `uc  1 p 1 wreg ]
-[v ext_eeprom_read@addr addr `uc  1 p 1 8 ]
-"75
 } 1
 "90 D:\_Programming\Firmware\Emex-Project\CarBlackBox\I2c_Interface.c
 [v _i2c_write i2c_write `(uc  1 e 1 0 ]
@@ -715,7 +867,7 @@ CLEAN_LOG 6
 [v i2c_write@data data `uc  1 p 1 wreg ]
 [v i2c_write@data data `uc  1 p 1 wreg ]
 "92
-[v i2c_write@data data `uc  1 p 1 7 ]
+[v i2c_write@data data `uc  1 p 1 21 ]
 "108
 } 1
 "78
@@ -728,21 +880,6 @@ CLEAN_LOG 6
 {
 "64
 } 0
-"66
-[v _i2c_restart i2c_restart `(uc  1 e 1 0 ]
-{
-"76
-} 0
-"110
-[v _i2c_read i2c_read `(uc  1 e 1 0 ]
-{
-"112
-[v i2c_read@timeout timeout `ul  1 a 4 0 ]
-"110
-[v i2c_read@data data `*.4uc  1 p 1 8 ]
-[v i2c_read@ack ack `uc  1 p 1 9 ]
-"146
-} 0
 "6
 [v _i2c_wait_idle i2c_wait_idle `(uc  1 s 1 i2c_wait_idle ]
 {
@@ -753,17 +890,17 @@ CLEAN_LOG 6
 "6 D:\_Programming\Firmware\Emex-Project\CarBlackBox\ext_eeprom_interface.c
 [v _ext_eeprom_init ext_eeprom_init `(v  1 e 1 0 ]
 {
-[v ext_eeprom_init@Fosc Fosc `ul  1 p 4 16 ]
+[v ext_eeprom_init@Fosc Fosc `ul  1 p 4 30 ]
 "10
 } 0
 "19 D:\_Programming\Firmware\Emex-Project\CarBlackBox\I2c_Interface.c
 [v _i2c_init i2c_init `(v  1 e 1 0 ]
 {
 "21
-[v i2c_init@divider divider `ul  1 a 4 12 ]
+[v i2c_init@divider divider `ul  1 a 4 26 ]
 "19
-[v i2c_init@Fosc Fosc `ul  1 p 4 0 ]
-[v i2c_init@SCL_Freq SCL_Freq `ul  1 p 4 4 ]
+[v i2c_init@Fosc Fosc `ul  1 p 4 14 ]
+[v i2c_init@SCL_Freq SCL_Freq `ul  1 p 4 18 ]
 "52
 } 0
 "5 D:\MPLABX\pic\sources\c99\common\__lldiv.c
@@ -778,14 +915,14 @@ CLEAN_LOG 6
 [v ___lldiv@dividend dividend `ul  1 p 4 4 ]
 "30
 } 0
-"526 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+"574 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
 [v _displaySpeedCLCD displaySpeedCLCD `(v  1 s 1 displaySpeedCLCD ]
 {
-"528
-[v displaySpeedCLCD@pot pot `us  1 a 2 2 ]
-"527
-[v displaySpeedCLCD@iter2 iter2 `i  1 a 2 0 ]
-"542
+"576
+[v displaySpeedCLCD@pot pot `us  1 a 2 15 ]
+"575
+[v displaySpeedCLCD@iter2 iter2 `i  1 a 2 13 ]
+"590
 } 0
 "21 D:\_Programming\Firmware\Emex-Project\CarBlackBox\ADC_Interface.c
 [v _adc_read adc_read `(us  1 e 2 0 ]
@@ -831,19 +968,19 @@ CLEAN_LOG 6
 [v ___lwdiv@dividend dividend `ui  1 p 2 8 ]
 "30
 } 0
-"576 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+"624 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
 [v _displayEventCLCD displayEventCLCD `T(v  1 s 1 displayEventCLCD ]
 {
-"620
+"668
 [v displayEventCLCD@tmp tmp `*.24DCuc  1 a 1 1 ]
-"577
+"625
 [v displayEventCLCD@iter2 iter2 `i  1 a 2 2 ]
-"628
+"676
 } 0
-"410
+"452
 [v _clearLinesCLCD clearLinesCLCD `T(v  1 s 1 clearLinesCLCD ]
 {
-"416
+"458
 } 0
 "35 D:\_Programming\Firmware\Emex-Project\CarBlackBox\CLCD_Interface.c
 [v _clearCLCD clearCLCD `(v  1 e 1 0 ]
@@ -883,3 +1020,19 @@ CLEAN_LOG 6
 [v writeCLCD@info info `uc  1 p 1 2 ]
 "26
 } 1
+"105 D:\_Programming\Firmware\Emex-Project\CarBlackBox\Main.c
+[v _globalISR globalISR `II(v  1 s 1 globalISR ]
+{
+"109
+} 0
+"37 D:\_Programming\Firmware\Emex-Project\CarBlackBox\UART_Interface.c
+[v _uart_isr uart_isr `(v  1 e 1 0 ]
+{
+"51
+[v uart_isr@next_wr next_wr `uc  1 a 1 3 ]
+"47
+[v uart_isr@byte byte `uc  1 a 1 2 ]
+"46
+[v uart_isr@framing_error framing_error `uc  1 a 1 1 ]
+"64
+} 0

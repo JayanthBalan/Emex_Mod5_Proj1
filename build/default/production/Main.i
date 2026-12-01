@@ -1938,6 +1938,7 @@ typedef struct _rtc_time {
     uint8_t rtc_init(uint32_t Fosc, const char *time);
     rtc_time_t rtc_gettime(void);
     void rtc_deinit(void);
+    uint8_t rtc_reinit(uint32_t Fosc, const char *time);
 # 21 "Main.c" 2
 # 1 "./ext_eeprom_interface.h" 1
 # 23 "./ext_eeprom_interface.h"
@@ -1949,7 +1950,21 @@ typedef struct _rtc_time {
     void ext_eeprom_clear_bytes(uint8_t addr_beg, uint8_t len);
     void ext_eeprom_deinit(void);
 # 22 "Main.c" 2
-# 66 "Main.c"
+# 1 "./UART_Interface.h" 1
+# 18 "./UART_Interface.h"
+    void uart_init(uint32_t bauds, uint32_t Fosc);
+
+    uint8_t getByte_uart(uint8_t *data);
+    void putByte_uart(uint8_t data);
+
+    void uart_isr(void);
+
+    void writeBytes_uart(const uint8_t *data, uint8_t size);
+    uint8_t readBytes_uart(uint8_t *data, uint8_t size);
+
+    void uart_deinit(void);
+# 23 "Main.c" 2
+# 67 "Main.c"
 typedef enum _sm_blackbox {
     BB_NC = 0,
     DEFAULT_SCREEN,
@@ -1975,6 +1990,7 @@ static __attribute__((inline)) void str_equate(char *dest, char *src);
 static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant);
 static __attribute__((inline)) void clearLinesCLCD(void);
 static __attribute__((inline)) void stringToTime(char *str, char *time);
+static void serialTransferLogs(void);
 
 static char line1[16U + 1U] = "  TIME - EV - SP" "\0";
 static char line2[16U + 1U] = {0};
@@ -1985,6 +2001,12 @@ static uint8_t change_flag;
 
 static uint16_t ext_eeprom_used_space = 0U;
 static uint8_t ext_eeprom_circled = 0U;
+
+static void __attribute__((picinterrupt(("")))) globalISR(void) {
+    if(PIE1bits.RCIE && PIR1bits.RCIF) {
+        uart_isr();
+    }
+}
 
 void main(void) {
     bb_gear = -1;
@@ -2001,12 +2023,14 @@ void main(void) {
     uint8_t ext_eeprom_log_flag;
     uint8_t ext_eeprom_log_flag2;
     uint8_t setTimeScreenFlag;
+    int time_mod_iter2;
 
-    while(rtc_init(20000000U, "23:34:47") != 0U);
+    while(rtc_init(20000000U, "12:51:55") != 0U);
     CLCD_init(0, 1, 1, 0, 0);
     keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5));
     adc_init();
     ext_eeprom_init(20000000U);
+    uart_init(9600U, 20000000U);
 
     if(ext_eeprom_read(0x00U) != 0xBCU) {
         ext_eeprom_write(0x00U, 0xBCU);
@@ -2127,6 +2151,7 @@ void main(void) {
                         state = LOG_SCREEN;
                         ext_eeprom_log_flag = 0U;
                         ext_eeprom_log_flag2 = 0U;
+                        serialTransferLogs();
                     }
                     clearLinesCLCD();
                     break;
@@ -2159,11 +2184,10 @@ void main(void) {
                 break;
             }
             case SET_TIME_SCREEN: {
-                static int time_mod_iter2 = 4;
-
                 if(setTimeScreenFlag == 0U) {
                     str_equate(line1, "    HH:MM:SS    " "\0");
-                    str_equate(line2, "    00:00:00    " "\0");
+                    str_equate(line2, "    X0:00:00    " "\0");
+                    time_mod_iter2 = 4;
                     setTimeScreenFlag = 1U;
                 }
 
@@ -2188,7 +2212,7 @@ void main(void) {
                     state = DEFAULT_SCREEN;
                     char time_mod[9];
                     stringToTime(line2, time_mod);
-                    while(rtc_init(20000000U, time_mod) != 0U);
+                    while(rtc_reinit(20000000U, time_mod) != 0U);
                     clearLinesCLCD();
                     str_equate(line1, "  TIME - EV - SP" "\0");
                 }
@@ -2294,6 +2318,30 @@ void main(void) {
     return;
 }
 
+static void serialTransferLogs(void) {
+    bb_quantum_t quantum1;
+    uint8_t unit_len = (uint8_t)sizeof(bb_quantum_t);
+    uint8_t beg;
+    uint8_t end;
+
+    if(ext_eeprom_circled == 0U) {
+        beg = 0U;
+        end = (uint8_t)ext_eeprom_used_space;
+    }
+    else {
+        beg = (uint8_t)ext_eeprom_used_space + 1U;
+        end = (uint8_t)ext_eeprom_used_space;
+    }
+
+    for(uint8_t idx = beg; idx != end; idx++) {
+        ext_eeprom_read_bytes((0x03U + (uint8_t)(idx*unit_len)), unit_len, &quantum1);
+        fillLogLineCLCD((int)idx, 0, quantum1);
+        writeBytes_uart((const uint8_t*)line1, (16U + 1U));
+    }
+
+    return;
+}
+
 static __attribute__((inline)) void clearLinesCLCD(void) {
     clearCLCD();
     line1[0] = 0;
@@ -2383,8 +2431,14 @@ static void fillLogLineCLCD(int idx, uint8_t line_num, bb_quantum_t quant) {
 
 static __attribute__((inline)) void stringToTime(char *str, char* time) {
     for(int idx = 4; idx <= 11; idx++) {
-        time[idx - 4] = str[idx];
+        if(str[idx] == 'X') {
+            time[idx - 4] = '0';
+        }
+        else {
+            time[idx - 4] = str[idx];
+        }
     }
+    time[11 - 4 + 1] = 0;
 
     return;
 }

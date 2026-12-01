@@ -328,364 +328,419 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :UE 100 ]
 }
 "57
-[; ;rtc_interface.c: 57: rtc_time_t rtc_gettime(void) {
+[; ;rtc_interface.c: 57: uint8_t rtc_reinit(uint32_t Fosc, const char *time) {
+[v _rtc_reinit `(uc ~T0 @X0 1 ef2`ul`*Cuc ]
+{
+[e :U _rtc_reinit ]
+[v _Fosc `ul ~T0 @X0 1 r1 ]
+[v _time `*Cuc ~T0 @X0 1 r2 ]
+[f ]
+"58
+[; ;rtc_interface.c: 58:     if(time == 0 || Fosc == 0UL) {
+[e $ ! || == _time -> -> 0 `i `*Cuc == _Fosc -> 0 `ul 109  ]
+{
+"59
+[; ;rtc_interface.c: 59:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 108  ]
+"60
+[; ;rtc_interface.c: 60:     }
+}
+[e :U 109 ]
+"62
+[; ;rtc_interface.c: 62:     i2c_init(Fosc, 100000UL);
+[e ( _i2c_init (2 , _Fosc -> 100000 `ul ]
+"64
+[; ;rtc_interface.c: 64:     if(setTimeRegisters(time) != 0U) {
+[e $ ! != -> ( _setTimeRegisters (1 _time `ui -> 0 `ui 110  ]
+{
+"65
+[; ;rtc_interface.c: 65:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 108  ]
+"66
+[; ;rtc_interface.c: 66:     }
+}
+[e :U 110 ]
+"68
+[; ;rtc_interface.c: 68:     if(setRegisterValue(0x07U, 0x00U) != 0U) {
+[e $ ! != -> ( _setRegisterValue (2 , -> -> 7 `ui `uc -> -> 0 `ui `uc `ui -> 0 `ui 111  ]
+{
+"69
+[; ;rtc_interface.c: 69:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 108  ]
+"70
+[; ;rtc_interface.c: 70:     }
+}
+[e :U 111 ]
+"72
+[; ;rtc_interface.c: 72:     return 0U;
+[e ) -> -> 0 `ui `uc ]
+[e $UE 108  ]
+"73
+[; ;rtc_interface.c: 73: }
+[e :UE 108 ]
+}
+"75
+[; ;rtc_interface.c: 75: rtc_time_t rtc_gettime(void) {
 [v _rtc_gettime `(S99 ~T0 @X0 1 ef ]
 {
 [e :U _rtc_gettime ]
 [f ]
-[v F1059 `S99 ~T0 @X0 1 s ]
-[i F1059
+[v F1065 `S99 ~T0 @X0 1 s ]
+[i F1065
 :U ..
 :U ..
-"58
-[; ;rtc_interface.c: 58:     rtc_time_t currentTime = {0};
+"76
+[; ;rtc_interface.c: 76:     rtc_time_t currentTime = {0};
 -> -> 0 `i `uc
 ..
 ..
 ]
 [v _currentTime `S99 ~T0 @X0 1 a ]
-[e = _currentTime F1059 ]
-"59
-[; ;rtc_interface.c: 59:     uint8_t buffer[7];
-[v _buffer `uc ~T0 @X0 -> 7 `i a ]
-"60
-[; ;rtc_interface.c: 60:     uint8_t hour;
-[v _hour `uc ~T0 @X0 1 a ]
-"61
-[; ;rtc_interface.c: 61:     uint8_t isPM;
-[v _isPM `uc ~T0 @X0 1 a ]
-"63
-[; ;rtc_interface.c: 63:     if(i2c_start() != 0U) {
-[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 109  ]
-{
-"64
-[; ;rtc_interface.c: 64:         return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
-"65
-[; ;rtc_interface.c: 65:     }
-}
-[e :U 109 ]
-"67
-[; ;rtc_interface.c: 67:     if(i2c_write(0x68U << 1U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 110  ]
-{
-"68
-[; ;rtc_interface.c: 68:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"69
-[; ;rtc_interface.c: 69:         return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
-"70
-[; ;rtc_interface.c: 70:     }
-}
-[e :U 110 ]
-"72
-[; ;rtc_interface.c: 72:     if(i2c_write(0x00U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> -> 0 `ui `uc `ui -> 0 `ui 111  ]
-{
-"73
-[; ;rtc_interface.c: 73:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"74
-[; ;rtc_interface.c: 74:         return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
-"75
-[; ;rtc_interface.c: 75:     }
-}
-[e :U 111 ]
+[e = _currentTime F1065 ]
 "77
-[; ;rtc_interface.c: 77:     if(i2c_restart() != 0U) {
-[e $ ! != -> ( _i2c_restart ..  `ui -> 0 `ui 112  ]
-{
+[; ;rtc_interface.c: 77:     uint8_t buffer[7];
+[v _buffer `uc ~T0 @X0 -> 7 `i a ]
 "78
-[; ;rtc_interface.c: 78:         i2c_stop();
-[e ( _i2c_stop ..  ]
+[; ;rtc_interface.c: 78:     uint8_t hour;
+[v _hour `uc ~T0 @X0 1 a ]
 "79
-[; ;rtc_interface.c: 79:         return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
-"80
-[; ;rtc_interface.c: 80:     }
-}
-[e :U 112 ]
-"82
-[; ;rtc_interface.c: 82:     if(i2c_write((0x68U << 1U) | 0x01U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> | << -> 104 `ui -> 1 `ui -> 1 `ui `uc `ui -> 0 `ui 113  ]
+[; ;rtc_interface.c: 79:     uint8_t isPM;
+[v _isPM `uc ~T0 @X0 1 a ]
+"81
+[; ;rtc_interface.c: 81:     if(i2c_start() != 0U) {
+[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 113  ]
 {
-"83
-[; ;rtc_interface.c: 83:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"84
-[; ;rtc_interface.c: 84:         return currentTime;
+"82
+[; ;rtc_interface.c: 82:         return currentTime;
 [e ) _currentTime ]
-[e $UE 108  ]
-"85
-[; ;rtc_interface.c: 85:     }
+[e $UE 112  ]
+"83
+[; ;rtc_interface.c: 83:     }
 }
 [e :U 113 ]
+"85
+[; ;rtc_interface.c: 85:     if(i2c_write(0x68U << 1U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 114  ]
+{
+"86
+[; ;rtc_interface.c: 86:         i2c_stop();
+[e ( _i2c_stop ..  ]
 "87
-[; ;rtc_interface.c: 87:     for(uint8_t iter = 0U; iter < 7U; iter++) {
+[; ;rtc_interface.c: 87:         return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
+"88
+[; ;rtc_interface.c: 88:     }
+}
+[e :U 114 ]
+"90
+[; ;rtc_interface.c: 90:     if(i2c_write(0x00U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> -> 0 `ui `uc `ui -> 0 `ui 115  ]
+{
+"91
+[; ;rtc_interface.c: 91:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"92
+[; ;rtc_interface.c: 92:         return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
+"93
+[; ;rtc_interface.c: 93:     }
+}
+[e :U 115 ]
+"95
+[; ;rtc_interface.c: 95:     if(i2c_restart() != 0U) {
+[e $ ! != -> ( _i2c_restart ..  `ui -> 0 `ui 116  ]
+{
+"96
+[; ;rtc_interface.c: 96:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"97
+[; ;rtc_interface.c: 97:         return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
+"98
+[; ;rtc_interface.c: 98:     }
+}
+[e :U 116 ]
+"100
+[; ;rtc_interface.c: 100:     if(i2c_write((0x68U << 1U) | 0x01U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> | << -> 104 `ui -> 1 `ui -> 1 `ui `uc `ui -> 0 `ui 117  ]
+{
+"101
+[; ;rtc_interface.c: 101:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"102
+[; ;rtc_interface.c: 102:         return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
+"103
+[; ;rtc_interface.c: 103:     }
+}
+[e :U 117 ]
+"105
+[; ;rtc_interface.c: 105:     for(uint8_t iter = 0U; iter < 7U; iter++) {
 {
 [v _iter `uc ~T0 @X0 1 a ]
 [e = _iter -> -> 0 `ui `uc ]
-[e $ < -> _iter `ui -> 7 `ui 114  ]
-[e $U 115  ]
-[e :U 114 ]
-{
-"88
-[; ;rtc_interface.c: 88:         if(i2c_read(&buffer[iter], (iter == 6U) ? 1U : 0U) != 0U) {
-[e $ ! != -> ( _i2c_read (2 , &U *U + &U _buffer * -> _iter `ux -> -> # *U &U _buffer `ui `ux -> ? == -> _iter `ui -> 6 `ui : -> 1 `ui -> 0 `ui `uc `ui -> 0 `ui 117  ]
-{
-"89
-[; ;rtc_interface.c: 89:             i2c_stop();
-[e ( _i2c_stop ..  ]
-"90
-[; ;rtc_interface.c: 90:             return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
-"91
-[; ;rtc_interface.c: 91:         }
-}
-[e :U 117 ]
-"92
-[; ;rtc_interface.c: 92:     }
-}
-[e ++ _iter -> -> 1 `i `uc ]
-[e $ < -> _iter `ui -> 7 `ui 114  ]
-[e :U 115 ]
-}
-"94
-[; ;rtc_interface.c: 94:     if(i2c_stop() != 0U) {
-[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 118  ]
-{
-"95
-[; ;rtc_interface.c: 95:         return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
-"96
-[; ;rtc_interface.c: 96:     }
-}
+[e $ < -> _iter `ui -> 7 `ui 118  ]
+[e $U 119  ]
 [e :U 118 ]
-"98
-[; ;rtc_interface.c: 98:     currentTime.seconds = bcdToDecimal(buffer[0] & 0x7FU);
-[e = . _currentTime 0 ( _bcdToDecimal (1 -> & -> *U + &U _buffer * -> -> -> 0 `i `ui `ux -> -> # *U &U _buffer `ui `ux `ui -> 127 `ui `uc ]
-"99
-[; ;rtc_interface.c: 99:     currentTime.minutes = bcdToDecimal(buffer[1] & 0x7FU);
-[e = . _currentTime 1 ( _bcdToDecimal (1 -> & -> *U + &U _buffer * -> -> -> 1 `i `ui `ux -> -> # *U &U _buffer `ui `ux `ui -> 127 `ui `uc ]
-"101
-[; ;rtc_interface.c: 101:     hour = buffer[2];
-[e = _hour *U + &U _buffer * -> -> -> 2 `i `ui `ux -> -> # *U &U _buffer `ui `ux ]
-"103
-[; ;rtc_interface.c: 103:     if((hour & 0x40U) != 0U) {
-[e $ ! != & -> _hour `ui -> 64 `ui -> 0 `ui 119  ]
 {
-"104
-[; ;rtc_interface.c: 104:         isPM = (hour & 0x20U) ? 1U : 0U;
-[e = _isPM -> ? != & -> _hour `ui -> 32 `ui -> -> 0 `i `ui : -> 1 `ui -> 0 `ui `uc ]
-"105
-[; ;rtc_interface.c: 105:         hour = bcdToDecimal(hour & 0x1FU);
-[e = _hour ( _bcdToDecimal (1 -> & -> _hour `ui -> 31 `ui `uc ]
+"106
+[; ;rtc_interface.c: 106:         if(i2c_read(&buffer[iter], (iter == 6U) ? 1U : 0U) != 0U) {
+[e $ ! != -> ( _i2c_read (2 , &U *U + &U _buffer * -> _iter `ux -> -> # *U &U _buffer `ui `ux -> ? == -> _iter `ui -> 6 `ui : -> 1 `ui -> 0 `ui `uc `ui -> 0 `ui 121  ]
+{
 "107
-[; ;rtc_interface.c: 107:         if(hour == 12U) {
-[e $ ! == -> _hour `ui -> 12 `ui 120  ]
-{
+[; ;rtc_interface.c: 107:             i2c_stop();
+[e ( _i2c_stop ..  ]
 "108
-[; ;rtc_interface.c: 108:             currentTime.hours = isPM ? 12U : 0U;
-[e = . _currentTime 2 -> ? != -> _isPM `i -> 0 `i : -> 12 `ui -> 0 `ui `uc ]
+[; ;rtc_interface.c: 108:             return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
 "109
 [; ;rtc_interface.c: 109:         }
 }
-[e $U 121  ]
-"110
-[; ;rtc_interface.c: 110:         else {
-[e :U 120 ]
-{
-"111
-[; ;rtc_interface.c: 111:             currentTime.hours = isPM ? hour + 12U : hour;
-[e = . _currentTime 2 -> ? != -> _isPM `i -> 0 `i : + -> _hour `ui -> 12 `ui -> _hour `ui `uc ]
-"112
-[; ;rtc_interface.c: 112:         }
-}
 [e :U 121 ]
-"113
-[; ;rtc_interface.c: 113:     }
+"110
+[; ;rtc_interface.c: 110:     }
 }
-[e $U 122  ]
-"114
-[; ;rtc_interface.c: 114:     else {
+[e ++ _iter -> -> 1 `i `uc ]
+[e $ < -> _iter `ui -> 7 `ui 118  ]
 [e :U 119 ]
+}
+"112
+[; ;rtc_interface.c: 112:     if(i2c_stop() != 0U) {
+[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 122  ]
 {
-"115
-[; ;rtc_interface.c: 115:         currentTime.hours = bcdToDecimal(hour & 0x3FU);
-[e = . _currentTime 2 ( _bcdToDecimal (1 -> & -> _hour `ui -> 63 `ui `uc ]
-"116
-[; ;rtc_interface.c: 116:     }
+"113
+[; ;rtc_interface.c: 113:         return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
+"114
+[; ;rtc_interface.c: 114:     }
 }
 [e :U 122 ]
-"118
-[; ;rtc_interface.c: 118:     return currentTime;
-[e ) _currentTime ]
-[e $UE 108  ]
+"116
+[; ;rtc_interface.c: 116:     currentTime.seconds = bcdToDecimal(buffer[0] & 0x7FU);
+[e = . _currentTime 0 ( _bcdToDecimal (1 -> & -> *U + &U _buffer * -> -> -> 0 `i `ui `ux -> -> # *U &U _buffer `ui `ux `ui -> 127 `ui `uc ]
+"117
+[; ;rtc_interface.c: 117:     currentTime.minutes = bcdToDecimal(buffer[1] & 0x7FU);
+[e = . _currentTime 1 ( _bcdToDecimal (1 -> & -> *U + &U _buffer * -> -> -> 1 `i `ui `ux -> -> # *U &U _buffer `ui `ux `ui -> 127 `ui `uc ]
 "119
-[; ;rtc_interface.c: 119: }
-[e :UE 108 ]
-}
+[; ;rtc_interface.c: 119:     hour = buffer[2];
+[e = _hour *U + &U _buffer * -> -> -> 2 `i `ui `ux -> -> # *U &U _buffer `ui `ux ]
 "121
-[; ;rtc_interface.c: 121: void rtc_deinit(void) {
+[; ;rtc_interface.c: 121:     if((hour & 0x40U) != 0U) {
+[e $ ! != & -> _hour `ui -> 64 `ui -> 0 `ui 123  ]
+{
+"122
+[; ;rtc_interface.c: 122:         isPM = (hour & 0x20U) ? 1U : 0U;
+[e = _isPM -> ? != & -> _hour `ui -> 32 `ui -> -> 0 `i `ui : -> 1 `ui -> 0 `ui `uc ]
+"123
+[; ;rtc_interface.c: 123:         hour = bcdToDecimal(hour & 0x1FU);
+[e = _hour ( _bcdToDecimal (1 -> & -> _hour `ui -> 31 `ui `uc ]
+"125
+[; ;rtc_interface.c: 125:         if(hour == 12U) {
+[e $ ! == -> _hour `ui -> 12 `ui 124  ]
+{
+"126
+[; ;rtc_interface.c: 126:             currentTime.hours = isPM ? 12U : 0U;
+[e = . _currentTime 2 -> ? != -> _isPM `i -> 0 `i : -> 12 `ui -> 0 `ui `uc ]
+"127
+[; ;rtc_interface.c: 127:         }
+}
+[e $U 125  ]
+"128
+[; ;rtc_interface.c: 128:         else {
+[e :U 124 ]
+{
+"129
+[; ;rtc_interface.c: 129:             currentTime.hours = isPM ? hour + 12U : hour;
+[e = . _currentTime 2 -> ? != -> _isPM `i -> 0 `i : + -> _hour `ui -> 12 `ui -> _hour `ui `uc ]
+"130
+[; ;rtc_interface.c: 130:         }
+}
+[e :U 125 ]
+"131
+[; ;rtc_interface.c: 131:     }
+}
+[e $U 126  ]
+"132
+[; ;rtc_interface.c: 132:     else {
+[e :U 123 ]
+{
+"133
+[; ;rtc_interface.c: 133:         currentTime.hours = bcdToDecimal(hour & 0x3FU);
+[e = . _currentTime 2 ( _bcdToDecimal (1 -> & -> _hour `ui -> 63 `ui `uc ]
+"134
+[; ;rtc_interface.c: 134:     }
+}
+[e :U 126 ]
+"136
+[; ;rtc_interface.c: 136:     return currentTime;
+[e ) _currentTime ]
+[e $UE 112  ]
+"137
+[; ;rtc_interface.c: 137: }
+[e :UE 112 ]
+}
+"139
+[; ;rtc_interface.c: 139: void rtc_deinit(void) {
 [v _rtc_deinit `(v ~T0 @X0 1 ef ]
 {
 [e :U _rtc_deinit ]
 [f ]
-"122
-[; ;rtc_interface.c: 122:     i2c_deinit();
+"140
+[; ;rtc_interface.c: 140:     i2c_deinit();
 [e ( _i2c_deinit ..  ]
-"124
-[; ;rtc_interface.c: 124:     return;
-[e $UE 123  ]
-"125
-[; ;rtc_interface.c: 125: }
-[e :UE 123 ]
+"142
+[; ;rtc_interface.c: 142:     return;
+[e $UE 127  ]
+"143
+[; ;rtc_interface.c: 143: }
+[e :UE 127 ]
 }
-"127
-[; ;rtc_interface.c: 127: static uint8_t setTimeRegisters(const char *time) {
+"145
+[; ;rtc_interface.c: 145: static uint8_t setTimeRegisters(const char *time) {
 [v _setTimeRegisters `(uc ~T0 @X0 1 sf1`*Cuc ]
 {
 [e :U _setTimeRegisters ]
 [v _time `*Cuc ~T0 @X0 1 r1 ]
 [f ]
-"128
-[; ;rtc_interface.c: 128:     uint8_t hours;
-[v _hours `uc ~T0 @X0 1 a ]
-"129
-[; ;rtc_interface.c: 129:     uint8_t minutes;
-[v _minutes `uc ~T0 @X0 1 a ]
-"130
-[; ;rtc_interface.c: 130:     uint8_t seconds;
-[v _seconds `uc ~T0 @X0 1 a ]
-"132
-[; ;rtc_interface.c: 132:     if(parseTime(time, &hours, &minutes, &seconds) != 0U) {
-[e $ ! != -> ( _parseTime (4 , , , _time &U _hours &U _minutes &U _seconds `ui -> 0 `ui 125  ]
-{
-"133
-[; ;rtc_interface.c: 133:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"134
-[; ;rtc_interface.c: 134:     }
-}
-[e :U 125 ]
-"136
-[; ;rtc_interface.c: 136:     if(i2c_start() != 0U) {
-[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 126  ]
-{
-"137
-[; ;rtc_interface.c: 137:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"138
-[; ;rtc_interface.c: 138:     }
-}
-[e :U 126 ]
-"140
-[; ;rtc_interface.c: 140:     if(i2c_write(0x68U << 1U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 127  ]
-{
-"141
-[; ;rtc_interface.c: 141:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"142
-[; ;rtc_interface.c: 142:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"143
-[; ;rtc_interface.c: 143:     }
-}
-[e :U 127 ]
-"145
-[; ;rtc_interface.c: 145:     if(i2c_write(0x00U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> -> 0 `ui `uc `ui -> 0 `ui 128  ]
-{
 "146
-[; ;rtc_interface.c: 146:         i2c_stop();
-[e ( _i2c_stop ..  ]
+[; ;rtc_interface.c: 146:     uint8_t hours;
+[v _hours `uc ~T0 @X0 1 a ]
 "147
-[; ;rtc_interface.c: 147:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
+[; ;rtc_interface.c: 147:     uint8_t minutes;
+[v _minutes `uc ~T0 @X0 1 a ]
 "148
-[; ;rtc_interface.c: 148:     }
-}
-[e :U 128 ]
+[; ;rtc_interface.c: 148:     uint8_t seconds;
+[v _seconds `uc ~T0 @X0 1 a ]
 "150
-[; ;rtc_interface.c: 150:     if(i2c_write(decimalToBcd(seconds)) != 0U) {
-[e $ ! != -> ( _i2c_write (1 ( _decimalToBcd (1 _seconds `ui -> 0 `ui 129  ]
+[; ;rtc_interface.c: 150:     if(parseTime(time, &hours, &minutes, &seconds) != 0U) {
+[e $ ! != -> ( _parseTime (4 , , , _time &U _hours &U _minutes &U _seconds `ui -> 0 `ui 129  ]
 {
 "151
-[; ;rtc_interface.c: 151:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"152
-[; ;rtc_interface.c: 152:         return 1U;
+[; ;rtc_interface.c: 151:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"153
-[; ;rtc_interface.c: 153:     }
+[e $UE 128  ]
+"152
+[; ;rtc_interface.c: 152:     }
 }
 [e :U 129 ]
-"155
-[; ;rtc_interface.c: 155:     if(i2c_write(decimalToBcd(minutes)) != 0U) {
-[e $ ! != -> ( _i2c_write (1 ( _decimalToBcd (1 _minutes `ui -> 0 `ui 130  ]
+"154
+[; ;rtc_interface.c: 154:     if(i2c_start() != 0U) {
+[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 130  ]
 {
-"156
-[; ;rtc_interface.c: 156:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"157
-[; ;rtc_interface.c: 157:         return 1U;
+"155
+[; ;rtc_interface.c: 155:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"158
-[; ;rtc_interface.c: 158:     }
+[e $UE 128  ]
+"156
+[; ;rtc_interface.c: 156:     }
 }
 [e :U 130 ]
-"160
-[; ;rtc_interface.c: 160:     if(i2c_write(decimalToBcd(hours)) != 0U) {
-[e $ ! != -> ( _i2c_write (1 ( _decimalToBcd (1 _hours `ui -> 0 `ui 131  ]
+"158
+[; ;rtc_interface.c: 158:     if(i2c_write(0x68U << 1U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 131  ]
 {
-"161
-[; ;rtc_interface.c: 161:         i2c_stop();
+"159
+[; ;rtc_interface.c: 159:         i2c_stop();
 [e ( _i2c_stop ..  ]
-"162
-[; ;rtc_interface.c: 162:         return 1U;
+"160
+[; ;rtc_interface.c: 160:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"163
-[; ;rtc_interface.c: 163:     }
+[e $UE 128  ]
+"161
+[; ;rtc_interface.c: 161:     }
 }
 [e :U 131 ]
-"165
-[; ;rtc_interface.c: 165:     if(i2c_stop() != 0U) {
-[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 132  ]
+"163
+[; ;rtc_interface.c: 163:     if(i2c_write(0x00U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> -> 0 `ui `uc `ui -> 0 `ui 132  ]
 {
-"166
-[; ;rtc_interface.c: 166:         return 1U;
+"164
+[; ;rtc_interface.c: 164:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"165
+[; ;rtc_interface.c: 165:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 124  ]
-"167
-[; ;rtc_interface.c: 167:     }
+[e $UE 128  ]
+"166
+[; ;rtc_interface.c: 166:     }
 }
 [e :U 132 ]
+"168
+[; ;rtc_interface.c: 168:     if(i2c_write(decimalToBcd(seconds)) != 0U) {
+[e $ ! != -> ( _i2c_write (1 ( _decimalToBcd (1 _seconds `ui -> 0 `ui 133  ]
+{
 "169
-[; ;rtc_interface.c: 169:     return 0U;
-[e ) -> -> 0 `ui `uc ]
-[e $UE 124  ]
+[; ;rtc_interface.c: 169:         i2c_stop();
+[e ( _i2c_stop ..  ]
 "170
-[; ;rtc_interface.c: 170: }
-[e :UE 124 ]
+[; ;rtc_interface.c: 170:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 128  ]
+"171
+[; ;rtc_interface.c: 171:     }
 }
-"172
-[; ;rtc_interface.c: 172: static uint8_t parseTime(const char *time, uint8_t *hours, uint8_t *minutes, uint8_t *seconds) {
+[e :U 133 ]
+"173
+[; ;rtc_interface.c: 173:     if(i2c_write(decimalToBcd(minutes)) != 0U) {
+[e $ ! != -> ( _i2c_write (1 ( _decimalToBcd (1 _minutes `ui -> 0 `ui 134  ]
+{
+"174
+[; ;rtc_interface.c: 174:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"175
+[; ;rtc_interface.c: 175:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 128  ]
+"176
+[; ;rtc_interface.c: 176:     }
+}
+[e :U 134 ]
+"178
+[; ;rtc_interface.c: 178:     if(i2c_write(decimalToBcd(hours)) != 0U) {
+[e $ ! != -> ( _i2c_write (1 ( _decimalToBcd (1 _hours `ui -> 0 `ui 135  ]
+{
+"179
+[; ;rtc_interface.c: 179:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"180
+[; ;rtc_interface.c: 180:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 128  ]
+"181
+[; ;rtc_interface.c: 181:     }
+}
+[e :U 135 ]
+"183
+[; ;rtc_interface.c: 183:     if(i2c_stop() != 0U) {
+[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 136  ]
+{
+"184
+[; ;rtc_interface.c: 184:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 128  ]
+"185
+[; ;rtc_interface.c: 185:     }
+}
+[e :U 136 ]
+"187
+[; ;rtc_interface.c: 187:     return 0U;
+[e ) -> -> 0 `ui `uc ]
+[e $UE 128  ]
+"188
+[; ;rtc_interface.c: 188: }
+[e :UE 128 ]
+}
+"190
+[; ;rtc_interface.c: 190: static uint8_t parseTime(const char *time, uint8_t *hours, uint8_t *minutes, uint8_t *seconds) {
 [v _parseTime `(uc ~T0 @X0 1 sf4`*Cuc`*uc`*uc`*uc ]
 {
 [e :U _parseTime ]
@@ -694,314 +749,314 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _minutes `*uc ~T0 @X0 1 r3 ]
 [v _seconds `*uc ~T0 @X0 1 r4 ]
 [f ]
-"173
-[; ;rtc_interface.c: 173:     if(time[2] != ':' || time[5] != ':') {
-[e $ ! || != -> *U + _time * -> -> 2 `i `x -> -> # *U _time `i `x `ui -> 58 `ui != -> *U + _time * -> -> 5 `i `x -> -> # *U _time `i `x `ui -> 58 `ui 134  ]
+"191
+[; ;rtc_interface.c: 191:     if(time[2] != ':' || time[5] != ':') {
+[e $ ! || != -> *U + _time * -> -> 2 `i `x -> -> # *U _time `i `x `ui -> 58 `ui != -> *U + _time * -> -> 5 `i `x -> -> # *U _time `i `x `ui -> 58 `ui 138  ]
 {
-"174
-[; ;rtc_interface.c: 174:         return 1U;
+"192
+[; ;rtc_interface.c: 192:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 133  ]
-"175
-[; ;rtc_interface.c: 175:     }
+[e $UE 137  ]
+"193
+[; ;rtc_interface.c: 193:     }
 }
-[e :U 134 ]
-"177
-[; ;rtc_interface.c: 177:     for(uint8_t iter = 0U; iter < 8U; iter++) {
+[e :U 138 ]
+"195
+[; ;rtc_interface.c: 195:     for(uint8_t iter = 0U; iter < 8U; iter++) {
 {
 [v _iter `uc ~T0 @X0 1 a ]
 [e = _iter -> -> 0 `ui `uc ]
-[e $ < -> _iter `ui -> 8 `ui 135  ]
-[e $U 136  ]
-[e :U 135 ]
+[e $ < -> _iter `ui -> 8 `ui 139  ]
+[e $U 140  ]
+[e :U 139 ]
 {
-"178
-[; ;rtc_interface.c: 178:         if(iter != 2U && iter != 5U && (time[iter] < '0' || time[iter] > '9')) {
-[e $ ! && && != -> _iter `ui -> 2 `ui != -> _iter `ui -> 5 `ui || < -> *U + _time * -> _iter `ux -> -> # *U _time `ui `ux `ui -> 48 `ui > -> *U + _time * -> _iter `ux -> -> # *U _time `ui `ux `ui -> 57 `ui 138  ]
+"196
+[; ;rtc_interface.c: 196:         if(iter != 2U && iter != 5U && (time[iter] < '0' || time[iter] > '9')) {
+[e $ ! && && != -> _iter `ui -> 2 `ui != -> _iter `ui -> 5 `ui || < -> *U + _time * -> _iter `ux -> -> # *U _time `ui `ux `ui -> 48 `ui > -> *U + _time * -> _iter `ux -> -> # *U _time `ui `ux `ui -> 57 `ui 142  ]
 {
-"179
-[; ;rtc_interface.c: 179:             return 1U;
+"197
+[; ;rtc_interface.c: 197:             return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 133  ]
-"180
-[; ;rtc_interface.c: 180:         }
+[e $UE 137  ]
+"198
+[; ;rtc_interface.c: 198:         }
 }
-[e :U 138 ]
-"181
-[; ;rtc_interface.c: 181:     }
+[e :U 142 ]
+"199
+[; ;rtc_interface.c: 199:     }
 }
 [e ++ _iter -> -> 1 `i `uc ]
-[e $ < -> _iter `ui -> 8 `ui 135  ]
-[e :U 136 ]
+[e $ < -> _iter `ui -> 8 `ui 139  ]
+[e :U 140 ]
 }
-"183
-[; ;rtc_interface.c: 183:     *hours = ((time[0] - '0') * 10U) + (time[1] - '0');
+"201
+[; ;rtc_interface.c: 201:     *hours = ((time[0] - '0') * 10U) + (time[1] - '0');
 [e = *U _hours -> + * - -> *U + _time * -> -> 0 `i `x -> -> # *U _time `i `x `ui -> 48 `ui -> 10 `ui - -> *U + _time * -> -> 1 `i `x -> -> # *U _time `i `x `ui -> 48 `ui `uc ]
-"184
-[; ;rtc_interface.c: 184:     *minutes = ((time[3] - '0') * 10U) + (time[4] - '0');
+"202
+[; ;rtc_interface.c: 202:     *minutes = ((time[3] - '0') * 10U) + (time[4] - '0');
 [e = *U _minutes -> + * - -> *U + _time * -> -> 3 `i `x -> -> # *U _time `i `x `ui -> 48 `ui -> 10 `ui - -> *U + _time * -> -> 4 `i `x -> -> # *U _time `i `x `ui -> 48 `ui `uc ]
-"185
-[; ;rtc_interface.c: 185:     *seconds = ((time[6] - '0') * 10U) + (time[7] - '0');
+"203
+[; ;rtc_interface.c: 203:     *seconds = ((time[6] - '0') * 10U) + (time[7] - '0');
 [e = *U _seconds -> + * - -> *U + _time * -> -> 6 `i `x -> -> # *U _time `i `x `ui -> 48 `ui -> 10 `ui - -> *U + _time * -> -> 7 `i `x -> -> # *U _time `i `x `ui -> 48 `ui `uc ]
-"187
-[; ;rtc_interface.c: 187:     if(*hours > 23U || *minutes > 59U || *seconds > 59U) {
-[e $ ! || || > -> *U _hours `ui -> 23 `ui > -> *U _minutes `ui -> 59 `ui > -> *U _seconds `ui -> 59 `ui 139  ]
+"205
+[; ;rtc_interface.c: 205:     if(*hours > 23U || *minutes > 59U || *seconds > 59U) {
+[e $ ! || || > -> *U _hours `ui -> 23 `ui > -> *U _minutes `ui -> 59 `ui > -> *U _seconds `ui -> 59 `ui 143  ]
 {
-"188
-[; ;rtc_interface.c: 188:         return 1U;
+"206
+[; ;rtc_interface.c: 206:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 133  ]
-"189
-[; ;rtc_interface.c: 189:     }
+[e $UE 137  ]
+"207
+[; ;rtc_interface.c: 207:     }
 }
-[e :U 139 ]
-"191
-[; ;rtc_interface.c: 191:     return 0U;
+[e :U 143 ]
+"209
+[; ;rtc_interface.c: 209:     return 0U;
 [e ) -> -> 0 `ui `uc ]
-[e $UE 133  ]
-"192
-[; ;rtc_interface.c: 192: }
-[e :UE 133 ]
+[e $UE 137  ]
+"210
+[; ;rtc_interface.c: 210: }
+[e :UE 137 ]
 }
-"194
-[; ;rtc_interface.c: 194: static uint8_t getRegisterValue(uint8_t addr, uint8_t *value) {
+"212
+[; ;rtc_interface.c: 212: static uint8_t getRegisterValue(uint8_t addr, uint8_t *value) {
 [v _getRegisterValue `(uc ~T0 @X0 1 sf2`uc`*uc ]
 {
 [e :U _getRegisterValue ]
 [v _addr `uc ~T0 @X0 1 r1 ]
 [v _value `*uc ~T0 @X0 1 r2 ]
 [f ]
-"195
-[; ;rtc_interface.c: 195:     if(value == 0) {
-[e $ ! == _value -> -> 0 `i `*uc 141  ]
-{
-"196
-[; ;rtc_interface.c: 196:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"197
-[; ;rtc_interface.c: 197:     }
-}
-[e :U 141 ]
-"199
-[; ;rtc_interface.c: 199:     if(i2c_start() != 0U) {
-[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 142  ]
-{
-"200
-[; ;rtc_interface.c: 200:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"201
-[; ;rtc_interface.c: 201:     }
-}
-[e :U 142 ]
-"203
-[; ;rtc_interface.c: 203:     if(i2c_write(0x68U << 1U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 143  ]
-{
-"204
-[; ;rtc_interface.c: 204:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"205
-[; ;rtc_interface.c: 205:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"206
-[; ;rtc_interface.c: 206:     }
-}
-[e :U 143 ]
-"208
-[; ;rtc_interface.c: 208:     if(i2c_write(addr) != 0U) {
-[e $ ! != -> ( _i2c_write (1 _addr `ui -> 0 `ui 144  ]
-{
-"209
-[; ;rtc_interface.c: 209:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"210
-[; ;rtc_interface.c: 210:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"211
-[; ;rtc_interface.c: 211:     }
-}
-[e :U 144 ]
 "213
-[; ;rtc_interface.c: 213:     if(i2c_restart() != 0U) {
-[e $ ! != -> ( _i2c_restart ..  `ui -> 0 `ui 145  ]
+[; ;rtc_interface.c: 213:     if(value == 0) {
+[e $ ! == _value -> -> 0 `i `*uc 145  ]
 {
 "214
-[; ;rtc_interface.c: 214:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"215
-[; ;rtc_interface.c: 215:         return 1U;
+[; ;rtc_interface.c: 214:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"216
-[; ;rtc_interface.c: 216:     }
+[e $UE 144  ]
+"215
+[; ;rtc_interface.c: 215:     }
 }
 [e :U 145 ]
-"218
-[; ;rtc_interface.c: 218:     if(i2c_write((0x68U << 1U) | 0x01U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> | << -> 104 `ui -> 1 `ui -> 1 `ui `uc `ui -> 0 `ui 146  ]
+"217
+[; ;rtc_interface.c: 217:     if(i2c_start() != 0U) {
+[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 146  ]
 {
-"219
-[; ;rtc_interface.c: 219:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"220
-[; ;rtc_interface.c: 220:         return 1U;
+"218
+[; ;rtc_interface.c: 218:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"221
-[; ;rtc_interface.c: 221:     }
+[e $UE 144  ]
+"219
+[; ;rtc_interface.c: 219:     }
 }
 [e :U 146 ]
-"223
-[; ;rtc_interface.c: 223:     if(i2c_read(value, 1U) != 0U) {
-[e $ ! != -> ( _i2c_read (2 , _value -> -> 1 `ui `uc `ui -> 0 `ui 147  ]
+"221
+[; ;rtc_interface.c: 221:     if(i2c_write(0x68U << 1U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 147  ]
 {
-"224
-[; ;rtc_interface.c: 224:         i2c_stop();
+"222
+[; ;rtc_interface.c: 222:         i2c_stop();
 [e ( _i2c_stop ..  ]
-"225
-[; ;rtc_interface.c: 225:         return 1U;
+"223
+[; ;rtc_interface.c: 223:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"226
-[; ;rtc_interface.c: 226:     }
+[e $UE 144  ]
+"224
+[; ;rtc_interface.c: 224:     }
 }
 [e :U 147 ]
-"228
-[; ;rtc_interface.c: 228:     if(i2c_stop() != 0U) {
-[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 148  ]
+"226
+[; ;rtc_interface.c: 226:     if(i2c_write(addr) != 0U) {
+[e $ ! != -> ( _i2c_write (1 _addr `ui -> 0 `ui 148  ]
 {
-"229
-[; ;rtc_interface.c: 229:         return 1U;
+"227
+[; ;rtc_interface.c: 227:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"228
+[; ;rtc_interface.c: 228:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 140  ]
-"230
-[; ;rtc_interface.c: 230:     }
+[e $UE 144  ]
+"229
+[; ;rtc_interface.c: 229:     }
 }
 [e :U 148 ]
+"231
+[; ;rtc_interface.c: 231:     if(i2c_restart() != 0U) {
+[e $ ! != -> ( _i2c_restart ..  `ui -> 0 `ui 149  ]
+{
 "232
-[; ;rtc_interface.c: 232:     return 0U;
-[e ) -> -> 0 `ui `uc ]
-[e $UE 140  ]
+[; ;rtc_interface.c: 232:         i2c_stop();
+[e ( _i2c_stop ..  ]
 "233
-[; ;rtc_interface.c: 233: }
-[e :UE 140 ]
+[; ;rtc_interface.c: 233:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 144  ]
+"234
+[; ;rtc_interface.c: 234:     }
 }
-"235
-[; ;rtc_interface.c: 235: static uint8_t setRegisterValue(uint8_t addr, uint8_t value) {
+[e :U 149 ]
+"236
+[; ;rtc_interface.c: 236:     if(i2c_write((0x68U << 1U) | 0x01U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> | << -> 104 `ui -> 1 `ui -> 1 `ui `uc `ui -> 0 `ui 150  ]
+{
+"237
+[; ;rtc_interface.c: 237:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"238
+[; ;rtc_interface.c: 238:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 144  ]
+"239
+[; ;rtc_interface.c: 239:     }
+}
+[e :U 150 ]
+"241
+[; ;rtc_interface.c: 241:     if(i2c_read(value, 1U) != 0U) {
+[e $ ! != -> ( _i2c_read (2 , _value -> -> 1 `ui `uc `ui -> 0 `ui 151  ]
+{
+"242
+[; ;rtc_interface.c: 242:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"243
+[; ;rtc_interface.c: 243:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 144  ]
+"244
+[; ;rtc_interface.c: 244:     }
+}
+[e :U 151 ]
+"246
+[; ;rtc_interface.c: 246:     if(i2c_stop() != 0U) {
+[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 152  ]
+{
+"247
+[; ;rtc_interface.c: 247:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 144  ]
+"248
+[; ;rtc_interface.c: 248:     }
+}
+[e :U 152 ]
+"250
+[; ;rtc_interface.c: 250:     return 0U;
+[e ) -> -> 0 `ui `uc ]
+[e $UE 144  ]
+"251
+[; ;rtc_interface.c: 251: }
+[e :UE 144 ]
+}
+"253
+[; ;rtc_interface.c: 253: static uint8_t setRegisterValue(uint8_t addr, uint8_t value) {
 [v _setRegisterValue `(uc ~T0 @X0 1 sf2`uc`uc ]
 {
 [e :U _setRegisterValue ]
 [v _addr `uc ~T0 @X0 1 r1 ]
 [v _value `uc ~T0 @X0 1 r2 ]
 [f ]
-"236
-[; ;rtc_interface.c: 236:     if(i2c_start() != 0U) {
-[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 150  ]
+"254
+[; ;rtc_interface.c: 254:     if(i2c_start() != 0U) {
+[e $ ! != -> ( _i2c_start ..  `ui -> 0 `ui 154  ]
 {
-"237
-[; ;rtc_interface.c: 237:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 149  ]
-"238
-[; ;rtc_interface.c: 238:     }
-}
-[e :U 150 ]
-"240
-[; ;rtc_interface.c: 240:     if(i2c_write(0x68U << 1U) != 0U) {
-[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 151  ]
-{
-"241
-[; ;rtc_interface.c: 241:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"242
-[; ;rtc_interface.c: 242:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 149  ]
-"243
-[; ;rtc_interface.c: 243:     }
-}
-[e :U 151 ]
-"245
-[; ;rtc_interface.c: 245:     if(i2c_write(addr) != 0U) {
-[e $ ! != -> ( _i2c_write (1 _addr `ui -> 0 `ui 152  ]
-{
-"246
-[; ;rtc_interface.c: 246:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"247
-[; ;rtc_interface.c: 247:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 149  ]
-"248
-[; ;rtc_interface.c: 248:     }
-}
-[e :U 152 ]
-"250
-[; ;rtc_interface.c: 250:     if(i2c_write(value) != 0U) {
-[e $ ! != -> ( _i2c_write (1 _value `ui -> 0 `ui 153  ]
-{
-"251
-[; ;rtc_interface.c: 251:         i2c_stop();
-[e ( _i2c_stop ..  ]
-"252
-[; ;rtc_interface.c: 252:         return 1U;
-[e ) -> -> 1 `ui `uc ]
-[e $UE 149  ]
-"253
-[; ;rtc_interface.c: 253:     }
-}
-[e :U 153 ]
 "255
-[; ;rtc_interface.c: 255:     if(i2c_stop() != 0U) {
-[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 154  ]
-{
-"256
-[; ;rtc_interface.c: 256:         return 1U;
+[; ;rtc_interface.c: 255:         return 1U;
 [e ) -> -> 1 `ui `uc ]
-[e $UE 149  ]
-"257
-[; ;rtc_interface.c: 257:     }
+[e $UE 153  ]
+"256
+[; ;rtc_interface.c: 256:     }
 }
 [e :U 154 ]
+"258
+[; ;rtc_interface.c: 258:     if(i2c_write(0x68U << 1U) != 0U) {
+[e $ ! != -> ( _i2c_write (1 -> << -> 104 `ui -> 1 `ui `uc `ui -> 0 `ui 155  ]
+{
 "259
-[; ;rtc_interface.c: 259:     return 0U;
-[e ) -> -> 0 `ui `uc ]
-[e $UE 149  ]
+[; ;rtc_interface.c: 259:         i2c_stop();
+[e ( _i2c_stop ..  ]
 "260
-[; ;rtc_interface.c: 260: }
-[e :UE 149 ]
+[; ;rtc_interface.c: 260:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 153  ]
+"261
+[; ;rtc_interface.c: 261:     }
 }
-"262
-[; ;rtc_interface.c: 262: static uint8_t bcdToDecimal(uint8_t value) {
+[e :U 155 ]
+"263
+[; ;rtc_interface.c: 263:     if(i2c_write(addr) != 0U) {
+[e $ ! != -> ( _i2c_write (1 _addr `ui -> 0 `ui 156  ]
+{
+"264
+[; ;rtc_interface.c: 264:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"265
+[; ;rtc_interface.c: 265:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 153  ]
+"266
+[; ;rtc_interface.c: 266:     }
+}
+[e :U 156 ]
+"268
+[; ;rtc_interface.c: 268:     if(i2c_write(value) != 0U) {
+[e $ ! != -> ( _i2c_write (1 _value `ui -> 0 `ui 157  ]
+{
+"269
+[; ;rtc_interface.c: 269:         i2c_stop();
+[e ( _i2c_stop ..  ]
+"270
+[; ;rtc_interface.c: 270:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 153  ]
+"271
+[; ;rtc_interface.c: 271:     }
+}
+[e :U 157 ]
+"273
+[; ;rtc_interface.c: 273:     if(i2c_stop() != 0U) {
+[e $ ! != -> ( _i2c_stop ..  `ui -> 0 `ui 158  ]
+{
+"274
+[; ;rtc_interface.c: 274:         return 1U;
+[e ) -> -> 1 `ui `uc ]
+[e $UE 153  ]
+"275
+[; ;rtc_interface.c: 275:     }
+}
+[e :U 158 ]
+"277
+[; ;rtc_interface.c: 277:     return 0U;
+[e ) -> -> 0 `ui `uc ]
+[e $UE 153  ]
+"278
+[; ;rtc_interface.c: 278: }
+[e :UE 153 ]
+}
+"280
+[; ;rtc_interface.c: 280: static uint8_t bcdToDecimal(uint8_t value) {
 [v _bcdToDecimal `(uc ~T0 @X0 1 sf1`uc ]
 {
 [e :U _bcdToDecimal ]
 [v _value `uc ~T0 @X0 1 r1 ]
 [f ]
-"263
-[; ;rtc_interface.c: 263:     return ((value >> 4U) * 10U) + (value & 0x0FU);
+"281
+[; ;rtc_interface.c: 281:     return ((value >> 4U) * 10U) + (value & 0x0FU);
 [e ) -> + * -> >> -> _value `i -> 4 `ui `ui -> 10 `ui & -> _value `ui -> 15 `ui `uc ]
-[e $UE 155  ]
-"264
-[; ;rtc_interface.c: 264: }
-[e :UE 155 ]
+[e $UE 159  ]
+"282
+[; ;rtc_interface.c: 282: }
+[e :UE 159 ]
 }
-"266
-[; ;rtc_interface.c: 266: static uint8_t decimalToBcd(uint8_t value) {
+"284
+[; ;rtc_interface.c: 284: static uint8_t decimalToBcd(uint8_t value) {
 [v _decimalToBcd `(uc ~T0 @X0 1 sf1`uc ]
 {
 [e :U _decimalToBcd ]
 [v _value `uc ~T0 @X0 1 r1 ]
 [f ]
-"267
-[; ;rtc_interface.c: 267:     return (uint8_t)((value / 10U) << 4U) | (value % 10U);
+"285
+[; ;rtc_interface.c: 285:     return (uint8_t)((value / 10U) << 4U) | (value % 10U);
 [e ) -> | -> -> << / -> _value `ui -> 10 `ui -> 4 `ui `uc `ui % -> _value `ui -> 10 `ui `uc ]
-[e $UE 156  ]
-"268
-[; ;rtc_interface.c: 268: }
-[e :UE 156 ]
+[e $UE 160  ]
+"286
+[; ;rtc_interface.c: 286: }
+[e :UE 160 ]
 }

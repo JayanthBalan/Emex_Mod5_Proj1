@@ -1913,6 +1913,7 @@ typedef struct _rtc_time {
     uint8_t rtc_init(uint32_t Fosc, const char *time);
     rtc_time_t rtc_gettime(void);
     void rtc_deinit(void);
+    uint8_t rtc_reinit(uint32_t Fosc, const char *time);
 # 4 "rtc_interface.c" 2
 # 15 "rtc_interface.c"
 static uint8_t getRegisterValue(uint8_t addr, uint8_t *value);
@@ -1948,6 +1949,24 @@ uint8_t rtc_init(uint32_t Fosc, const char *time) {
         if(setRegisterValue(0x08U, 0xA5U) != 0U) {
             return 1U;
         }
+    }
+
+    if(setRegisterValue(0x07U, 0x00U) != 0U) {
+        return 1U;
+    }
+
+    return 0U;
+}
+
+uint8_t rtc_reinit(uint32_t Fosc, const char *time) {
+    if(time == 0 || Fosc == 0UL) {
+        return 1U;
+    }
+
+    i2c_init(Fosc, 100000UL);
+
+    if(setTimeRegisters(time) != 0U) {
+        return 1U;
     }
 
     if(setRegisterValue(0x07U, 0x00U) != 0U) {
