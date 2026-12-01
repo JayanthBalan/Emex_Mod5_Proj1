@@ -1964,7 +1964,7 @@ typedef struct _rtc_time {
 
     void uart_deinit(void);
 # 23 "Main.c" 2
-# 67 "Main.c"
+# 68 "Main.c"
 typedef enum _sm_blackbox {
     BB_NC = 0,
     DEFAULT_SCREEN,
@@ -2025,12 +2025,15 @@ void main(void) {
     uint8_t setTimeScreenFlag;
     int time_mod_iter2;
 
-    while(rtc_init(20000000U, "12:51:55") != 0U);
+    while(rtc_init(20000000U, "14:00:01") != 0U);
     CLCD_init(0, 1, 1, 0, 0);
     keypad_keys_init((1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5));
     adc_init();
     ext_eeprom_init(20000000U);
     uart_init(9600U, 20000000U);
+    writeBytes_uart((const uint8_t*)"Serial Link Established", 24U);
+    putByte_uart((uint8_t)'\n');
+    _delay((unsigned long)((500U)*(20000000U/4000.0)));
 
     if(ext_eeprom_read(0x00U) != 0xBCU) {
         ext_eeprom_write(0x00U, 0xBCU);
@@ -2132,7 +2135,7 @@ void main(void) {
             case MENU_SCREEN: {
                 static uint8_t menu_iter = 0U;
                 static uint8_t menu_sel_iter = 0U;
-                static char *menu_opts[3] = {"    VIEW LOG" "\0", "    SET TIME" "\0", "    CLEAN LOG" "\0"};
+                static char *menu_opts[4] = {"    VIEW LOG" "\0", "    SET TIME" "\0", "    CLEAN LOG" "\0", "    DOWNLOAD LOG" "\0"};
 
                 uint16_t keys = scanKeys_keypad_block(0, 10U);
                 if((keys & (1 << 0)) != 0U) {
@@ -2140,17 +2143,19 @@ void main(void) {
                     clearCLCD();
                 }
                 if((keys & (1 << 1)) != 0U) {
-                    if(((menu_sel_iter == 0U) && (menu_iter%3U == 2U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 1U))) {
+                    if(((menu_sel_iter == 0U) && (menu_iter%4U == 2U)) || ((menu_sel_iter == 1U) && (menu_iter%4U == 1U))) {
                         state = CLEAN_LOG;
                     }
-                    else if(((menu_sel_iter == 0U) && (menu_iter%3U == 1U)) || ((menu_sel_iter == 1U) && (menu_iter%3U == 0U))) {
+                    else if(((menu_sel_iter == 0U) && (menu_iter%4U == 1U)) || ((menu_sel_iter == 1U) && (menu_iter%4U == 0U))) {
                         state = SET_TIME_SCREEN;
                         setTimeScreenFlag = 0U;
                     }
-                    else {
+                    else if(((menu_sel_iter == 0U) && (menu_iter%4U == 0U)) || ((menu_sel_iter == 1U) && (menu_iter%4U == 3U))) {
                         state = LOG_SCREEN;
                         ext_eeprom_log_flag = 0U;
                         ext_eeprom_log_flag2 = 0U;
+                    }
+                    else {
                         serialTransferLogs();
                     }
                     clearLinesCLCD();
@@ -2160,6 +2165,7 @@ void main(void) {
                     state = DEFAULT_SCREEN;
                     clearLinesCLCD();
                     str_equate(line1, "  TIME - EV - SP" "\0");
+                    str_equate(line2, "                ");
                     break;
                 }
 
@@ -2169,8 +2175,8 @@ void main(void) {
                     clearCLCD();
                 }
 
-                str_equate(line1, menu_opts[(menu_iter%3U)]);
-                str_equate(line2, menu_opts[((menu_iter + 1U)%3U)]);
+                str_equate(line1, menu_opts[(menu_iter%4U)]);
+                str_equate(line2, menu_opts[((menu_iter + 1U)%4U)]);
 
                 if(menu_sel_iter%2U == 0U) {
                     line1[0] = '-';
@@ -2337,6 +2343,7 @@ static void serialTransferLogs(void) {
         ext_eeprom_read_bytes((0x03U + (uint8_t)(idx*unit_len)), unit_len, &quantum1);
         fillLogLineCLCD((int)idx, 0, quantum1);
         writeBytes_uart((const uint8_t*)line1, (16U + 1U));
+        putByte_uart((uint8_t)'\n');
     }
 
     return;
