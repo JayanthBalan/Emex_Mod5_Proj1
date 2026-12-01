@@ -15,6 +15,30 @@ A PIC16F877A-based car black box system that records vehicle events along with t
 - Clear stored logs.
 - Circular logging when EEPROM storage is full.
 
+## Controls
+
+| Page | Key / Input | Function |
+|---|---|---|
+| Default | KEY0 | Gear up |
+| | KEY1 | Gear down |
+| | KEY2 | Trigger collision |
+| | KEY3 | Open login page |
+| | POT0 | Speed control |
+| Login | KEY0 | Enter value 0 |
+| | KEY1 | Enter value 1 |
+| | KEY2 | Return to default page |
+| Menu | KEY0 | Scroll down |
+| | KEY1 | Select option |
+| | KEY2 | Return to default page |
+| Set Time | KEY0 | Increment value |
+| | KEY1 | Move to next digit |
+| | KEY2 | Enter / accept |
+| | KEY3 | Decrement value |
+| | KEY4 | Move to previous digit |
+| | KEY5 | Cancel |
+| Log View | KEY0 | Scroll up |
+| | KEY1 | Scroll down |
+
 ## Hardware
 
 - PIC16F877A
