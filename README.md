@@ -10,6 +10,7 @@ A PIC16F877A-based car black box system that records vehicle events along with t
 - Store logs in AT24C02 external EEPROM.
 - Password-protected menu.
 - View and scroll through recorded events.
+- Download all stored records through UART.
 - Set RTC time through the keypad.
 - Clear stored logs.
 - Circular logging when EEPROM storage is full.
@@ -26,6 +27,7 @@ A PIC16F877A-based car black box system that records vehicle events along with t
 ## Peripherals & Interfaces
 
 - I2C – RTC and external EEPROM
+- UART – Downloading stored records
 - ADC – Speed input
 - GPIO – LCD and keypad interfacing
 
@@ -38,4 +40,3 @@ A PIC16F877A-based car black box system that records vehicle events along with t
 ## Project Structure
 
 The project uses separate peripheral interface modules for the LCD, keypad, ADC, I2C, RTC and external EEPROM.
-
